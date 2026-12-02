@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T10:25:54+05:30",
+  "generated_at": "2026-12-02T18:17:41+05:30",
   "n": 76,
   "stocks": [
     {
@@ -64,36 +64,37 @@
     },
     {
       "sym": "CUPID",
-      "price": 366.1,
+      "price": 431.15,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
       "desc": "Stock rises \u226520% over 3d \u2192 hold 10d",
-      "ret_rate": 1.72,
-      "avg_ret": 17.22,
+      "ret_rate": 1.82,
+      "avg_ret": 18.2,
       "min_ret": 10.81,
       "hold_days": 10,
       "win_rate": 100.0,
-      "n_trades": 4,
-      "sharpe": 8.24,
+      "n_trades": 5,
+      "sharpe": 9.53,
       "years": [
         "2023",
-        "2025"
+        "2025",
+        "2026"
       ],
       "ctx_rsi": {
         "min": 62.72,
         "max": 89.66,
-        "avg": 80.63
+        "avg": 79.52
       },
       "ctx_vol_r": {
         "min": 0.97,
         "max": 5.12,
-        "avg": 3.2
+        "avg": 2.85
       }
     },
     {
       "sym": "POCL",
-      "price": 397.65,
+      "price": 372.2,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -152,7 +153,7 @@
     },
     {
       "sym": "PARAS",
-      "price": 1249.7,
+      "price": 1426.7,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -213,7 +214,7 @@
     },
     {
       "sym": "JINDALSTEL",
-      "price": 1061.2,
+      "price": 1134.3,
       "grade": "A",
       "confidence": 100,
       "uc": "UC1",
@@ -303,7 +304,7 @@
     },
     {
       "sym": "NACLIND",
-      "price": 110.53,
+      "price": 116.2,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -364,7 +365,7 @@
     },
     {
       "sym": "CGPOWER",
-      "price": 804.0,
+      "price": 818.0,
       "grade": "A",
       "confidence": 100,
       "uc": "UC1",
@@ -394,7 +395,7 @@
     },
     {
       "sym": "INTELLECT",
-      "price": 504.55,
+      "price": 559.45,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -455,7 +456,7 @@
     },
     {
       "sym": "DBREALTY",
-      "price": 79.85,
+      "price": 79.95,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -486,7 +487,7 @@
     },
     {
       "sym": "PAISALO",
-      "price": 78.63,
+      "price": 73.17,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -516,7 +517,7 @@
     },
     {
       "sym": "SHREDIGCEM",
-      "price": 50.7,
+      "price": 55.73,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -546,7 +547,7 @@
     },
     {
       "sym": "EXICOM",
-      "price": 125.06,
+      "price": 123.97,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -576,7 +577,7 @@
     },
     {
       "sym": "KIRLOSBROS",
-      "price": 1601.8,
+      "price": 1567.4,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -606,7 +607,7 @@
     },
     {
       "sym": "KESORAMIND",
-      "price": 12.03,
+      "price": 12.16,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -636,7 +637,7 @@
     },
     {
       "sym": "SAREGAMA",
-      "price": 548.65,
+      "price": 604.0,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -666,7 +667,7 @@
     },
     {
       "sym": "VISAKAIND",
-      "price": 79.51,
+      "price": 81.58,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -697,7 +698,7 @@
     },
     {
       "sym": "LIKHITHA",
-      "price": 203.64,
+      "price": 192.86,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -728,7 +729,7 @@
     },
     {
       "sym": "KIRLFER",
-      "price": 436.5,
+      "price": 384.15,
       "grade": "A",
       "confidence": 100,
       "uc": "UC1",
@@ -753,6 +754,36 @@
         "min": 0.41,
         "max": 12.65,
         "avg": 5.12
+      }
+    },
+    {
+      "sym": "RPEL",
+      "price": 2017.7,
+      "grade": "C",
+      "confidence": 0,
+      "uc": "UC1",
+      "desc": "Stock rises \u226515% over 10d \u2192 hold 60d",
+      "ret_rate": 0.7,
+      "avg_ret": 41.81,
+      "min_ret": 12.71,
+      "hold_days": 60,
+      "win_rate": 100.0,
+      "n_trades": 5,
+      "sharpe": 4.24,
+      "years": [
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "ctx_rsi": {
+        "min": 60.59,
+        "max": 72.32,
+        "avg": 66.33
+      },
+      "ctx_vol_r": {
+        "min": 0.49,
+        "max": 3.74,
+        "avg": 1.48
       }
     },
     {
@@ -788,7 +819,7 @@
     },
     {
       "sym": "ZENTEC",
-      "price": 1588.4,
+      "price": 1935.3,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -818,7 +849,7 @@
     },
     {
       "sym": "KPITTECH",
-      "price": 530.25,
+      "price": 515.5,
       "grade": "A",
       "confidence": 100,
       "uc": "UC1",
@@ -847,7 +878,7 @@
     },
     {
       "sym": "MASTEK",
-      "price": 1429.6,
+      "price": 1465.7,
       "grade": "A",
       "confidence": 100,
       "uc": "UC1",
@@ -906,7 +937,7 @@
     },
     {
       "sym": "JIOFIN",
-      "price": 204.5,
+      "price": 219.3,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -964,7 +995,7 @@
     },
     {
       "sym": "KRISHANA",
-      "price": 228.55,
+      "price": 247.23,
       "grade": "A",
       "confidence": 100,
       "uc": "UC1",
@@ -989,36 +1020,6 @@
         "min": 3.29,
         "max": 9.55,
         "avg": 5.38
-      }
-    },
-    {
-      "sym": "RPEL",
-      "price": 1665.4,
-      "grade": "C",
-      "confidence": 0,
-      "uc": "UC1",
-      "desc": "Stock rises \u226515% over 10d \u2192 hold 60d",
-      "ret_rate": 0.62,
-      "avg_ret": 36.92,
-      "min_ret": 12.71,
-      "hold_days": 60,
-      "win_rate": 100.0,
-      "n_trades": 5,
-      "sharpe": 3.32,
-      "years": [
-        "2024",
-        "2025",
-        "2026"
-      ],
-      "ctx_rsi": {
-        "min": 60.59,
-        "max": 72.32,
-        "avg": 66.33
-      },
-      "ctx_vol_r": {
-        "min": 0.49,
-        "max": 3.74,
-        "avg": 1.48
       }
     },
     {
@@ -1083,7 +1084,7 @@
     },
     {
       "sym": "OFSS",
-      "price": 9995.0,
+      "price": 9761.0,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1174,7 +1175,7 @@
     },
     {
       "sym": "THYROCARE",
-      "price": 456.3,
+      "price": 511.25,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1206,7 +1207,7 @@
     },
     {
       "sym": "MANINDS",
-      "price": 725.7,
+      "price": 738.25,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1267,7 +1268,7 @@
     },
     {
       "sym": "ACE",
-      "price": 994.7,
+      "price": 1335.0,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1297,7 +1298,7 @@
     },
     {
       "sym": "HITECH",
-      "price": 68.44,
+      "price": 82.54,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1356,7 +1357,7 @@
     },
     {
       "sym": "JINDALSAW",
-      "price": 228.05,
+      "price": 236.67,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1387,7 +1388,7 @@
     },
     {
       "sym": "MOIL",
-      "price": 214.02,
+      "price": 218.01,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1417,7 +1418,7 @@
     },
     {
       "sym": "TVSHLTD",
-      "price": 11849.0,
+      "price": 12784.0,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1447,7 +1448,7 @@
     },
     {
       "sym": "DATAPATTNS",
-      "price": 3800.0,
+      "price": 4370.0,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1478,7 +1479,7 @@
     },
     {
       "sym": "ORIENTCEM",
-      "price": 112.74,
+      "price": 122.15,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1539,7 +1540,7 @@
     },
     {
       "sym": "KAJARIACER",
-      "price": 1109.2,
+      "price": 1237.7,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1569,7 +1570,7 @@
     },
     {
       "sym": "IDFCFIRSTB",
-      "price": 72.0,
+      "price": 87.59,
       "grade": "A",
       "confidence": 100,
       "uc": "UC1",
@@ -1599,7 +1600,7 @@
     },
     {
       "sym": "NEULANDLAB",
-      "price": 19700.0,
+      "price": 21520.0,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1630,7 +1631,7 @@
     },
     {
       "sym": "DHARMAJ",
-      "price": 255.0,
+      "price": 245.87,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1779,7 +1780,7 @@
     },
     {
       "sym": "NUVAMA",
-      "price": 1736.0,
+      "price": 1853.5,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1841,6 +1842,36 @@
       }
     },
     {
+      "sym": "LTTS",
+      "price": 4359.4,
+      "grade": "C",
+      "confidence": 0,
+      "uc": "UC1",
+      "desc": "Stock rises \u226510% over 1d \u2192 hold 60d",
+      "ret_rate": 0.36,
+      "avg_ret": 21.4,
+      "min_ret": 14.34,
+      "hold_days": 60,
+      "win_rate": 100.0,
+      "n_trades": 4,
+      "sharpe": 5.12,
+      "years": [
+        "2020",
+        "2021",
+        "2026"
+      ],
+      "ctx_rsi": {
+        "min": 23.59,
+        "max": 88.4,
+        "avg": 63.11
+      },
+      "ctx_vol_r": {
+        "min": 1.24,
+        "max": 11.72,
+        "avg": 6.26
+      }
+    },
+    {
       "sym": "HAPPYFORGE",
       "price": 2067.2,
       "grade": "C",
@@ -1868,36 +1899,6 @@
         "min": 0.77,
         "max": 4.52,
         "avg": 2.32
-      }
-    },
-    {
-      "sym": "LTTS",
-      "price": 4280.2,
-      "grade": "C",
-      "confidence": 0,
-      "uc": "UC1",
-      "desc": "Stock rises \u226510% over 1d \u2192 hold 60d",
-      "ret_rate": 0.35,
-      "avg_ret": 20.86,
-      "min_ret": 14.34,
-      "hold_days": 60,
-      "win_rate": 100.0,
-      "n_trades": 4,
-      "sharpe": 4.91,
-      "years": [
-        "2020",
-        "2021",
-        "2026"
-      ],
-      "ctx_rsi": {
-        "min": 23.59,
-        "max": 88.4,
-        "avg": 63.11
-      },
-      "ctx_vol_r": {
-        "min": 1.24,
-        "max": 11.72,
-        "avg": 6.26
       }
     },
     {
@@ -2021,7 +2022,7 @@
     },
     {
       "sym": "TMB",
-      "price": 801.35,
+      "price": 829.3,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -2113,7 +2114,7 @@
     },
     {
       "sym": "ANDHRSUGAR",
-      "price": 78.57,
+      "price": 86.86,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -2174,7 +2175,7 @@
     },
     {
       "sym": "CAPACITE",
-      "price": 145.66,
+      "price": 176.4,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -2205,7 +2206,7 @@
     },
     {
       "sym": "GILLETTE",
-      "price": 7077.0,
+      "price": 7314.0,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -2235,7 +2236,7 @@
     },
     {
       "sym": "HDFCSML250",
-      "price": 168.7,
+      "price": 181.91,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",

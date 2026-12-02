@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-01T10:25:54+05:30",
+  "generated_at": "2026-12-02T18:17:41+05:30",
   "n": 60,
   "stocks": [
     {
       "sym": "DIACABS",
-      "price": 344.4,
+      "price": 346.7,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -67,7 +67,7 @@
     },
     {
       "sym": "TPLPLASTEH",
-      "price": 60.56,
+      "price": 83.13,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -128,6 +128,38 @@
         "min": 0.52,
         "max": 4.68,
         "avg": 1.79
+      }
+    },
+    {
+      "sym": "ANGELONE",
+      "price": 381.6,
+      "grade": "C",
+      "confidence": 0,
+      "uc": "UC2",
+      "desc": "Buy on first trading day of Oct, hold 10d",
+      "ret_rate": 1.8,
+      "avg_ret": 18.01,
+      "min_ret": 11.68,
+      "hold_days": 10,
+      "win_rate": 100.0,
+      "n_trades": 5,
+      "sharpe": 18.83,
+      "years": [
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "ctx_rsi": {
+        "min": 24.91,
+        "max": 64.23,
+        "avg": 44.78
+      },
+      "ctx_vol_r": {
+        "min": 0.37,
+        "max": 4.68,
+        "avg": 1.42
       }
     },
     {
@@ -195,34 +227,34 @@
       }
     },
     {
-      "sym": "ANGELONE",
-      "price": 292.0,
+      "sym": "SKYGOLD",
+      "price": 950.4,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
-      "desc": "Buy on first trading day of Oct, hold 10d",
+      "desc": "Buy on first trading day of Sep, hold 30d",
       "ret_rate": 1.67,
-      "avg_ret": 16.74,
-      "min_ret": 11.68,
-      "hold_days": 10,
+      "avg_ret": 50.11,
+      "min_ret": 12.86,
+      "hold_days": 30,
       "win_rate": 100.0,
       "n_trades": 4,
-      "sharpe": 18.46,
+      "sharpe": 2.6,
       "years": [
-        "2022",
         "2023",
         "2024",
-        "2025"
+        "2025",
+        "2026"
       ],
       "ctx_rsi": {
-        "min": 24.91,
-        "max": 64.23,
-        "avg": 44.57
+        "min": 55.4,
+        "max": 68.98,
+        "avg": 62.63
       },
       "ctx_vol_r": {
-        "min": 0.37,
-        "max": 4.68,
-        "avg": 1.6
+        "min": 0.42,
+        "max": 0.98,
+        "avg": 0.68
       }
     },
     {
@@ -256,37 +288,6 @@
         "min": 0.53,
         "max": 1.17,
         "avg": 0.8
-      }
-    },
-    {
-      "sym": "SKYGOLD",
-      "price": 883.2,
-      "grade": "C",
-      "confidence": 0,
-      "uc": "UC2",
-      "desc": "Buy on first trading day of Sep, hold 30d",
-      "ret_rate": 1.6,
-      "avg_ret": 47.95,
-      "min_ret": 12.86,
-      "hold_days": 30,
-      "win_rate": 100.0,
-      "n_trades": 4,
-      "sharpe": 2.43,
-      "years": [
-        "2023",
-        "2024",
-        "2025",
-        "2026"
-      ],
-      "ctx_rsi": {
-        "min": 55.4,
-        "max": 68.98,
-        "avg": 62.63
-      },
-      "ctx_vol_r": {
-        "min": 0.42,
-        "max": 0.98,
-        "avg": 0.68
       }
     },
     {
@@ -480,6 +481,38 @@
       }
     },
     {
+      "sym": "SEJALLTD",
+      "price": 884.25,
+      "grade": "C",
+      "confidence": 0,
+      "uc": "UC2",
+      "desc": "Buy on first trading day of Sep, hold 30d",
+      "ret_rate": 1.07,
+      "avg_ret": 32.07,
+      "min_ret": 16.62,
+      "hold_days": 30,
+      "win_rate": 100.0,
+      "n_trades": 5,
+      "sharpe": 7.22,
+      "years": [
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "ctx_rsi": {
+        "min": 32.48,
+        "max": 56.06,
+        "avg": 44.72
+      },
+      "ctx_vol_r": {
+        "min": 0.44,
+        "max": 2.42,
+        "avg": 1.51
+      }
+    },
+    {
       "sym": "ZODIAC",
       "price": 255.9,
       "grade": "C",
@@ -544,40 +577,8 @@
       }
     },
     {
-      "sym": "SEJALLTD",
-      "price": 773.45,
-      "grade": "C",
-      "confidence": 0,
-      "uc": "UC2",
-      "desc": "Buy on first trading day of Sep, hold 30d",
-      "ret_rate": 0.96,
-      "avg_ret": 28.77,
-      "min_ret": 15.35,
-      "hold_days": 30,
-      "win_rate": 100.0,
-      "n_trades": 5,
-      "sharpe": 5.75,
-      "years": [
-        "2022",
-        "2023",
-        "2024",
-        "2025",
-        "2026"
-      ],
-      "ctx_rsi": {
-        "min": 32.48,
-        "max": 56.06,
-        "avg": 44.72
-      },
-      "ctx_vol_r": {
-        "min": 0.44,
-        "max": 2.42,
-        "avg": 1.51
-      }
-    },
-    {
       "sym": "DYCL",
-      "price": 318.25,
+      "price": 331.15,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -639,7 +640,7 @@
     },
     {
       "sym": "ZIMLAB",
-      "price": 136.29,
+      "price": 154.93,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -733,7 +734,7 @@
     },
     {
       "sym": "INOXGREEN",
-      "price": 101.82,
+      "price": 109.77,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -764,7 +765,7 @@
     },
     {
       "sym": "MANORAMA",
-      "price": 1796.2,
+      "price": 1858.9,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -828,7 +829,7 @@
     },
     {
       "sym": "TITAGARH",
-      "price": 654.15,
+      "price": 759.1,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -987,7 +988,7 @@
     },
     {
       "sym": "NGLFINE",
-      "price": 2526.0,
+      "price": 2868.3,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1018,7 +1019,7 @@
     },
     {
       "sym": "YATHARTH",
-      "price": 926.9,
+      "price": 1093.3,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1081,7 +1082,7 @@
     },
     {
       "sym": "SJS",
-      "price": 2075.8,
+      "price": 2082.1,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1209,7 +1210,7 @@
     },
     {
       "sym": "MOTHERSON",
-      "price": 156.5,
+      "price": 167.5,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1304,7 +1305,7 @@
     },
     {
       "sym": "RAMRAT",
-      "price": 507.1,
+      "price": 504.15,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1335,7 +1336,7 @@
     },
     {
       "sym": "AARTIPHARM",
-      "price": 872.7,
+      "price": 1039.0,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1428,7 +1429,7 @@
     },
     {
       "sym": "FAZE3Q",
-      "price": 427.9,
+      "price": 581.65,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1459,7 +1460,7 @@
     },
     {
       "sym": "EMIL",
-      "price": 151.74,
+      "price": 141.4,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1521,7 +1522,7 @@
     },
     {
       "sym": "ARTEMISMED",
-      "price": 293.2,
+      "price": 324.8,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1554,7 +1555,7 @@
     },
     {
       "sym": "JYOTISTRUC",
-      "price": 10.31,
+      "price": 11.71,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1585,7 +1586,7 @@
     },
     {
       "sym": "ROTO",
-      "price": 58.82,
+      "price": 70.5,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1651,7 +1652,7 @@
     },
     {
       "sym": "STYRENIX",
-      "price": 1754.8,
+      "price": 1731.8,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1744,7 +1745,7 @@
     },
     {
       "sym": "KPIGREEN",
-      "price": 277.3,
+      "price": 312.35,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1776,7 +1777,7 @@
     },
     {
       "sym": "KIRLPNU",
-      "price": 538.45,
+      "price": 638.35,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1807,7 +1808,7 @@
     },
     {
       "sym": "PVRINOX",
-      "price": 1495.1,
+      "price": 1669.9,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",

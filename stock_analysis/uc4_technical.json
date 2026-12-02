@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-01T10:25:54+05:30",
-  "n": 15,
+  "generated_at": "2026-12-02T18:17:41+05:30",
+  "n": 16,
   "stocks": [
     {
       "sym": "TTML",
-      "price": 34.32,
+      "price": 32.11,
       "grade": "C",
       "confidence": 0,
       "uc": "UC4",
@@ -32,8 +32,38 @@
       }
     },
     {
+      "sym": "KRN",
+      "price": 1008.9,
+      "grade": "C",
+      "confidence": 0,
+      "uc": "UC4",
+      "desc": "",
+      "ret_rate": 2.58,
+      "avg_ret": 25.84,
+      "min_ret": 15.21,
+      "hold_days": 10,
+      "win_rate": 100.0,
+      "n_trades": 5,
+      "sharpe": 12.63,
+      "years": [
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "ctx_rsi": {
+        "min": 58.68,
+        "max": 73.09,
+        "avg": 64.92
+      },
+      "ctx_vol_r": {
+        "min": 1.06,
+        "max": 3.54,
+        "avg": 2.12
+      }
+    },
+    {
       "sym": "KOPRAN",
-      "price": 239.05,
+      "price": 297.8,
       "grade": "C",
       "confidence": 0,
       "uc": "UC4",
@@ -124,7 +154,7 @@
     },
     {
       "sym": "HAL",
-      "price": 4853.7,
+      "price": 5460.0,
       "grade": "C",
       "confidence": 0,
       "uc": "UC4",
@@ -184,7 +214,7 @@
     },
     {
       "sym": "RPEL",
-      "price": 1665.4,
+      "price": 2017.7,
       "grade": "C",
       "confidence": 0,
       "uc": "UC4",
@@ -214,7 +244,7 @@
     },
     {
       "sym": "EXICOM",
-      "price": 125.06,
+      "price": 123.97,
       "grade": "C",
       "confidence": 0,
       "uc": "UC4",
@@ -273,7 +303,7 @@
     },
     {
       "sym": "SALZERELEC",
-      "price": 466.25,
+      "price": 508.55,
       "grade": "C",
       "confidence": 0,
       "uc": "UC4",
@@ -302,7 +332,7 @@
     },
     {
       "sym": "THYROCARE",
-      "price": 456.3,
+      "price": 511.25,
       "grade": "C",
       "confidence": 0,
       "uc": "UC4",
@@ -362,7 +392,7 @@
     },
     {
       "sym": "ANURAS",
-      "price": 1143.5,
+      "price": 1362.7,
       "grade": "C",
       "confidence": 0,
       "uc": "UC4",
@@ -392,7 +422,7 @@
     },
     {
       "sym": "CENTEXT",
-      "price": 17.02,
+      "price": 16.25,
       "grade": "C",
       "confidence": 0,
       "uc": "UC4",
