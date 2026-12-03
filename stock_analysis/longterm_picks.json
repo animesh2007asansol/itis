@@ -1,65 +1,7 @@
 {
-  "generated_at": "2026-12-02T18:17:41+05:30",
-  "latest": "2026-12-02",
+  "generated_at": "2026-12-03T22:24:57+05:30",
+  "latest": "2026-12-03",
   "picks": [
-    {
-      "sym": "JINDALSTEL",
-      "price": 1134.3,
-      "longterm_score": 66,
-      "grade": "A",
-      "confidence": 100,
-      "best_uc": "UC1",
-      "best_desc": "Stock rises \u226510% over 2d \u2192 hold 15d",
-      "ret_rate": 1.27,
-      "avg_ret": 19.08,
-      "min_ret": 10.48,
-      "hold_days": 15,
-      "win_rate": 100.0,
-      "n_trades": 5,
-      "rsi": 46.93,
-      "ret20": 2.84,
-      "avg_turnover_cr": 93.51,
-      "uc1": {
-        "uc": "UC1",
-        "desc": "Stock rises \u226510% over 2d \u2192 hold 15d",
-        "ret_rate": 1.27,
-        "avg_ret": 19.08,
-        "min_ret": 10.48,
-        "hold_days": 15,
-        "win_rate": 100.0,
-        "n_trades": 5,
-        "sharpe": 12.05,
-        "years": [
-          "2020",
-          "2021",
-          "2022"
-        ],
-        "ctx_rsi": {
-          "min": 35.94,
-          "max": 73.2,
-          "avg": 55.06
-        },
-        "ctx_vol_r": {
-          "min": 1.08,
-          "max": 2.62,
-          "avg": 1.86
-        }
-      },
-      "uc2": null,
-      "uc3": null,
-      "uc4": null,
-      "val_results": {
-        "train": {
-          "wr": 100.0,
-          "avg_ret": 19.08,
-          "n": 5
-        },
-        "oos_23": null,
-        "oos_24": null,
-        "oos_25": null,
-        "recent": null
-      }
-    },
     {
       "sym": "SUNCLAYLTD",
       "price": 5390.1,
@@ -119,7 +61,7 @@
     },
     {
       "sym": "KRISHANA",
-      "price": 247.23,
+      "price": 244.77,
       "longterm_score": 60,
       "grade": "A",
       "confidence": 100,
@@ -131,9 +73,9 @@
       "hold_days": 30,
       "win_rate": 100.0,
       "n_trades": 4,
-      "rsi": 83.16,
-      "ret20": 34.61,
-      "avg_turnover_cr": 21.55,
+      "rsi": 80.51,
+      "ret20": 34.46,
+      "avg_turnover_cr": 21.57,
       "uc1": {
         "uc": "UC1",
         "desc": "Stock rises \u226520% over 3d \u2192 hold 30d",
@@ -292,6 +234,64 @@
       }
     },
     {
+      "sym": "JINDALSTEL",
+      "price": 1124.0,
+      "longterm_score": 56,
+      "grade": "A",
+      "confidence": 100,
+      "best_uc": "UC1",
+      "best_desc": "Stock rises \u226510% over 2d \u2192 hold 15d",
+      "ret_rate": 1.27,
+      "avg_ret": 19.08,
+      "min_ret": 10.48,
+      "hold_days": 15,
+      "win_rate": 100.0,
+      "n_trades": 5,
+      "rsi": 44.72,
+      "ret20": -0.39,
+      "avg_turnover_cr": 93.32,
+      "uc1": {
+        "uc": "UC1",
+        "desc": "Stock rises \u226510% over 2d \u2192 hold 15d",
+        "ret_rate": 1.27,
+        "avg_ret": 19.08,
+        "min_ret": 10.48,
+        "hold_days": 15,
+        "win_rate": 100.0,
+        "n_trades": 5,
+        "sharpe": 12.05,
+        "years": [
+          "2020",
+          "2021",
+          "2022"
+        ],
+        "ctx_rsi": {
+          "min": 35.94,
+          "max": 73.2,
+          "avg": 55.06
+        },
+        "ctx_vol_r": {
+          "min": 1.08,
+          "max": 2.62,
+          "avg": 1.86
+        }
+      },
+      "uc2": null,
+      "uc3": null,
+      "uc4": null,
+      "val_results": {
+        "train": {
+          "wr": 100.0,
+          "avg_ret": 19.08,
+          "n": 5
+        },
+        "oos_23": null,
+        "oos_24": null,
+        "oos_25": null,
+        "recent": null
+      }
+    },
+    {
       "sym": "IDFCFIRSTB",
       "price": 87.59,
       "longterm_score": 50,
@@ -409,7 +409,7 @@
     },
     {
       "sym": "CGPOWER",
-      "price": 818.0,
+      "price": 828.45,
       "longterm_score": 31,
       "grade": "A",
       "confidence": 100,
@@ -421,9 +421,9 @@
       "hold_days": 60,
       "win_rate": 100.0,
       "n_trades": 6,
-      "rsi": 33.98,
-      "ret20": -3.94,
-      "avg_turnover_cr": 259.4,
+      "rsi": 37.16,
+      "ret20": -5.86,
+      "avg_turnover_cr": 260.64,
       "uc1": {
         "uc": "UC1",
         "desc": "Stock rises \u226520% over 5d \u2192 hold 60d",
@@ -467,7 +467,7 @@
     },
     {
       "sym": "KIRLFER",
-      "price": 384.15,
+      "price": 382.8,
       "longterm_score": 25,
       "grade": "A",
       "confidence": 100,
@@ -479,9 +479,9 @@
       "hold_days": 30,
       "win_rate": 100.0,
       "n_trades": 4,
-      "rsi": 13.19,
-      "ret20": -18.42,
-      "avg_turnover_cr": 6.33,
+      "rsi": 9.55,
+      "ret20": -19.3,
+      "avg_turnover_cr": 6.28,
       "uc1": {
         "uc": "UC1",
         "desc": "Stock rises \u226520% over 3d \u2192 hold 30d",
@@ -524,7 +524,7 @@
     },
     {
       "sym": "KPITTECH",
-      "price": 515.5,
+      "price": 510.0,
       "longterm_score": 25,
       "grade": "A",
       "confidence": 100,
@@ -536,9 +536,9 @@
       "hold_days": 60,
       "win_rate": 100.0,
       "n_trades": 4,
-      "rsi": 49.66,
-      "ret20": -7.12,
-      "avg_turnover_cr": 174.4,
+      "rsi": 47.69,
+      "ret20": -8.81,
+      "avg_turnover_cr": 173.61,
       "uc1": {
         "uc": "UC1",
         "desc": "Stock rises \u226520% over 5d \u2192 hold 60d",
@@ -581,7 +581,7 @@
     },
     {
       "sym": "MASTEK",
-      "price": 1465.7,
+      "price": 1456.2,
       "longterm_score": 25,
       "grade": "A",
       "confidence": 100,
@@ -593,9 +593,9 @@
       "hold_days": 60,
       "win_rate": 100.0,
       "n_trades": 4,
-      "rsi": 45.55,
-      "ret20": -10.25,
-      "avg_turnover_cr": 20.61,
+      "rsi": 42.52,
+      "ret20": -10.67,
+      "avg_turnover_cr": 20.25,
       "uc1": {
         "uc": "UC1",
         "desc": "Stock rises \u226515% over 2d \u2192 hold 60d",

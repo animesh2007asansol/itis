@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-02T18:17:41+05:30",
-  "n": 76,
+  "generated_at": "2026-12-03T22:24:57+05:30",
+  "n": 77,
   "stocks": [
     {
       "sym": "CCCL",
@@ -64,18 +64,18 @@
     },
     {
       "sym": "CUPID",
-      "price": 431.15,
+      "price": 429.15,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
       "desc": "Stock rises \u226520% over 3d \u2192 hold 10d",
-      "ret_rate": 1.82,
-      "avg_ret": 18.2,
+      "ret_rate": 1.81,
+      "avg_ret": 18.08,
       "min_ret": 10.81,
       "hold_days": 10,
       "win_rate": 100.0,
       "n_trades": 5,
-      "sharpe": 9.53,
+      "sharpe": 9.52,
       "years": [
         "2023",
         "2025",
@@ -94,7 +94,7 @@
     },
     {
       "sym": "POCL",
-      "price": 372.2,
+      "price": 372.75,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -153,7 +153,7 @@
     },
     {
       "sym": "PARAS",
-      "price": 1426.7,
+      "price": 1431.9,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -214,7 +214,7 @@
     },
     {
       "sym": "JINDALSTEL",
-      "price": 1134.3,
+      "price": 1124.0,
       "grade": "A",
       "confidence": 100,
       "uc": "UC1",
@@ -304,7 +304,7 @@
     },
     {
       "sym": "NACLIND",
-      "price": 116.2,
+      "price": 114.74,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -365,7 +365,7 @@
     },
     {
       "sym": "CGPOWER",
-      "price": 818.0,
+      "price": 828.45,
       "grade": "A",
       "confidence": 100,
       "uc": "UC1",
@@ -395,7 +395,7 @@
     },
     {
       "sym": "INTELLECT",
-      "price": 559.45,
+      "price": 542.85,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -456,7 +456,7 @@
     },
     {
       "sym": "DBREALTY",
-      "price": 79.95,
+      "price": 79.97,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -487,7 +487,7 @@
     },
     {
       "sym": "PAISALO",
-      "price": 73.17,
+      "price": 72.95,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -517,7 +517,7 @@
     },
     {
       "sym": "SHREDIGCEM",
-      "price": 55.73,
+      "price": 55.58,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -547,7 +547,7 @@
     },
     {
       "sym": "EXICOM",
-      "price": 123.97,
+      "price": 140.76,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -577,7 +577,7 @@
     },
     {
       "sym": "KIRLOSBROS",
-      "price": 1567.4,
+      "price": 1567.7,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -607,7 +607,7 @@
     },
     {
       "sym": "KESORAMIND",
-      "price": 12.16,
+      "price": 12.18,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -637,7 +637,7 @@
     },
     {
       "sym": "SAREGAMA",
-      "price": 604.0,
+      "price": 628.25,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -667,7 +667,7 @@
     },
     {
       "sym": "VISAKAIND",
-      "price": 81.58,
+      "price": 82.51,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -698,7 +698,7 @@
     },
     {
       "sym": "LIKHITHA",
-      "price": 192.86,
+      "price": 191.14,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -729,7 +729,7 @@
     },
     {
       "sym": "KIRLFER",
-      "price": 384.15,
+      "price": 382.8,
       "grade": "A",
       "confidence": 100,
       "uc": "UC1",
@@ -754,36 +754,6 @@
         "min": 0.41,
         "max": 12.65,
         "avg": 5.12
-      }
-    },
-    {
-      "sym": "RPEL",
-      "price": 2017.7,
-      "grade": "C",
-      "confidence": 0,
-      "uc": "UC1",
-      "desc": "Stock rises \u226515% over 10d \u2192 hold 60d",
-      "ret_rate": 0.7,
-      "avg_ret": 41.81,
-      "min_ret": 12.71,
-      "hold_days": 60,
-      "win_rate": 100.0,
-      "n_trades": 5,
-      "sharpe": 4.24,
-      "years": [
-        "2024",
-        "2025",
-        "2026"
-      ],
-      "ctx_rsi": {
-        "min": 60.59,
-        "max": 72.32,
-        "avg": 66.33
-      },
-      "ctx_vol_r": {
-        "min": 0.49,
-        "max": 3.74,
-        "avg": 1.48
       }
     },
     {
@@ -848,8 +818,38 @@
       }
     },
     {
+      "sym": "RPEL",
+      "price": 1996.2,
+      "grade": "C",
+      "confidence": 0,
+      "uc": "UC1",
+      "desc": "Stock rises \u226515% over 10d \u2192 hold 60d",
+      "ret_rate": 0.69,
+      "avg_ret": 41.51,
+      "min_ret": 12.71,
+      "hold_days": 60,
+      "win_rate": 100.0,
+      "n_trades": 5,
+      "sharpe": 4.21,
+      "years": [
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "ctx_rsi": {
+        "min": 60.59,
+        "max": 72.32,
+        "avg": 66.33
+      },
+      "ctx_vol_r": {
+        "min": 0.49,
+        "max": 3.74,
+        "avg": 1.48
+      }
+    },
+    {
       "sym": "KPITTECH",
-      "price": 515.5,
+      "price": 510.0,
       "grade": "A",
       "confidence": 100,
       "uc": "UC1",
@@ -878,7 +878,7 @@
     },
     {
       "sym": "MASTEK",
-      "price": 1465.7,
+      "price": 1456.2,
       "grade": "A",
       "confidence": 100,
       "uc": "UC1",
@@ -937,7 +937,7 @@
     },
     {
       "sym": "JIOFIN",
-      "price": 219.3,
+      "price": 218.1,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -995,7 +995,7 @@
     },
     {
       "sym": "KRISHANA",
-      "price": 247.23,
+      "price": 244.77,
       "grade": "A",
       "confidence": 100,
       "uc": "UC1",
@@ -1084,7 +1084,7 @@
     },
     {
       "sym": "OFSS",
-      "price": 9761.0,
+      "price": 9565.0,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1175,7 +1175,7 @@
     },
     {
       "sym": "THYROCARE",
-      "price": 511.25,
+      "price": 525.55,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1207,7 +1207,7 @@
     },
     {
       "sym": "MANINDS",
-      "price": 738.25,
+      "price": 726.5,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1357,7 +1357,7 @@
     },
     {
       "sym": "JINDALSAW",
-      "price": 236.67,
+      "price": 236.68,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1388,7 +1388,7 @@
     },
     {
       "sym": "MOIL",
-      "price": 218.01,
+      "price": 224.62,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1418,7 +1418,7 @@
     },
     {
       "sym": "TVSHLTD",
-      "price": 12784.0,
+      "price": 12688.0,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1448,7 +1448,7 @@
     },
     {
       "sym": "DATAPATTNS",
-      "price": 4370.0,
+      "price": 4425.0,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1479,7 +1479,7 @@
     },
     {
       "sym": "ORIENTCEM",
-      "price": 122.15,
+      "price": 120.6,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1540,7 +1540,7 @@
     },
     {
       "sym": "KAJARIACER",
-      "price": 1237.7,
+      "price": 1249.1,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1600,7 +1600,7 @@
     },
     {
       "sym": "NEULANDLAB",
-      "price": 21520.0,
+      "price": 21720.0,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1631,7 +1631,7 @@
     },
     {
       "sym": "DHARMAJ",
-      "price": 245.87,
+      "price": 241.98,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1780,7 +1780,7 @@
     },
     {
       "sym": "NUVAMA",
-      "price": 1853.5,
+      "price": 1854.0,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1810,40 +1810,38 @@
       }
     },
     {
-      "sym": "BODALCHEM",
-      "price": 164.52,
+      "sym": "CYIENT",
+      "price": 1320.4,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
-      "desc": "Stock rises \u226515% over 2d \u2192 hold 60d",
+      "desc": "Stock rises \u226520% over 3d \u2192 hold 60d",
       "ret_rate": 0.37,
-      "avg_ret": 22.14,
-      "min_ret": 10.91,
+      "avg_ret": 22.04,
+      "min_ret": 10.99,
       "hold_days": 60,
       "win_rate": 100.0,
-      "n_trades": 7,
-      "sharpe": 5.05,
+      "n_trades": 4,
+      "sharpe": 2.83,
       "years": [
         "2020",
         "2021",
-        "2023",
-        "2025",
         "2026"
       ],
       "ctx_rsi": {
-        "min": 61.06,
-        "max": 96.3,
-        "avg": 73.62
+        "min": 67.8,
+        "max": 87.82,
+        "avg": 81.36
       },
       "ctx_vol_r": {
-        "min": 5.63,
-        "max": 12.08,
-        "avg": 9.07
+        "min": 1.21,
+        "max": 10.07,
+        "avg": 4.88
       }
     },
     {
       "sym": "LTTS",
-      "price": 4359.4,
+      "price": 4358.8,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -1992,6 +1990,38 @@
       }
     },
     {
+      "sym": "BODALCHEM",
+      "price": 141.84,
+      "grade": "C",
+      "confidence": 0,
+      "uc": "UC1",
+      "desc": "Stock rises \u226515% over 2d \u2192 hold 60d",
+      "ret_rate": 0.33,
+      "avg_ret": 19.57,
+      "min_ret": 10.91,
+      "hold_days": 60,
+      "win_rate": 100.0,
+      "n_trades": 7,
+      "sharpe": 4.5,
+      "years": [
+        "2020",
+        "2021",
+        "2023",
+        "2025",
+        "2026"
+      ],
+      "ctx_rsi": {
+        "min": 61.06,
+        "max": 96.3,
+        "avg": 73.62
+      },
+      "ctx_vol_r": {
+        "min": 5.63,
+        "max": 12.08,
+        "avg": 9.07
+      }
+    },
+    {
       "sym": "CADILAHC",
       "price": 345.95,
       "grade": "A",
@@ -2022,7 +2052,7 @@
     },
     {
       "sym": "TMB",
-      "price": 829.3,
+      "price": 787.8,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -2175,7 +2205,7 @@
     },
     {
       "sym": "CAPACITE",
-      "price": 176.4,
+      "price": 173.38,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -2206,7 +2236,7 @@
     },
     {
       "sym": "GILLETTE",
-      "price": 7314.0,
+      "price": 7401.0,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
@@ -2236,7 +2266,7 @@
     },
     {
       "sym": "HDFCSML250",
-      "price": 181.91,
+      "price": 182.14,
       "grade": "C",
       "confidence": 0,
       "uc": "UC1",
