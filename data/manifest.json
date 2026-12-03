@@ -1,4 +1,21 @@
 {
+  "2026-12-03": {
+    "fetched_at": "2026-12-03T15:12:28.433796Z",
+    "results": {
+      "equity": true,
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
+    },
+    "success": true,
+    "files": {
+      "equity": "data/equity/2026/12/2026-12-03.csv",
+      "fo": "data/fo/2026/12/2026-12-03.csv",
+      "index": "data/index/2026/12/2026-12-03.csv"
+    }
+  },
   "2026-12-02": {
     "fetched_at": "2026-12-02T11:28:05.440858Z",
     "results": {
