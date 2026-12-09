@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05T04:59:14",
-  "today_ist": "2026-12-05",
+  "generated_at": "2026-12-09T07:33:25",
+  "today_ist": "2026-12-09",
   "last_fetch": "2026-12-03",
   "alert_window": "2026-10-27 to 2026-12-03",
   "n_stocks": 235,
@@ -39,7 +39,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 226.12,
           "brk_pct": 12.58,
           "consol_days": 15,
@@ -64,7 +64,7 @@
           "peak_ret": 1.53,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens -0.1% below signal close)",
@@ -171,7 +171,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 131.75,
           "brk_pct": 11.48,
           "consol_days": 15,
@@ -196,7 +196,7 @@
           "peak_ret": -3.02,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -307,7 +307,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 288.75,
           "brk_pct": 25.77,
           "consol_days": 15,
@@ -332,7 +332,7 @@
           "peak_ret": 0.8,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "wait_for_dip",
           "entry_rec": "Wait for T+1 dip to ~-1.4% below signal close",
@@ -540,7 +540,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 115.98,
           "brk_pct": 39.32,
           "consol_days": 15,
@@ -565,7 +565,7 @@
           "peak_ret": 1.47,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -943,7 +943,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 3355.0,
           "brk_pct": 4.48,
           "consol_days": 15,
@@ -968,7 +968,7 @@
           "peak_ret": 3.05,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "wait_for_dip",
           "entry_rec": "Wait for T+1 dip to ~-1.3% below signal close",
@@ -1290,7 +1290,7 @@
       "alerts": [
         {
           "sig_date": "2026-10-30",
-          "days_since": 36,
+          "days_since": 40,
           "brk_close": 140.21,
           "brk_pct": 5.68,
           "consol_days": 15,
@@ -1316,7 +1316,7 @@
           "peak_ret": 21.5,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 36d ago \u2014 late stage",
+          "action": "Signal 40d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -1715,7 +1715,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 709.85,
           "brk_pct": 5.11,
           "consol_days": 15,
@@ -1740,7 +1740,7 @@
           "peak_ret": -2.13,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -1892,7 +1892,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 1060.8,
           "brk_pct": 2.71,
           "consol_days": 15,
@@ -1917,7 +1917,7 @@
           "peak_ret": 2.52,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -2405,7 +2405,7 @@
       "alerts": [
         {
           "sig_date": "2026-10-30",
-          "days_since": 36,
+          "days_since": 40,
           "brk_close": 237.2,
           "brk_pct": 3.11,
           "consol_days": 15,
@@ -2431,7 +2431,7 @@
           "peak_ret": 13.11,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 36d ago \u2014 late stage",
+          "action": "Signal 40d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -2635,7 +2635,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 581.65,
           "brk_pct": 31.55,
           "consol_days": 15,
@@ -2660,7 +2660,7 @@
           "peak_ret": -2.53,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "wait_for_dip",
           "entry_rec": "Wait for T+1 dip to ~-1.1% below signal close",
@@ -2986,7 +2986,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 25.02,
           "brk_pct": 1.54,
           "consol_days": 15,
@@ -3011,7 +3011,7 @@
           "peak_ret": -1.6,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -3466,7 +3466,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 172.79,
           "brk_pct": 3.13,
           "consol_days": 15,
@@ -3491,7 +3491,7 @@
           "peak_ret": -0.38,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "wait_for_dip",
           "entry_rec": "Wait for T+1 dip to ~-1.9% below signal close",
@@ -3611,7 +3611,7 @@
       "alerts": [
         {
           "sig_date": "2026-10-30",
-          "days_since": 36,
+          "days_since": 40,
           "brk_close": 310.1,
           "brk_pct": 2.51,
           "consol_days": 15,
@@ -3637,7 +3637,7 @@
           "peak_ret": 3.19,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 36d ago \u2014 late stage",
+          "action": "Signal 40d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -4023,7 +4023,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 140.74,
           "brk_pct": 25.02,
           "consol_days": 15,
@@ -4048,7 +4048,7 @@
           "peak_ret": -0.87,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -4564,7 +4564,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 116.92,
           "brk_pct": 7.16,
           "consol_days": 15,
@@ -4589,7 +4589,7 @@
           "peak_ret": -2.01,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "wait_for_dip",
           "entry_rec": "Wait for T+1 dip to ~-2.3% below signal close",
@@ -4726,7 +4726,7 @@
   "all_alerts": [
     {
       "sig_date": "2026-12-02",
-      "days_since": 3,
+      "days_since": 7,
       "brk_close": 226.12,
       "brk_pct": 12.58,
       "consol_days": 15,
@@ -4751,7 +4751,7 @@
       "peak_ret": 1.53,
       "hold_signal": false,
       "accel_signal": false,
-      "action": "Signal 3d ago \u2014 late stage",
+      "action": "Signal 7d ago \u2014 late stage",
       "buy_on": "LATE",
       "entry_type": "t1_open",
       "entry_rec": "Enter at T+1 open (opens -0.1% below signal close)",
@@ -4774,7 +4774,7 @@
     },
     {
       "sig_date": "2026-12-02",
-      "days_since": 3,
+      "days_since": 7,
       "brk_close": 131.75,
       "brk_pct": 11.48,
       "consol_days": 15,
@@ -4799,7 +4799,7 @@
       "peak_ret": -3.02,
       "hold_signal": false,
       "accel_signal": false,
-      "action": "Signal 3d ago \u2014 late stage",
+      "action": "Signal 7d ago \u2014 late stage",
       "buy_on": "LATE",
       "entry_type": "t1_open",
       "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -4822,7 +4822,7 @@
     },
     {
       "sig_date": "2026-12-02",
-      "days_since": 3,
+      "days_since": 7,
       "brk_close": 288.75,
       "brk_pct": 25.77,
       "consol_days": 15,
@@ -4847,7 +4847,7 @@
       "peak_ret": 0.8,
       "hold_signal": false,
       "accel_signal": false,
-      "action": "Signal 3d ago \u2014 late stage",
+      "action": "Signal 7d ago \u2014 late stage",
       "buy_on": "LATE",
       "entry_type": "wait_for_dip",
       "entry_rec": "Wait for T+1 dip to ~-1.4% below signal close",
@@ -4870,7 +4870,7 @@
     },
     {
       "sig_date": "2026-12-02",
-      "days_since": 3,
+      "days_since": 7,
       "brk_close": 115.98,
       "brk_pct": 39.32,
       "consol_days": 15,
@@ -4895,7 +4895,7 @@
       "peak_ret": 1.47,
       "hold_signal": false,
       "accel_signal": false,
-      "action": "Signal 3d ago \u2014 late stage",
+      "action": "Signal 7d ago \u2014 late stage",
       "buy_on": "LATE",
       "entry_type": "t1_open",
       "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -4918,7 +4918,7 @@
     },
     {
       "sig_date": "2026-12-02",
-      "days_since": 3,
+      "days_since": 7,
       "brk_close": 3355.0,
       "brk_pct": 4.48,
       "consol_days": 15,
@@ -4943,7 +4943,7 @@
       "peak_ret": 3.05,
       "hold_signal": false,
       "accel_signal": false,
-      "action": "Signal 3d ago \u2014 late stage",
+      "action": "Signal 7d ago \u2014 late stage",
       "buy_on": "LATE",
       "entry_type": "wait_for_dip",
       "entry_rec": "Wait for T+1 dip to ~-1.3% below signal close",
@@ -4966,7 +4966,7 @@
     },
     {
       "sig_date": "2026-12-02",
-      "days_since": 3,
+      "days_since": 7,
       "brk_close": 709.85,
       "brk_pct": 5.11,
       "consol_days": 15,
@@ -4991,7 +4991,7 @@
       "peak_ret": -2.13,
       "hold_signal": false,
       "accel_signal": false,
-      "action": "Signal 3d ago \u2014 late stage",
+      "action": "Signal 7d ago \u2014 late stage",
       "buy_on": "LATE",
       "entry_type": "t1_open",
       "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -5014,7 +5014,7 @@
     },
     {
       "sig_date": "2026-12-02",
-      "days_since": 3,
+      "days_since": 7,
       "brk_close": 1060.8,
       "brk_pct": 2.71,
       "consol_days": 15,
@@ -5039,7 +5039,7 @@
       "peak_ret": 2.52,
       "hold_signal": false,
       "accel_signal": false,
-      "action": "Signal 3d ago \u2014 late stage",
+      "action": "Signal 7d ago \u2014 late stage",
       "buy_on": "LATE",
       "entry_type": "t1_open",
       "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -5062,7 +5062,7 @@
     },
     {
       "sig_date": "2026-12-02",
-      "days_since": 3,
+      "days_since": 7,
       "brk_close": 581.65,
       "brk_pct": 31.55,
       "consol_days": 15,
@@ -5087,7 +5087,7 @@
       "peak_ret": -2.53,
       "hold_signal": false,
       "accel_signal": false,
-      "action": "Signal 3d ago \u2014 late stage",
+      "action": "Signal 7d ago \u2014 late stage",
       "buy_on": "LATE",
       "entry_type": "wait_for_dip",
       "entry_rec": "Wait for T+1 dip to ~-1.1% below signal close",
@@ -5110,7 +5110,7 @@
     },
     {
       "sig_date": "2026-12-02",
-      "days_since": 3,
+      "days_since": 7,
       "brk_close": 25.02,
       "brk_pct": 1.54,
       "consol_days": 15,
@@ -5135,7 +5135,7 @@
       "peak_ret": -1.6,
       "hold_signal": false,
       "accel_signal": false,
-      "action": "Signal 3d ago \u2014 late stage",
+      "action": "Signal 7d ago \u2014 late stage",
       "buy_on": "LATE",
       "entry_type": "t1_open",
       "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -5158,7 +5158,7 @@
     },
     {
       "sig_date": "2026-12-02",
-      "days_since": 3,
+      "days_since": 7,
       "brk_close": 172.79,
       "brk_pct": 3.13,
       "consol_days": 15,
@@ -5183,7 +5183,7 @@
       "peak_ret": -0.38,
       "hold_signal": false,
       "accel_signal": false,
-      "action": "Signal 3d ago \u2014 late stage",
+      "action": "Signal 7d ago \u2014 late stage",
       "buy_on": "LATE",
       "entry_type": "wait_for_dip",
       "entry_rec": "Wait for T+1 dip to ~-1.9% below signal close",
@@ -5206,7 +5206,7 @@
     },
     {
       "sig_date": "2026-12-02",
-      "days_since": 3,
+      "days_since": 7,
       "brk_close": 140.74,
       "brk_pct": 25.02,
       "consol_days": 15,
@@ -5231,7 +5231,7 @@
       "peak_ret": -0.87,
       "hold_signal": false,
       "accel_signal": false,
-      "action": "Signal 3d ago \u2014 late stage",
+      "action": "Signal 7d ago \u2014 late stage",
       "buy_on": "LATE",
       "entry_type": "t1_open",
       "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -5254,7 +5254,7 @@
     },
     {
       "sig_date": "2026-12-02",
-      "days_since": 3,
+      "days_since": 7,
       "brk_close": 116.92,
       "brk_pct": 7.16,
       "consol_days": 15,
@@ -5279,7 +5279,7 @@
       "peak_ret": -2.01,
       "hold_signal": false,
       "accel_signal": false,
-      "action": "Signal 3d ago \u2014 late stage",
+      "action": "Signal 7d ago \u2014 late stage",
       "buy_on": "LATE",
       "entry_type": "wait_for_dip",
       "entry_rec": "Wait for T+1 dip to ~-2.3% below signal close",
@@ -5302,7 +5302,7 @@
     },
     {
       "sig_date": "2026-10-30",
-      "days_since": 36,
+      "days_since": 40,
       "brk_close": 140.21,
       "brk_pct": 5.68,
       "consol_days": 15,
@@ -5328,7 +5328,7 @@
       "peak_ret": 21.5,
       "hold_signal": false,
       "accel_signal": false,
-      "action": "Signal 36d ago \u2014 late stage",
+      "action": "Signal 40d ago \u2014 late stage",
       "buy_on": "LATE",
       "entry_type": "t1_open",
       "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -5351,7 +5351,7 @@
     },
     {
       "sig_date": "2026-10-30",
-      "days_since": 36,
+      "days_since": 40,
       "brk_close": 237.2,
       "brk_pct": 3.11,
       "consol_days": 15,
@@ -5377,7 +5377,7 @@
       "peak_ret": 13.11,
       "hold_signal": false,
       "accel_signal": false,
-      "action": "Signal 36d ago \u2014 late stage",
+      "action": "Signal 40d ago \u2014 late stage",
       "buy_on": "LATE",
       "entry_type": "t1_open",
       "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -5400,7 +5400,7 @@
     },
     {
       "sig_date": "2026-10-30",
-      "days_since": 36,
+      "days_since": 40,
       "brk_close": 310.1,
       "brk_pct": 2.51,
       "consol_days": 15,
@@ -5426,7 +5426,7 @@
       "peak_ret": 3.19,
       "hold_signal": false,
       "accel_signal": false,
-      "action": "Signal 36d ago \u2014 late stage",
+      "action": "Signal 40d ago \u2014 late stage",
       "buy_on": "LATE",
       "entry_type": "t1_open",
       "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -5481,7 +5481,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 226.12,
           "brk_pct": 12.58,
           "consol_days": 15,
@@ -5506,7 +5506,7 @@
           "peak_ret": 1.53,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens -0.1% below signal close)",
@@ -7364,7 +7364,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 131.75,
           "brk_pct": 11.48,
           "consol_days": 15,
@@ -7389,7 +7389,7 @@
           "peak_ret": -3.02,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -7742,7 +7742,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 709.85,
           "brk_pct": 5.11,
           "consol_days": 15,
@@ -7767,7 +7767,7 @@
           "peak_ret": -2.13,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -8241,7 +8241,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 172.79,
           "brk_pct": 3.13,
           "consol_days": 15,
@@ -8266,7 +8266,7 @@
           "peak_ret": -0.38,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "wait_for_dip",
           "entry_rec": "Wait for T+1 dip to ~-1.9% below signal close",
@@ -11893,7 +11893,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 116.92,
           "brk_pct": 7.16,
           "consol_days": 15,
@@ -11918,7 +11918,7 @@
           "peak_ret": -2.01,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "wait_for_dip",
           "entry_rec": "Wait for T+1 dip to ~-2.3% below signal close",
@@ -16036,7 +16036,7 @@
       "alerts": [
         {
           "sig_date": "2026-10-30",
-          "days_since": 36,
+          "days_since": 40,
           "brk_close": 237.2,
           "brk_pct": 3.11,
           "consol_days": 15,
@@ -16062,7 +16062,7 @@
           "peak_ret": 13.11,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 36d ago \u2014 late stage",
+          "action": "Signal 40d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -19759,7 +19759,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 288.75,
           "brk_pct": 25.77,
           "consol_days": 15,
@@ -19784,7 +19784,7 @@
           "peak_ret": 0.8,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "wait_for_dip",
           "entry_rec": "Wait for T+1 dip to ~-1.4% below signal close",
@@ -20478,7 +20478,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 115.98,
           "brk_pct": 39.32,
           "consol_days": 15,
@@ -20503,7 +20503,7 @@
           "peak_ret": 1.47,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -22223,7 +22223,7 @@
       "alerts": [
         {
           "sig_date": "2026-10-30",
-          "days_since": 36,
+          "days_since": 40,
           "brk_close": 140.21,
           "brk_pct": 5.68,
           "consol_days": 15,
@@ -22249,7 +22249,7 @@
           "peak_ret": 21.5,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 36d ago \u2014 late stage",
+          "action": "Signal 40d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -22660,7 +22660,7 @@
       "alerts": [
         {
           "sig_date": "2026-10-30",
-          "days_since": 36,
+          "days_since": 40,
           "brk_close": 310.1,
           "brk_pct": 2.51,
           "consol_days": 15,
@@ -22686,7 +22686,7 @@
           "peak_ret": 3.19,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 36d ago \u2014 late stage",
+          "action": "Signal 40d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -30046,7 +30046,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 3355.0,
           "brk_pct": 4.48,
           "consol_days": 15,
@@ -30071,7 +30071,7 @@
           "peak_ret": 3.05,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "wait_for_dip",
           "entry_rec": "Wait for T+1 dip to ~-1.3% below signal close",
@@ -33582,7 +33582,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 1060.8,
           "brk_pct": 2.71,
           "consol_days": 15,
@@ -33607,7 +33607,7 @@
           "peak_ret": 2.52,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -51187,7 +51187,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 140.74,
           "brk_pct": 25.02,
           "consol_days": 15,
@@ -51212,7 +51212,7 @@
           "peak_ret": -0.87,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -53105,7 +53105,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 25.02,
           "brk_pct": 1.54,
           "consol_days": 15,
@@ -53130,7 +53130,7 @@
           "peak_ret": -1.6,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "t1_open",
           "entry_rec": "Enter at T+1 open (opens near/above signal close)",
@@ -55442,7 +55442,7 @@
       "alerts": [
         {
           "sig_date": "2026-12-02",
-          "days_since": 3,
+          "days_since": 7,
           "brk_close": 581.65,
           "brk_pct": 31.55,
           "consol_days": 15,
@@ -55467,7 +55467,7 @@
           "peak_ret": -2.53,
           "hold_signal": false,
           "accel_signal": false,
-          "action": "Signal 3d ago \u2014 late stage",
+          "action": "Signal 7d ago \u2014 late stage",
           "buy_on": "LATE",
           "entry_type": "wait_for_dip",
           "entry_rec": "Wait for T+1 dip to ~-1.1% below signal close",
