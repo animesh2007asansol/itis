@@ -1,0 +1,866 @@
+{
+  "symbol": "CUPID",
+  "sessions": 1677,
+  "from": "2020-01-01",
+  "to": "2026-12-03",
+  "split_date": "2024-09-27",
+  "adjustments": [],
+  "diagnostics": {
+    "files_used": 1677,
+    "sample_file": "data/equity/2025/08/2025-08-12.csv",
+    "column_map": {
+      "symbol": "symbol",
+      "date": "timestamp",
+      "open": "open",
+      "high": "high",
+      "low": "low",
+      "close": "close",
+      "volume": "tottrdqty",
+      "series": "series"
+    }
+  },
+  "candles": [
+    [
+      "2026-08-17",
+      294.51,
+      295.35,
+      235.11,
+      267.32
+    ],
+    [
+      "2026-08-18",
+      273.0,
+      285.7,
+      257.21,
+      284.03
+    ],
+    [
+      "2026-08-19",
+      285.45,
+      290.9,
+      277.21,
+      284.56
+    ],
+    [
+      "2026-08-20",
+      286.1,
+      286.1,
+      280.0,
+      282.43
+    ],
+    [
+      "2026-08-21",
+      281.99,
+      288.0,
+      281.9,
+      284.58
+    ],
+    [
+      "2026-08-24",
+      285.5,
+      291.9,
+      282.69,
+      286.41
+    ],
+    [
+      "2026-08-25",
+      287.45,
+      287.75,
+      281.0,
+      281.76
+    ],
+    [
+      "2026-08-26",
+      282.61,
+      285.0,
+      281.05,
+      283.99
+    ],
+    [
+      "2026-09-01",
+      280.0,
+      282.65,
+      266.5,
+      275.05
+    ],
+    [
+      "2026-09-02",
+      275.05,
+      282.3,
+      274.0,
+      280.7
+    ],
+    [
+      "2026-09-03",
+      281.85,
+      283.2,
+      277.05,
+      279.95
+    ],
+    [
+      "2026-09-04",
+      280.0,
+      287.0,
+      280.0,
+      283.15
+    ],
+    [
+      "2026-09-07",
+      283.7,
+      285.8,
+      280.05,
+      280.95
+    ],
+    [
+      "2026-09-08",
+      281.0,
+      282.35,
+      272.2,
+      274.8
+    ],
+    [
+      "2026-09-09",
+      275.4,
+      280.6,
+      265.45,
+      279.7
+    ],
+    [
+      "2026-09-10",
+      280.0,
+      282.8,
+      276.0,
+      277.45
+    ],
+    [
+      "2026-09-11",
+      275.0,
+      283.5,
+      275.0,
+      280.0
+    ],
+    [
+      "2026-09-15",
+      280.55,
+      286.85,
+      279.0,
+      284.4
+    ],
+    [
+      "2026-09-16",
+      284.5,
+      287.0,
+      276.0,
+      280.0
+    ],
+    [
+      "2026-09-17",
+      279.0,
+      281.6,
+      276.25,
+      279.15
+    ],
+    [
+      "2026-09-18",
+      280.3,
+      282.0,
+      251.1,
+      265.0
+    ],
+    [
+      "2026-09-21",
+      266.3,
+      271.3,
+      246.45,
+      251.3
+    ],
+    [
+      "2026-09-22",
+      251.0,
+      265.5,
+      246.0,
+      258.2
+    ],
+    [
+      "2026-09-23",
+      259.45,
+      276.4,
+      255.2,
+      273.85
+    ],
+    [
+      "2026-09-24",
+      274.9,
+      276.95,
+      263.5,
+      266.3
+    ],
+    [
+      "2026-09-25",
+      267.1,
+      274.3,
+      265.05,
+      270.0
+    ],
+    [
+      "2026-09-29",
+      264.0,
+      292.25,
+      262.0,
+      288.0
+    ],
+    [
+      "2026-09-30",
+      288.0,
+      312.0,
+      287.4,
+      311.65
+    ],
+    [
+      "2026-10-09",
+      358.65,
+      368.0,
+      331.0,
+      366.1
+    ],
+    [
+      "2026-10-14",
+      353.1,
+      364.0,
+      351.05,
+      354.6
+    ],
+    [
+      "2026-10-15",
+      355.0,
+      358.45,
+      346.1,
+      352.5
+    ],
+    [
+      "2026-10-16",
+      353.0,
+      357.65,
+      348.0,
+      353.7
+    ],
+    [
+      "2026-10-21",
+      336.5,
+      343.65,
+      322.0,
+      340.75
+    ],
+    [
+      "2026-10-22",
+      338.7,
+      341.4,
+      316.0,
+      320.05
+    ],
+    [
+      "2026-10-23",
+      320.85,
+      324.7,
+      302.3,
+      306.45
+    ],
+    [
+      "2026-10-27",
+      315.0,
+      328.7,
+      314.0,
+      316.6
+    ],
+    [
+      "2026-10-28",
+      317.0,
+      317.9,
+      309.0,
+      314.55
+    ],
+    [
+      "2026-10-30",
+      321.8,
+      328.25,
+      321.5,
+      324.55
+    ],
+    [
+      "2026-12-02",
+      433.7,
+      439.0,
+      425.4,
+      431.15
+    ],
+    [
+      "2026-12-03",
+      434.0,
+      434.5,
+      411.15,
+      429.15
+    ]
+  ],
+  "last_candle": {
+    "body%": 20.8,
+    "upper_wick%": 2.1,
+    "lower_wick%": 77.1
+  },
+  "targets": {
+    "next_day_green (close>open)": {
+      "base_rate_train": 0.395,
+      "base_rate_test": 0.471,
+      "rules_80pct_plus_train": 1239,
+      "perfect_train_rules": 55,
+      "perfect_rules_by_pure_luck_avg": 8.5,
+      "perfect_rules_tested_>=3": 11,
+      "perfect_rules_still_perfect": 0,
+      "survivors_top20": [
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "lower_wick>=50% & higher_high & NOT above_20dma",
+          "n_train": 15,
+          "train_hit": 0.933,
+          "train_wilson_low": 0.702,
+          "avg_ret_train": 0.83,
+          "worst_ret_train": -8.88,
+          "n_test": 8,
+          "test_hit": 1.0,
+          "active_today": false
+        },
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "higher_high & NOT lower_wick<50% & NOT above_20dma",
+          "n_train": 17,
+          "train_hit": 0.882,
+          "train_wilson_low": 0.657,
+          "avg_ret_train": 0.67,
+          "worst_ret_train": -8.88,
+          "n_test": 8,
+          "test_hit": 1.0,
+          "active_today": false
+        },
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "higher_high & NOT lower_wick<30% & NOT upper_wick<50%",
+          "n_train": 33,
+          "train_hit": 0.818,
+          "train_wilson_low": 0.656,
+          "avg_ret_train": 0.66,
+          "worst_ret_train": -11.7,
+          "n_test": 6,
+          "test_hit": 1.0,
+          "active_today": false
+        },
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "lower_wick>=50% & higher_low & NOT above_20dma",
+          "n_train": 20,
+          "train_hit": 0.85,
+          "train_wilson_low": 0.64,
+          "avg_ret_train": -0.06,
+          "worst_ret_train": -8.99,
+          "n_test": 6,
+          "test_hit": 1.0,
+          "active_today": false
+        },
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "higher_low & NOT lower_wick<50% & NOT above_20dma",
+          "n_train": 22,
+          "train_hit": 0.818,
+          "train_wilson_low": 0.615,
+          "avg_ret_train": -0.11,
+          "worst_ret_train": -8.99,
+          "n_test": 6,
+          "test_hit": 1.0,
+          "active_today": false
+        },
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "vol>1.5x_avg & NOT upper_wick<50% & NOT prev_red",
+          "n_train": 25,
+          "train_hit": 0.8,
+          "train_wilson_low": 0.609,
+          "avg_ret_train": 1.51,
+          "worst_ret_train": -5.63,
+          "n_test": 6,
+          "test_hit": 1.0,
+          "active_today": false
+        },
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "higher_low & NOT lower_wick<30% & NOT upper_wick<50%",
+          "n_train": 41,
+          "train_hit": 0.805,
+          "train_wilson_low": 0.66,
+          "avg_ret_train": 0.43,
+          "worst_ret_train": -11.7,
+          "n_test": 5,
+          "test_hit": 1.0,
+          "active_today": false
+        },
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "gap_up>0.5% & NOT lower_wick<30% & NOT upper_wick<50%",
+          "n_train": 26,
+          "train_hit": 0.885,
+          "train_wilson_low": 0.71,
+          "avg_ret_train": 1.25,
+          "worst_ret_train": -2.16,
+          "n_test": 4,
+          "test_hit": 1.0,
+          "active_today": false
+        },
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "NOT upper_wick<30% & NOT lower_wick<50% & NOT vol_up",
+          "n_train": 14,
+          "train_hit": 0.857,
+          "train_wilson_low": 0.601,
+          "avg_ret_train": -0.35,
+          "worst_ret_train": -8.99,
+          "n_test": 15,
+          "test_hit": 0.933,
+          "active_today": false
+        },
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "lower_wick>=50% & higher_low & NOT near_20d_high",
+          "n_train": 31,
+          "train_hit": 0.806,
+          "train_wilson_low": 0.637,
+          "avg_ret_train": 0.32,
+          "worst_ret_train": -8.99,
+          "n_test": 14,
+          "test_hit": 0.929,
+          "active_today": false
+        },
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "lower_wick>=50% & NOT red & NOT up_5d",
+          "n_train": 20,
+          "train_hit": 0.85,
+          "train_wilson_low": 0.64,
+          "avg_ret_train": 0.46,
+          "worst_ret_train": -8.88,
+          "n_test": 13,
+          "test_hit": 0.923,
+          "active_today": false
+        },
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "gap_up>0.5% & NOT lower_wick<50% & NOT up_5d",
+          "n_train": 25,
+          "train_hit": 0.84,
+          "train_wilson_low": 0.653,
+          "avg_ret_train": 0.67,
+          "worst_ret_train": -4.12,
+          "n_test": 12,
+          "test_hit": 0.917,
+          "active_today": false
+        },
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "lower_wick>=50% & NOT gap_up>0.5% & NOT above_20dma",
+          "n_train": 28,
+          "train_hit": 0.821,
+          "train_wilson_low": 0.644,
+          "avg_ret_train": 0.64,
+          "worst_ret_train": -8.88,
+          "n_test": 12,
+          "test_hit": 0.917,
+          "active_today": false
+        },
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "lower_wick>=50% & gap_up>0.5% & NOT up_5d",
+          "n_train": 24,
+          "train_hit": 0.833,
+          "train_wilson_low": 0.641,
+          "avg_ret_train": 0.7,
+          "worst_ret_train": -4.12,
+          "n_test": 12,
+          "test_hit": 0.917,
+          "active_today": false
+        },
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "green & lower_wick>=50% & NOT up_5d",
+          "n_train": 18,
+          "train_hit": 0.833,
+          "train_wilson_low": 0.608,
+          "avg_ret_train": 0.37,
+          "worst_ret_train": -8.88,
+          "n_test": 11,
+          "test_hit": 0.909,
+          "active_today": false
+        },
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "green & NOT lower_wick<50% & NOT up_5d",
+          "n_train": 18,
+          "train_hit": 0.833,
+          "train_wilson_low": 0.608,
+          "avg_ret_train": 0.37,
+          "worst_ret_train": -8.88,
+          "n_test": 11,
+          "test_hit": 0.909,
+          "active_today": false
+        },
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "lower_wick>=50% & close_top30% & NOT above_20dma",
+          "n_train": 21,
+          "train_hit": 0.81,
+          "train_wilson_low": 0.6,
+          "avg_ret_train": 0.3,
+          "worst_ret_train": -8.88,
+          "n_test": 11,
+          "test_hit": 0.909,
+          "active_today": false
+        },
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "close_top30% & NOT lower_wick<50% & NOT above_20dma",
+          "n_train": 21,
+          "train_hit": 0.81,
+          "train_wilson_low": 0.6,
+          "avg_ret_train": 0.3,
+          "worst_ret_train": -8.88,
+          "n_test": 11,
+          "test_hit": 0.909,
+          "active_today": false
+        },
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "lower_wick>=50% & NOT above_20dma & NOT up_5d",
+          "n_train": 37,
+          "train_hit": 0.838,
+          "train_wilson_low": 0.689,
+          "avg_ret_train": 0.72,
+          "worst_ret_train": -8.88,
+          "n_test": 21,
+          "test_hit": 0.905,
+          "active_today": false
+        },
+        {
+          "target": "next_day_green (close>open)",
+          "side": "DOWN",
+          "rule": "NOT lower_wick<50% & NOT above_20dma & NOT up_5d",
+          "n_train": 40,
+          "train_hit": 0.8,
+          "train_wilson_low": 0.652,
+          "avg_ret_train": 0.51,
+          "worst_ret_train": -8.88,
+          "n_test": 21,
+          "test_hit": 0.905,
+          "active_today": false
+        }
+      ],
+      "survivors_active_today": []
+    },
+    "next_day_close_up": {
+      "base_rate_train": 0.483,
+      "base_rate_test": 0.565,
+      "rules_80pct_plus_train": 400,
+      "perfect_train_rules": 6,
+      "perfect_rules_by_pure_luck_avg": 2.2,
+      "perfect_rules_tested_>=3": 3,
+      "perfect_rules_still_perfect": 0,
+      "survivors_top20": [
+        {
+          "target": "next_day_close_up",
+          "side": "UP",
+          "rule": "prev_green & NOT body<40% & NOT lower_wick<50%",
+          "n_train": 12,
+          "train_hit": 0.917,
+          "train_wilson_low": 0.646,
+          "avg_ret_train": 3.32,
+          "worst_ret_train": -1.63,
+          "n_test": 3,
+          "test_hit": 1.0,
+          "active_today": false
+        },
+        {
+          "target": "next_day_close_up",
+          "side": "UP",
+          "rule": "NOT body<40% & NOT lower_wick<50% & NOT prev_red",
+          "n_train": 22,
+          "train_hit": 0.818,
+          "train_wilson_low": 0.615,
+          "avg_ret_train": 2.77,
+          "worst_ret_train": -4.87,
+          "n_test": 3,
+          "test_hit": 1.0,
+          "active_today": false
+        }
+      ],
+      "survivors_active_today": []
+    },
+    "close_up_in_5d": {
+      "base_rate_train": 0.499,
+      "base_rate_test": 0.611,
+      "rules_80pct_plus_train": 109,
+      "perfect_train_rules": 0,
+      "perfect_rules_by_pure_luck_avg": 6.0,
+      "perfect_rules_tested_>=3": 0,
+      "perfect_rules_still_perfect": 0,
+      "survivors_top20": [
+        {
+          "target": "close_up_in_5d",
+          "side": "UP",
+          "rule": "upper_wick<10% & lower_wick<30% & near_20d_high",
+          "n_train": 13,
+          "train_hit": 0.923,
+          "train_wilson_low": 0.667,
+          "avg_ret_train": 5.6,
+          "worst_ret_train": -4.3,
+          "n_test": 26,
+          "test_hit": 0.846,
+          "active_today": false
+        },
+        {
+          "target": "close_up_in_5d",
+          "side": "UP",
+          "rule": "upper_wick<10% & near_20d_high & NOT lower_wick>=30%",
+          "n_train": 13,
+          "train_hit": 0.923,
+          "train_wilson_low": 0.667,
+          "avg_ret_train": 5.6,
+          "worst_ret_train": -4.3,
+          "n_test": 26,
+          "test_hit": 0.846,
+          "active_today": false
+        },
+        {
+          "target": "close_up_in_5d",
+          "side": "UP",
+          "rule": "lower_wick<30% & near_20d_high & NOT upper_wick>=10%",
+          "n_train": 13,
+          "train_hit": 0.923,
+          "train_wilson_low": 0.667,
+          "avg_ret_train": 5.6,
+          "worst_ret_train": -4.3,
+          "n_test": 26,
+          "test_hit": 0.846,
+          "active_today": false
+        },
+        {
+          "target": "close_up_in_5d",
+          "side": "UP",
+          "rule": "gap_down<-0.5% & higher_low & range_expanding",
+          "n_train": 11,
+          "train_hit": 0.909,
+          "train_wilson_low": 0.623,
+          "avg_ret_train": 6.28,
+          "worst_ret_train": -5.03,
+          "n_test": 5,
+          "test_hit": 0.8,
+          "active_today": false
+        }
+      ],
+      "survivors_active_today": []
+    },
+    "close_up_in_20d": {
+      "base_rate_train": 0.521,
+      "base_rate_test": 0.692,
+      "rules_80pct_plus_train": 148,
+      "perfect_train_rules": 11,
+      "perfect_rules_by_pure_luck_avg": 5.7,
+      "perfect_rules_tested_>=3": 6,
+      "perfect_rules_still_perfect": 3,
+      "survivors_top20": [
+        {
+          "target": "close_up_in_20d",
+          "side": "DOWN",
+          "rule": "NOT green & NOT red & NOT near_20d_high",
+          "n_train": 11,
+          "train_hit": 1.0,
+          "train_wilson_low": 0.741,
+          "avg_ret_train": 40.28,
+          "worst_ret_train": 0.39,
+          "n_test": 3,
+          "test_hit": 1.0,
+          "active_today": false
+        },
+        {
+          "target": "close_up_in_20d",
+          "side": "DOWN",
+          "rule": "NOT green & NOT red & NOT above_5dma",
+          "n_train": 8,
+          "train_hit": 1.0,
+          "train_wilson_low": 0.676,
+          "avg_ret_train": 31.35,
+          "worst_ret_train": 0.39,
+          "n_test": 3,
+          "test_hit": 1.0,
+          "active_today": false
+        },
+        {
+          "target": "close_up_in_20d",
+          "side": "DOWN",
+          "rule": "NOT green & NOT red & NOT up_5d",
+          "n_train": 8,
+          "train_hit": 1.0,
+          "train_wilson_low": 0.676,
+          "avg_ret_train": 43.32,
+          "worst_ret_train": 2.84,
+          "n_test": 3,
+          "test_hit": 1.0,
+          "active_today": false
+        },
+        {
+          "target": "close_up_in_20d",
+          "side": "UP",
+          "rule": "close_top30% & gap_down<-0.5% & prev_green",
+          "n_train": 19,
+          "train_hit": 0.842,
+          "train_wilson_low": 0.624,
+          "avg_ret_train": 22.45,
+          "worst_ret_train": -94.8,
+          "n_test": 13,
+          "test_hit": 0.923,
+          "active_today": false
+        },
+        {
+          "target": "close_up_in_20d",
+          "side": "UP",
+          "rule": "close_top30% & gap_down<-0.5% & NOT prev_red",
+          "n_train": 19,
+          "train_hit": 0.842,
+          "train_wilson_low": 0.624,
+          "avg_ret_train": 22.45,
+          "worst_ret_train": -94.8,
+          "n_test": 13,
+          "test_hit": 0.923,
+          "active_today": false
+        },
+        {
+          "target": "close_up_in_20d",
+          "side": "UP",
+          "rule": "lower_wick>=50% & prev_green & NOT gap_up>0.5%",
+          "n_train": 16,
+          "train_hit": 0.875,
+          "train_wilson_low": 0.64,
+          "avg_ret_train": 12.4,
+          "worst_ret_train": -6.86,
+          "n_test": 27,
+          "test_hit": 0.889,
+          "active_today": false
+        },
+        {
+          "target": "close_up_in_20d",
+          "side": "UP",
+          "rule": "lower_wick>=50% & NOT gap_up>0.5% & NOT prev_red",
+          "n_train": 16,
+          "train_hit": 0.875,
+          "train_wilson_low": 0.64,
+          "avg_ret_train": 12.4,
+          "worst_ret_train": -6.86,
+          "n_test": 27,
+          "test_hit": 0.889,
+          "active_today": false
+        },
+        {
+          "target": "close_up_in_20d",
+          "side": "UP",
+          "rule": "prev_green & NOT lower_wick<50% & NOT gap_up>0.5%",
+          "n_train": 16,
+          "train_hit": 0.875,
+          "train_wilson_low": 0.64,
+          "avg_ret_train": 12.4,
+          "worst_ret_train": -6.86,
+          "n_test": 27,
+          "test_hit": 0.889,
+          "active_today": false
+        },
+        {
+          "target": "close_up_in_20d",
+          "side": "UP",
+          "rule": "NOT lower_wick<50% & NOT gap_up>0.5% & NOT prev_red",
+          "n_train": 16,
+          "train_hit": 0.875,
+          "train_wilson_low": 0.64,
+          "avg_ret_train": 12.4,
+          "worst_ret_train": -6.86,
+          "n_test": 27,
+          "test_hit": 0.889,
+          "active_today": false
+        },
+        {
+          "target": "close_up_in_20d",
+          "side": "UP",
+          "rule": "body>=40% & upper_wick<10% & near_20d_high",
+          "n_train": 21,
+          "train_hit": 0.81,
+          "train_wilson_low": 0.6,
+          "avg_ret_train": 16.76,
+          "worst_ret_train": -12.23,
+          "n_test": 41,
+          "test_hit": 0.854,
+          "active_today": false
+        },
+        {
+          "target": "close_up_in_20d",
+          "side": "UP",
+          "rule": "body>=40% & near_20d_high & NOT upper_wick>=10%",
+          "n_train": 21,
+          "train_hit": 0.81,
+          "train_wilson_low": 0.6,
+          "avg_ret_train": 16.76,
+          "worst_ret_train": -12.23,
+          "n_test": 41,
+          "test_hit": 0.854,
+          "active_today": false
+        },
+        {
+          "target": "close_up_in_20d",
+          "side": "UP",
+          "rule": "upper_wick<10% & near_20d_high & NOT body<40%",
+          "n_train": 21,
+          "train_hit": 0.81,
+          "train_wilson_low": 0.6,
+          "avg_ret_train": 16.76,
+          "worst_ret_train": -12.23,
+          "n_test": 41,
+          "test_hit": 0.854,
+          "active_today": false
+        },
+        {
+          "target": "close_up_in_20d",
+          "side": "UP",
+          "rule": "gap_down<-0.5% & sweep_high & NOT near_20d_high",
+          "n_train": 21,
+          "train_hit": 0.81,
+          "train_wilson_low": 0.6,
+          "avg_ret_train": 13.15,
+          "worst_ret_train": -13.24,
+          "n_test": 5,
+          "test_hit": 0.8,
+          "active_today": false
+        }
+      ],
+      "survivors_active_today": []
+    }
+  }
+}
