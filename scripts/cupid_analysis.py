@@ -185,7 +185,7 @@ def targets(d):
              for k in T}
     return T, R, valid
 
-def search(F, y, ret, valid, tr_idx, te_idx, label):
+def search(F, y, ret, valid, tr_idx, te_idx, label, all_idx=None):
     names = list(F.columns)
     lits = [(n, F[n].values) for n in names] + [("NOT " + n, ~F[n].values) for n in names]
     yv, rv, vv = y.values, ret.values, valid.values
@@ -207,7 +207,7 @@ def search(F, y, ret, valid, tr_idx, te_idx, label):
                 b = te_idx[m[te_idx]]
                 tacc = (yv[b].mean() if side == "UP" else 1 - yv[b].mean()) if len(b) else None
                 sign = 1 if side == "UP" else -1
-                found.append({
+                rec = {
                     "target": label, "side": side,
                     "rule": " & ".join(n for n, _ in combo),
                     "n_train": int(len(a)), "train_hit": round(float(acc), 3),
@@ -217,23 +217,50 @@ def search(F, y, ret, valid, tr_idx, te_idx, label):
                     "n_test": int(len(b)),
                     "test_hit": None if tacc is None else round(float(tacc), 3),
                     "active_today": bool(m_today(combo)),
-                })
+                }
+                if all_idx is not None:
+                    fa = all_idx[m[all_idx]]
+                    fh = yv[fa].mean() if len(fa) else 0.0
+                    facc = fh if side == "UP" else 1 - fh
+                    rec["full_n"] = int(len(fa))
+                    rec["full_acc"] = round(float(facc), 4)
+                    if facc == 1.0 and len(fa) >= MIN_OCC:
+                        rec["_idx"] = fa.tolist()
+                found.append(rec)
     return found
 
 def m_today(combo):
     return np.logical_and.reduce([v[-1] for _, v in combo])
+
+HORIZON = {
+    "next_day_green (close>open)": "next session",
+    "next_day_close_up": "next session",
+    "close_up_in_5d": "within 5 sessions",
+    "close_up_in_20d": "within 20 sessions",
+}
+MEASURE = {
+    "next_day_green (close>open)": "Move = next day open to next day close",
+    "next_day_close_up": "Move = next day close vs signal day close",
+    "close_up_in_5d": "Move = close 5 sessions later vs signal day close",
+    "close_up_in_20d": "Move = close 20 sessions later vs signal day close",
+}
 
 HTML = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pattern scan</title><style>
 body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;padding:16px;background:#f6f7f9;color:#1a1a1a;max-width:980px;margin:auto}
 h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:0 0 8px}.sub{color:#666;font-size:13px;margin-bottom:14px}
 .card{background:#fff;border:1px solid #e2e4e8;border-radius:10px;padding:14px;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.alert{border:2px solid #0f7b5f}.alert.none{border:2px solid #c9ccd2}
+.al{padding:8px 0;border-bottom:1px solid #eee}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}
 .m{background:#f1f3f6;border-radius:8px;padding:8px 10px}.m b{display:block;font-size:19px}.m span{font-size:12px;color:#666}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px;border-bottom:1px solid #eee}
-th{color:#666;font-weight:500}.up{color:#0f7b5f}.down{color:#b3261e}.on{background:#fff6d6}
+th{color:#666;font-weight:500}.up{color:#0f7b5f}.down{color:#b3261e}
+details.blk{border:1px solid #e2e4e8;border-radius:8px;padding:8px 10px;margin-bottom:8px}
+details.blk.on{background:#fff6d6;border-color:#f0d78c}
+summary{cursor:pointer;font-size:13px}
 .warn{background:#fff3cd;border:1px solid #f0d78c;padding:10px;border-radius:8px;font-size:13px;margin-bottom:14px}
-.small{font-size:12px;color:#666;overflow-wrap:anywhere}svg{width:100%;height:auto}
+.small{font-size:12px;color:#666;overflow-wrap:anywhere;margin:4px 0}svg{width:100%;height:auto}
 </style></head><body><div id="app"></div>
 <script id="data" type="application/json">__DATA__</script>
 <script>
@@ -241,9 +268,22 @@ const D=JSON.parse(document.getElementById('data').textContent);
 const app=document.getElementById('app');
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 const pc=v=>v===null||v===undefined?'-':Math.round(v*100)+'%';
-app.append(el('h1','',D.symbol+' - always up / always down scan'));
-app.append(el('div','sub',D.sessions+' sessions, '+D.from+' to '+D.to+'. Rules found before '+D.split_date+', then checked on later data.'));
-app.append(el('div','warn','Past patterns can fail, and a rule found by searching thousands of combinations is often luck. Trust only rules that also worked on the later data. Not investment advice.'));
+const fl=v=>v<0.0001?'under 0.01%':(v*100).toFixed(v<0.01?2:1)+'%';
+app.append(el('h1','',D.symbol+' - rules with a perfect record'));
+app.append(el('div','sub',D.sessions+' sessions, '+D.from+' to '+D.to+'. Latest candle: '+D.signal_date+'.'));
+app.append(el('div','warn','A rule that was right every time in the past can still be luck, because thousands of rules were tried. Always read the luck column. Not investment advice.'));
+const al=el('div','card alert');
+al.append(el('h2','','Alert for '+D.next_session+' (based on the '+D.signal_date+' candle)'));
+let any=0;
+Object.entries(D.targets).forEach(([name,t])=>{t.alerts.forEach(r=>{any++;
+ const b=el('div','al');
+ b.append(el('b',r.side==='UP'?'up':'down',(r.side==='UP'?'EXPECT UP':'EXPECT DOWN')+' - '+name+' ('+D.horizons[name]+')'));
+ b.append(el('div','small','Rule: '+r.rule));
+ b.append(el('div','small','Past record: right '+r.full_n+' of '+r.full_n+' times. Average move '+r.avg_move+'%, worst '+r.worst_move+'%. Chance of this by luck alone: '+fl(r.luck_chance)+'.'));
+ al.append(b)})});
+if(!any){al.className='card alert none';al.append(el('p','','No alert. No rule with a perfect record fires on the latest candle.'))}
+al.append(el('p','small','Weekends are skipped, market holidays are not.'));
+app.append(al);
 const lc=D.last_candle;
 const c0=el('div','card');c0.append(el('h2','','Latest candle'));
 const g0=el('div','grid');
@@ -260,20 +300,23 @@ if(D.candles&&D.candles.length){
  s+='</svg>';const w2=el('div');w2.innerHTML=s;c.append(w2);app.append(c);
 }
 Object.entries(D.targets).forEach(([name,t])=>{
- const c=el('div','card');c.append(el('h2','',name));
+ const c=el('div','card');c.append(el('h2','',name+' ('+D.horizons[name]+')'));
  const g=el('div','grid');
- [['Base rate (earlier)',pc(t.base_rate_train)],['Base rate (later)',pc(t.base_rate_test)],
-  ['100% rules found',t.perfect_train_rules],['Expected by luck','~'+t.perfect_rules_by_pure_luck_avg],
-  ['Still perfect later',t.perfect_rules_still_perfect+' / '+t['perfect_rules_tested_>=3']],
-  ['Active on last candle',t.survivors_active_today.length]].forEach(([k,v])=>{const m=el('div','m');m.append(el('b','',v),el('span','',k));g.append(m)});
+ [['Happened on any day',pc(t.base_full)],['Perfect rules found',t.n_perfect],['Expected by luck','~'+t.perfect_rules_by_pure_luck_avg],
+  ['Active today',t.alerts.length]].forEach(([k,v])=>{const m=el('div','m');m.append(el('b','',v),el('span','',k));g.append(m)});
  c.append(g);
- const rows=t.survivors_top20;
- if(!rows.length){c.append(el('p','small','No rule passed both the earlier and later periods.'))}
- else{
-  const tb=el('table');const hd=el('tr');['Side','Rule','Earlier','n','Later','n','Worst'].forEach(h=>hd.append(el('th','',h)));tb.append(hd);
-  rows.forEach(r=>{const tr=el('tr',r.active_today?'on':'');
-   const sd=el('td',r.side==='UP'?'up':'down',r.side);tr.append(sd,el('td','',r.rule),el('td','',pc(r.train_hit)),el('td','',r.n_train),el('td','',pc(r.test_hit)),el('td','',r.n_test),el('td','',r.worst_ret_train+'%'));tb.append(tr)});
-  c.append(tb);c.append(el('p','small','Highlighted rows are active on the latest candle. "Worst" is the worst earlier result, in the rule\\'s direction.'))}
+ if(t.base_full>=0.85||t.base_full<=0.15)c.append(el('div','warn','On a typical day this outcome already happened '+pc(t.base_full)+' of the time, so almost any rule looks perfect. Weigh the luck column heavily.'));
+ c.append(el('div','small',D.measures[name]+'. Tap a rule to see every past date.'));
+ if(!t.solid_top.length)c.append(el('p','small','No rule had a perfect record with enough cases.'));
+ t.solid_top.forEach(r=>{
+  const blk=el('details','blk'+(r.active_today?' on':''));
+  blk.append(el('summary','',r.side+' | '+r.rule+' | right '+r.full_n+'/'+r.full_n+' | luck '+fl(r.luck_chance)+(r.active_today?' | ACTIVE TODAY':'')));
+  blk.append(el('div','small','Average move '+r.avg_move+'%, worst '+r.worst_move+'%. Check on the later period: '+(r.n_test?Math.round(r.test_hit*r.n_test)+' of '+r.n_test+' right':'no cases')+'.'));
+  const tb=el('table');const hd=el('tr');['Signal date','Result','Move'].forEach(h=>hd.append(el('th','',h)));tb.append(hd);
+  r.events.slice().reverse().forEach(e=>{const tr=el('tr');tr.append(el('td','',e.d),el('td',e.ok?'up':'down',e.ok?'Correct':'Wrong'),el('td','',e.r+'%'));tb.append(tr)});
+  blk.append(tb);
+  if(r.full_n>r.events.length)blk.append(el('div','small','Showing the latest '+r.events.length+' of '+r.full_n+' dates.'));
+  c.append(blk)});
  app.append(c)});
 const dg=el('div','card');dg.append(el('h2','','Data check'));
 dg.append(el('p','small','Files used: '+D.diagnostics.files_used+'. Example: '+D.diagnostics.sample_file));
@@ -283,9 +326,33 @@ app.append(dg);
 </script></body></html>"""
 
 def write_html(report):
-    blob = json.dumps(report, default=str).replace("</", "<\\\\/")
+    blob = json.dumps(report, default=str).replace("</", "<\\/")
     with open(os.path.join(OUT_DIR, "cupid_report.html"), "w", encoding="utf-8") as fh:
         fh.write(HTML.replace("__DATA__", blob))
+
+def build_solid(found, d, y, ret, valid, all_idx):
+    yv, rv = y.values, ret.values
+    base_full = float(yv[all_idx][valid.values[all_idx]].mean())
+    raw = [f for f in found if "_idx" in f]
+    seen = {}
+    for f in sorted(raw, key=lambda f: (f["rule"].count(" & "), len(f["rule"]))):
+        key = (f["side"], tuple(f["_idx"]))
+        if key not in seen:
+            seen[key] = f
+    solid = []
+    for f in seen.values():
+        sign = 1 if f["side"] == "UP" else -1
+        ids = f.pop("_idx")
+        p = base_full if f["side"] == "UP" else 1 - base_full
+        f["luck_chance"] = float(f"{p ** f['full_n']:.3g}")
+        moves = [float(rv[i]) * sign for i in ids]
+        f["avg_move"] = round(float(np.mean(moves)), 2)
+        f["worst_move"] = round(float(np.min(moves)), 2)
+        f["events"] = [{"d": str(d.index[i].date()), "r": round(float(rv[i]) * sign, 2),
+                        "ok": bool(yv[i] == (f["side"] == "UP"))} for i in ids[-60:]]
+        solid.append(f)
+    solid.sort(key=lambda f: (f["luck_chance"], -f["full_n"]))
+    return base_full, solid
 
 def main():
     d = load()
@@ -298,51 +365,53 @@ def main():
     T, R, V = targets(d)
     cut = int(n * SPLIT)
     idx = np.arange(n)
-    tr_idx, te_idx = idx[30:cut], idx[cut:]
+    tr_idx, te_idx, all_idx = idx[30:cut], idx[cut:], idx[30:]
+    sig_date = d.index[-1]
+    nxt = pd.bdate_range(start=sig_date + pd.Timedelta(days=1), periods=1)[0]
     report = {"symbol": SYMBOL, "sessions": n, "from": str(d.index[0].date()),
               "to": str(d.index[-1].date()), "split_date": str(d.index[cut].date()),
-              "adjustments": notes, "diagnostics": {"files_used": len(DIAG["files_used"]), "sample_file": (DIAG["files_used"] or [""])[0], "column_map": DIAG["column_map"]},
-              "candles": [[str(i.date()), round(r.O,2), round(r.H,2), round(r.L,2), round(r.C,2)] for i, r in d.tail(40).iterrows()], "last_candle": {k: round(float(v), 1) for k, v in last.items()},
+              "signal_date": str(sig_date.date()), "next_session": str(nxt.date()),
+              "horizons": HORIZON, "measures": MEASURE,
+              "adjustments": notes,
+              "diagnostics": {"files_used": len(DIAG["files_used"]), "sample_file": (DIAG["files_used"] or [""])[0],
+                              "column_map": DIAG["column_map"]},
+              "candles": [[str(i.date()), round(r.O, 2), round(r.H, 2), round(r.L, 2), round(r.C, 2)]
+                          for i, r in d.tail(40).iterrows()],
+              "last_candle": {k: round(float(v), 1) for k, v in last.items()},
               "targets": {}}
-    md = [f"# {SYMBOL} always-up / always-down scan",
-          f"{n} sessions, {d.index[0].date()} to {d.index[-1].date()}. "
-          f"Rules found on data before {d.index[cut].date()}, then checked on later data.\n"]
+    md = [f"# {SYMBOL} rules with a perfect record",
+          f"{n} sessions, {d.index[0].date()} to {d.index[-1].date()}. Latest candle {sig_date.date()}.\n"]
+    alert_lines = []
     rng = np.random.default_rng(1)
     for label in T:
         y, ret, valid = T[label], R[label], V[label]
-        base_tr = float(y.values[tr_idx][valid.values[tr_idx]].mean())
-        base_te = float(y.values[te_idx][valid.values[te_idx]].mean())
-        found = search(F, y, ret, valid, tr_idx, te_idx, label)
-        perfect = [f for f in found if f["train_hit"] == 1.0]
-        # luck check: how many 100% rules appear when outcomes are shuffled?
+        found = search(F, y, ret, valid, tr_idx, te_idx, label, all_idx=all_idx)
+        perfect = [f for f in found if f.get("full_acc") == 1.0 and f["full_n"] >= MIN_OCC]
         luck = []
         for _ in range(SHUFFLES):
             ys = pd.Series(rng.permutation(y.values), index=y.index)
             luck.append(sum(1 for f in search(F, ys, ret, valid, tr_idx, te_idx, label)
                             if f["train_hit"] == 1.0))
-        survivors = [f for f in found if f["n_test"] >= 3 and f["test_hit"] is not None
-                     and f["test_hit"] >= 0.8 and f["train_wilson_low"] >= 0.6]
-        survivors.sort(key=lambda f: (f["test_hit"], f["n_test"], f["train_wilson_low"]), reverse=True)
-        t_now = [f for f in survivors if f["active_today"]]
-        held = [f for f in perfect if f["n_test"] >= 3]
-        held_ok = sum(1 for f in held if f["test_hit"] == 1.0)
+        base_full, solid = build_solid(found, d, y, ret, valid, all_idx)
+        alerts = [f for f in solid if f["active_today"]][:8]
         report["targets"][label] = {
-            "base_rate_train": round(base_tr, 3), "base_rate_test": round(base_te, 3),
-            "rules_80pct_plus_train": len(found), "perfect_train_rules": len(perfect),
+            "base_full": round(base_full, 3), "n_perfect": len(solid),
             "perfect_rules_by_pure_luck_avg": round(float(np.mean(luck)), 1),
-            "perfect_rules_tested_>=3": len(held), "perfect_rules_still_perfect": held_ok,
-            "survivors_top20": survivors[:20], "survivors_active_today": t_now[:10],
+            "solid_top": solid[:12], "alerts": alerts,
         }
-        md.append(f"## {label}")
-        md.append(f"- Base rate: {base_tr:.0%} (before split) / {base_te:.0%} (after)")
-        md.append(f"- 100% rules found: {len(perfect)}  |  expected from pure luck: ~{np.mean(luck):.0f}")
-        md.append(f"- Of the 100% rules with 3+ later cases: {held_ok}/{len(held)} stayed perfect")
-        md.append(f"- Rules passing both periods: {len(survivors)}  |  active on last candle: {len(t_now)}")
-        for f in (t_now or survivors)[:5]:
-            md.append(f"  - {f['side']}: {f['rule']}  train {f['train_hit']:.0%} (n={f['n_train']}), "
-                      f"later {f['test_hit']:.0%} (n={f['n_test']}), worst {f['worst_ret_train']:+.1f}%")
+        md.append(f"## {label} ({HORIZON[label]})")
+        md.append(f"- Outcome on a typical day: {base_full:.0%}")
+        md.append(f"- Rules right every time: {len(solid)}  |  expected by luck in earlier data: ~{np.mean(luck):.0f}")
+        for f in solid[:5]:
+            md.append(f"  - {f['side']}: {f['rule']}  right {f['full_n']}/{f['full_n']}, luck {f['luck_chance']:.2%}, "
+                      f"avg {f['avg_move']:+.1f}%, worst {f['worst_move']:+.1f}%")
+        for f in alerts:
+            alert_lines.append(f"{label} ({HORIZON[label]}): {f['side']} | {f['rule']} | right {f['full_n']}/{f['full_n']} | "
+                               f"luck {f['luck_chance']:.2%}")
         md.append("")
-        print(md[-5] if len(md) > 5 else "", flush=True)
+    head = [f"## ALERT for {nxt.date()} (from the {sig_date.date()} candle)"]
+    head += [f"- {a}" for a in alert_lines] or ["- No alert: no perfect-record rule fires on the latest candle."]
+    md[2:2] = head + [""]
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(OUT_DIR, "cupid_analysis.json"), "w") as fh:
         json.dump(report, fh, indent=2, default=str)
