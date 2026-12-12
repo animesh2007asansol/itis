@@ -78,6 +78,13 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}
           PYTHONUNBUFFERED: '1'
 
+      - name: Run CUPID always-up/down scan
+        run: python scripts/cupid_analysis.py
+        timeout-minutes: 30
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          SYMBOL: CUPID
+          
       - name: Run momentum surge analysis
         run: python scripts/momentum_surge_analysis.py
         timeout-minutes: 90
