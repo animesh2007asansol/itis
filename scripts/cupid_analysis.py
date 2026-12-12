@@ -24,14 +24,14 @@ SHUFFLES = int(os.environ.get("SHUFFLES", "20"))     # luck check
 DIAG = {"files_used": [], "column_map": {}, "files_skipped": 0}
 
 ALIASES = {
-    "symbol": ["symbol", "sym", "ticker", "scrip", "name"],
-    "date":   ["date", "date1", "timestamp", "datetime", "trade_date", "tradingdate", "ts"],
-    "open":   ["open", "open_price", "openprice"],
-    "high":   ["high", "high_price", "highprice"],
-    "low":    ["low", "low_price", "lowprice"],
-    "close":  ["close", "close_price", "closeprice", "last", "ltp"],
-    "volume": ["volume", "tottrdqty", "ttl_trd_qnty", "total_traded_quantity", "qty", "vol"],
-    "series": ["series"],
+    "symbol": ["tckrsymb", "symbol", "sym", "ticker", "scrip", "name"],
+    "date":   ["traddt", "bizdt", "date", "date1", "timestamp", "datetime", "trade_date", "tradingdate", "ts"],
+    "open":   ["opnpric", "open", "open_price", "openprice"],
+    "high":   ["hghpric", "high", "high_price", "highprice"],
+    "low":    ["lwpric", "low", "low_price", "lowprice"],
+    "close":  ["clspric", "close", "close_price", "closeprice", "last", "ltp"],
+    "volume": ["ttltradgvol", "volume", "tottrdqty", "ttl_trd_qnty", "total_traded_quantity", "qty", "vol"],
+    "series": ["sctysrs", "series"],
 }
 
 def norm_cols(df):
@@ -57,13 +57,16 @@ def read_one(path):
     if "symbol" in m:
         df = df[df[m["symbol"]].astype(str).str.upper().str.strip() == SYMBOL]
         if "series" in m:
-            df = df[df[m["series"]].astype(str).str.strip().isin(["EQ", "BE", "nan"]) | df[m["series"]].isna()]
+            df = df[df[m["series"]].astype(str).str.strip().isin(["EQ", "BE", "BZ", "SM", "ST", "nan"]) | df[m["series"]].isna()]
     elif SYMBOL not in os.path.basename(path).upper():
         return None
     if df.empty:
         return None
     if "date" in m:
-        dt = pd.to_datetime(df[m["date"]], errors="coerce", dayfirst=True)
+        raw = df[m["date"]].astype(str).str.strip()
+        dt = pd.to_datetime(raw, format="%Y-%m-%d", errors="coerce")
+        if dt.isna().mean() > 0.5:
+            dt = pd.to_datetime(raw, errors="coerce", dayfirst=True)
     else:
         mt = re.search(r"(\d{4}-\d{2}-\d{2}|\d{8})", os.path.basename(path))
         if not mt:
