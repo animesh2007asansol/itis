@@ -178,27 +178,33 @@ jobs:
                     f"Close:Rs{a.get('sig_close',0)} {a.get('zone','')}")
           PYEOF
 
-      # Generated files are rebuilt every night, so if another run pushed
-      # first we keep OUR fresh copy (-X theirs during a rebase = our commit).
+      # Generated files are rebuilt every night, so if another run pushed first
+      # we do NOT merge. We save our fresh outputs, reset to the latest remote,
+      # put our outputs back on top, and push. This cannot hit merge conflicts.
       - name: Commit and push
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add pattern_signals/ 2>/dev/null || true
-          if git diff --cached --quiet; then
-            echo "No changes."
-          else
-            DATE=$(TZ='Asia/Kolkata' date '+%Y-%m-%d %H:%M IST')
+          DATE=$(TZ='Asia/Kolkata' date '+%Y-%m-%d %H:%M IST')
+          rm -rf /tmp/ps_out
+          cp -r pattern_signals /tmp/ps_out
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            mkdir -p pattern_signals
+            cp -r /tmp/ps_out/. pattern_signals/
+            git add pattern_signals/
+            if git diff --cached --quiet; then
+              echo "No changes."
+              exit 0
+            fi
             git commit -m "📊 Patterns + Heavyweight — ${DATE}"
-            for i in 1 2 3 4 5; do
-              git fetch origin main
-              if git rebase -X theirs origin/main && git push origin HEAD:main; then
-                echo "Pushed."
-                exit 0
-              fi
-              git rebase --abort 2>/dev/null || true
-              sleep $((i * 5))
-            done
-            echo "Push failed after 5 tries"
-            exit 1
-          fi
+            if git push origin HEAD:main; then
+              echo "Pushed."
+              exit 0
+            fi
+            echo "Push rejected (attempt $i), retrying..."
+            sleep $((i * 5))
+          done
+          echo "Push failed after 5 tries"
+          exit 1
