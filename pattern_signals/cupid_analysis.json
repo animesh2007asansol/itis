@@ -4,10 +4,24 @@
   "from": "2020-01-01",
   "to": "2026-12-03",
   "split_date": "2024-09-27",
+  "signal_date": "2026-12-03",
+  "next_session": "2026-12-04",
+  "horizons": {
+    "next_day_green (close>open)": "next session",
+    "next_day_close_up": "next session",
+    "close_up_in_5d": "within 5 sessions",
+    "close_up_in_20d": "within 20 sessions"
+  },
+  "measures": {
+    "next_day_green (close>open)": "Move = next day open to next day close",
+    "next_day_close_up": "Move = next day close vs signal day close",
+    "close_up_in_5d": "Move = close 5 sessions later vs signal day close",
+    "close_up_in_20d": "Move = close 20 sessions later vs signal day close"
+  },
   "adjustments": [],
   "diagnostics": {
     "files_used": 1677,
-    "sample_file": "data/equity/2025/08/2025-08-12.csv",
+    "sample_file": "data/equity/2022/06/2022-06-22.csv",
     "column_map": {
       "symbol": "symbol",
       "date": "timestamp",
@@ -308,388 +322,258 @@
   },
   "targets": {
     "next_day_green (close>open)": {
-      "base_rate_train": 0.395,
-      "base_rate_test": 0.471,
-      "rules_80pct_plus_train": 1239,
-      "perfect_train_rules": 55,
+      "base_full": 0.418,
+      "n_perfect": 2,
       "perfect_rules_by_pure_luck_avg": 8.5,
-      "perfect_rules_tested_>=3": 11,
-      "perfect_rules_still_perfect": 0,
-      "survivors_top20": [
+      "solid_top": [
         {
           "target": "next_day_green (close>open)",
           "side": "DOWN",
-          "rule": "lower_wick>=50% & higher_high & NOT above_20dma",
-          "n_train": 15,
-          "train_hit": 0.933,
-          "train_wilson_low": 0.702,
-          "avg_ret_train": 0.83,
-          "worst_ret_train": -8.88,
-          "n_test": 8,
-          "test_hit": 1.0,
-          "active_today": false
+          "rule": "above_20dma & NOT body>=20% & NOT body<20%",
+          "n_train": 13,
+          "train_hit": 1.0,
+          "train_wilson_low": 0.772,
+          "avg_ret_train": 1.31,
+          "worst_ret_train": -0.0,
+          "n_test": 0,
+          "test_hit": null,
+          "active_today": false,
+          "full_n": 13,
+          "full_acc": 1.0,
+          "luck_chance": 0.000879,
+          "avg_move": 1.31,
+          "worst_move": -0.0,
+          "events": [
+            {
+              "d": "2023-12-27",
+              "r": -0.0,
+              "ok": true
+            },
+            {
+              "d": "2023-12-28",
+              "r": -0.0,
+              "ok": true
+            },
+            {
+              "d": "2023-12-29",
+              "r": 0.47,
+              "ok": true
+            },
+            {
+              "d": "2024-01-08",
+              "r": -0.0,
+              "ok": true
+            },
+            {
+              "d": "2024-01-09",
+              "r": 0.02,
+              "ok": true
+            },
+            {
+              "d": "2024-02-07",
+              "r": -0.0,
+              "ok": true
+            },
+            {
+              "d": "2024-02-08",
+              "r": 8.45,
+              "ok": true
+            },
+            {
+              "d": "2024-07-26",
+              "r": -0.0,
+              "ok": true
+            },
+            {
+              "d": "2024-07-29",
+              "r": -0.0,
+              "ok": true
+            },
+            {
+              "d": "2024-07-30",
+              "r": 3.79,
+              "ok": true
+            },
+            {
+              "d": "2024-08-07",
+              "r": -0.0,
+              "ok": true
+            },
+            {
+              "d": "2024-08-08",
+              "r": -0.0,
+              "ok": true
+            },
+            {
+              "d": "2024-08-09",
+              "r": 4.29,
+              "ok": true
+            }
+          ]
         },
         {
           "target": "next_day_green (close>open)",
           "side": "DOWN",
-          "rule": "higher_high & NOT lower_wick<50% & NOT above_20dma",
-          "n_train": 17,
-          "train_hit": 0.882,
-          "train_wilson_low": 0.657,
-          "avg_ret_train": 0.67,
-          "worst_ret_train": -8.88,
-          "n_test": 8,
-          "test_hit": 1.0,
-          "active_today": false
-        },
-        {
-          "target": "next_day_green (close>open)",
-          "side": "DOWN",
-          "rule": "higher_high & NOT lower_wick<30% & NOT upper_wick<50%",
-          "n_train": 33,
-          "train_hit": 0.818,
-          "train_wilson_low": 0.656,
-          "avg_ret_train": 0.66,
-          "worst_ret_train": -11.7,
-          "n_test": 6,
-          "test_hit": 1.0,
-          "active_today": false
-        },
-        {
-          "target": "next_day_green (close>open)",
-          "side": "DOWN",
-          "rule": "lower_wick>=50% & higher_low & NOT above_20dma",
-          "n_train": 20,
-          "train_hit": 0.85,
-          "train_wilson_low": 0.64,
-          "avg_ret_train": -0.06,
-          "worst_ret_train": -8.99,
-          "n_test": 6,
-          "test_hit": 1.0,
-          "active_today": false
-        },
-        {
-          "target": "next_day_green (close>open)",
-          "side": "DOWN",
-          "rule": "higher_low & NOT lower_wick<50% & NOT above_20dma",
-          "n_train": 22,
-          "train_hit": 0.818,
-          "train_wilson_low": 0.615,
-          "avg_ret_train": -0.11,
-          "worst_ret_train": -8.99,
-          "n_test": 6,
-          "test_hit": 1.0,
-          "active_today": false
-        },
-        {
-          "target": "next_day_green (close>open)",
-          "side": "DOWN",
-          "rule": "vol>1.5x_avg & NOT upper_wick<50% & NOT prev_red",
-          "n_train": 25,
-          "train_hit": 0.8,
-          "train_wilson_low": 0.609,
-          "avg_ret_train": 1.51,
-          "worst_ret_train": -5.63,
-          "n_test": 6,
-          "test_hit": 1.0,
-          "active_today": false
-        },
-        {
-          "target": "next_day_green (close>open)",
-          "side": "DOWN",
-          "rule": "higher_low & NOT lower_wick<30% & NOT upper_wick<50%",
-          "n_train": 41,
-          "train_hit": 0.805,
-          "train_wilson_low": 0.66,
-          "avg_ret_train": 0.43,
-          "worst_ret_train": -11.7,
-          "n_test": 5,
-          "test_hit": 1.0,
-          "active_today": false
-        },
-        {
-          "target": "next_day_green (close>open)",
-          "side": "DOWN",
-          "rule": "gap_up>0.5% & NOT lower_wick<30% & NOT upper_wick<50%",
-          "n_train": 26,
-          "train_hit": 0.885,
-          "train_wilson_low": 0.71,
-          "avg_ret_train": 1.25,
-          "worst_ret_train": -2.16,
-          "n_test": 4,
-          "test_hit": 1.0,
-          "active_today": false
-        },
-        {
-          "target": "next_day_green (close>open)",
-          "side": "DOWN",
-          "rule": "NOT upper_wick<30% & NOT lower_wick<50% & NOT vol_up",
-          "n_train": 14,
-          "train_hit": 0.857,
-          "train_wilson_low": 0.601,
-          "avg_ret_train": -0.35,
-          "worst_ret_train": -8.99,
-          "n_test": 15,
-          "test_hit": 0.933,
-          "active_today": false
-        },
-        {
-          "target": "next_day_green (close>open)",
-          "side": "DOWN",
-          "rule": "lower_wick>=50% & higher_low & NOT near_20d_high",
-          "n_train": 31,
-          "train_hit": 0.806,
-          "train_wilson_low": 0.637,
-          "avg_ret_train": 0.32,
-          "worst_ret_train": -8.99,
-          "n_test": 14,
-          "test_hit": 0.929,
-          "active_today": false
-        },
-        {
-          "target": "next_day_green (close>open)",
-          "side": "DOWN",
-          "rule": "lower_wick>=50% & NOT red & NOT up_5d",
-          "n_train": 20,
-          "train_hit": 0.85,
-          "train_wilson_low": 0.64,
-          "avg_ret_train": 0.46,
-          "worst_ret_train": -8.88,
-          "n_test": 13,
-          "test_hit": 0.923,
-          "active_today": false
-        },
-        {
-          "target": "next_day_green (close>open)",
-          "side": "DOWN",
-          "rule": "gap_up>0.5% & NOT lower_wick<50% & NOT up_5d",
-          "n_train": 25,
-          "train_hit": 0.84,
-          "train_wilson_low": 0.653,
-          "avg_ret_train": 0.67,
-          "worst_ret_train": -4.12,
-          "n_test": 12,
-          "test_hit": 0.917,
-          "active_today": false
-        },
-        {
-          "target": "next_day_green (close>open)",
-          "side": "DOWN",
-          "rule": "lower_wick>=50% & NOT gap_up>0.5% & NOT above_20dma",
-          "n_train": 28,
-          "train_hit": 0.821,
-          "train_wilson_low": 0.644,
-          "avg_ret_train": 0.64,
-          "worst_ret_train": -8.88,
-          "n_test": 12,
-          "test_hit": 0.917,
-          "active_today": false
-        },
-        {
-          "target": "next_day_green (close>open)",
-          "side": "DOWN",
-          "rule": "lower_wick>=50% & gap_up>0.5% & NOT up_5d",
-          "n_train": 24,
-          "train_hit": 0.833,
-          "train_wilson_low": 0.641,
-          "avg_ret_train": 0.7,
-          "worst_ret_train": -4.12,
-          "n_test": 12,
-          "test_hit": 0.917,
-          "active_today": false
-        },
-        {
-          "target": "next_day_green (close>open)",
-          "side": "DOWN",
-          "rule": "green & lower_wick>=50% & NOT up_5d",
-          "n_train": 18,
-          "train_hit": 0.833,
-          "train_wilson_low": 0.608,
-          "avg_ret_train": 0.37,
-          "worst_ret_train": -8.88,
-          "n_test": 11,
-          "test_hit": 0.909,
-          "active_today": false
-        },
-        {
-          "target": "next_day_green (close>open)",
-          "side": "DOWN",
-          "rule": "green & NOT lower_wick<50% & NOT up_5d",
-          "n_train": 18,
-          "train_hit": 0.833,
-          "train_wilson_low": 0.608,
-          "avg_ret_train": 0.37,
-          "worst_ret_train": -8.88,
-          "n_test": 11,
-          "test_hit": 0.909,
-          "active_today": false
-        },
-        {
-          "target": "next_day_green (close>open)",
-          "side": "DOWN",
-          "rule": "lower_wick>=50% & close_top30% & NOT above_20dma",
-          "n_train": 21,
-          "train_hit": 0.81,
-          "train_wilson_low": 0.6,
-          "avg_ret_train": 0.3,
-          "worst_ret_train": -8.88,
-          "n_test": 11,
-          "test_hit": 0.909,
-          "active_today": false
-        },
-        {
-          "target": "next_day_green (close>open)",
-          "side": "DOWN",
-          "rule": "close_top30% & NOT lower_wick<50% & NOT above_20dma",
-          "n_train": 21,
-          "train_hit": 0.81,
-          "train_wilson_low": 0.6,
-          "avg_ret_train": 0.3,
-          "worst_ret_train": -8.88,
-          "n_test": 11,
-          "test_hit": 0.909,
-          "active_today": false
-        },
-        {
-          "target": "next_day_green (close>open)",
-          "side": "DOWN",
-          "rule": "lower_wick>=50% & NOT above_20dma & NOT up_5d",
-          "n_train": 37,
-          "train_hit": 0.838,
-          "train_wilson_low": 0.689,
-          "avg_ret_train": 0.72,
-          "worst_ret_train": -8.88,
-          "n_test": 21,
-          "test_hit": 0.905,
-          "active_today": false
-        },
-        {
-          "target": "next_day_green (close>open)",
-          "side": "DOWN",
-          "rule": "NOT lower_wick<50% & NOT above_20dma & NOT up_5d",
-          "n_train": 40,
-          "train_hit": 0.8,
-          "train_wilson_low": 0.652,
-          "avg_ret_train": 0.51,
-          "worst_ret_train": -8.88,
-          "n_test": 21,
-          "test_hit": 0.905,
-          "active_today": false
+          "rule": "near_20d_high & NOT body>=20% & NOT body<20%",
+          "n_train": 12,
+          "train_hit": 1.0,
+          "train_wilson_low": 0.757,
+          "avg_ret_train": 1.42,
+          "worst_ret_train": -0.0,
+          "n_test": 0,
+          "test_hit": null,
+          "active_today": false,
+          "full_n": 12,
+          "full_acc": 1.0,
+          "luck_chance": 0.00151,
+          "avg_move": 1.42,
+          "worst_move": -0.0,
+          "events": [
+            {
+              "d": "2023-12-27",
+              "r": -0.0,
+              "ok": true
+            },
+            {
+              "d": "2023-12-28",
+              "r": -0.0,
+              "ok": true
+            },
+            {
+              "d": "2023-12-29",
+              "r": 0.47,
+              "ok": true
+            },
+            {
+              "d": "2024-01-08",
+              "r": -0.0,
+              "ok": true
+            },
+            {
+              "d": "2024-01-09",
+              "r": 0.02,
+              "ok": true
+            },
+            {
+              "d": "2024-02-07",
+              "r": -0.0,
+              "ok": true
+            },
+            {
+              "d": "2024-02-08",
+              "r": 8.45,
+              "ok": true
+            },
+            {
+              "d": "2024-07-29",
+              "r": -0.0,
+              "ok": true
+            },
+            {
+              "d": "2024-07-30",
+              "r": 3.79,
+              "ok": true
+            },
+            {
+              "d": "2024-08-07",
+              "r": -0.0,
+              "ok": true
+            },
+            {
+              "d": "2024-08-08",
+              "r": -0.0,
+              "ok": true
+            },
+            {
+              "d": "2024-08-09",
+              "r": 4.29,
+              "ok": true
+            }
+          ]
         }
       ],
-      "survivors_active_today": []
+      "alerts": []
     },
     "next_day_close_up": {
-      "base_rate_train": 0.483,
-      "base_rate_test": 0.565,
-      "rules_80pct_plus_train": 400,
-      "perfect_train_rules": 6,
+      "base_full": 0.508,
+      "n_perfect": 1,
       "perfect_rules_by_pure_luck_avg": 2.2,
-      "perfect_rules_tested_>=3": 3,
-      "perfect_rules_still_perfect": 0,
-      "survivors_top20": [
+      "solid_top": [
         {
           "target": "next_day_close_up",
-          "side": "UP",
-          "rule": "prev_green & NOT body<40% & NOT lower_wick<50%",
-          "n_train": 12,
-          "train_hit": 0.917,
-          "train_wilson_low": 0.646,
-          "avg_ret_train": 3.32,
-          "worst_ret_train": -1.63,
-          "n_test": 3,
-          "test_hit": 1.0,
-          "active_today": false
-        },
-        {
-          "target": "next_day_close_up",
-          "side": "UP",
-          "rule": "NOT body<40% & NOT lower_wick<50% & NOT prev_red",
-          "n_train": 22,
-          "train_hit": 0.818,
-          "train_wilson_low": 0.615,
-          "avg_ret_train": 2.77,
-          "worst_ret_train": -4.87,
-          "n_test": 3,
-          "test_hit": 1.0,
-          "active_today": false
+          "side": "DOWN",
+          "rule": "close_top30% & gap_down<-0.5% & sweep_high",
+          "n_train": 8,
+          "train_hit": 1.0,
+          "train_wilson_low": 0.676,
+          "avg_ret_train": 2.42,
+          "worst_ret_train": 0.13,
+          "n_test": 0,
+          "test_hit": null,
+          "active_today": false,
+          "full_n": 8,
+          "full_acc": 1.0,
+          "luck_chance": 0.00344,
+          "avg_move": 2.42,
+          "worst_move": 0.13,
+          "events": [
+            {
+              "d": "2020-03-13",
+              "r": 5.2,
+              "ok": true
+            },
+            {
+              "d": "2020-11-12",
+              "r": 0.13,
+              "ok": true
+            },
+            {
+              "d": "2021-04-06",
+              "r": 1.74,
+              "ok": true
+            },
+            {
+              "d": "2022-01-06",
+              "r": 1.57,
+              "ok": true
+            },
+            {
+              "d": "2022-04-22",
+              "r": 3.63,
+              "ok": true
+            },
+            {
+              "d": "2023-01-06",
+              "r": 3.29,
+              "ok": true
+            },
+            {
+              "d": "2023-11-07",
+              "r": 2.92,
+              "ok": true
+            },
+            {
+              "d": "2024-02-13",
+              "r": 0.91,
+              "ok": true
+            }
+          ]
         }
       ],
-      "survivors_active_today": []
+      "alerts": []
     },
     "close_up_in_5d": {
-      "base_rate_train": 0.499,
-      "base_rate_test": 0.611,
-      "rules_80pct_plus_train": 109,
-      "perfect_train_rules": 0,
+      "base_full": 0.533,
+      "n_perfect": 0,
       "perfect_rules_by_pure_luck_avg": 6.0,
-      "perfect_rules_tested_>=3": 0,
-      "perfect_rules_still_perfect": 0,
-      "survivors_top20": [
-        {
-          "target": "close_up_in_5d",
-          "side": "UP",
-          "rule": "upper_wick<10% & lower_wick<30% & near_20d_high",
-          "n_train": 13,
-          "train_hit": 0.923,
-          "train_wilson_low": 0.667,
-          "avg_ret_train": 5.6,
-          "worst_ret_train": -4.3,
-          "n_test": 26,
-          "test_hit": 0.846,
-          "active_today": false
-        },
-        {
-          "target": "close_up_in_5d",
-          "side": "UP",
-          "rule": "upper_wick<10% & near_20d_high & NOT lower_wick>=30%",
-          "n_train": 13,
-          "train_hit": 0.923,
-          "train_wilson_low": 0.667,
-          "avg_ret_train": 5.6,
-          "worst_ret_train": -4.3,
-          "n_test": 26,
-          "test_hit": 0.846,
-          "active_today": false
-        },
-        {
-          "target": "close_up_in_5d",
-          "side": "UP",
-          "rule": "lower_wick<30% & near_20d_high & NOT upper_wick>=10%",
-          "n_train": 13,
-          "train_hit": 0.923,
-          "train_wilson_low": 0.667,
-          "avg_ret_train": 5.6,
-          "worst_ret_train": -4.3,
-          "n_test": 26,
-          "test_hit": 0.846,
-          "active_today": false
-        },
-        {
-          "target": "close_up_in_5d",
-          "side": "UP",
-          "rule": "gap_down<-0.5% & higher_low & range_expanding",
-          "n_train": 11,
-          "train_hit": 0.909,
-          "train_wilson_low": 0.623,
-          "avg_ret_train": 6.28,
-          "worst_ret_train": -5.03,
-          "n_test": 5,
-          "test_hit": 0.8,
-          "active_today": false
-        }
-      ],
-      "survivors_active_today": []
+      "solid_top": [],
+      "alerts": []
     },
     "close_up_in_20d": {
-      "base_rate_train": 0.521,
-      "base_rate_test": 0.692,
-      "rules_80pct_plus_train": 148,
-      "perfect_train_rules": 11,
+      "base_full": 0.572,
+      "n_perfect": 7,
       "perfect_rules_by_pure_luck_avg": 5.7,
-      "perfect_rules_tested_>=3": 6,
-      "perfect_rules_still_perfect": 3,
-      "survivors_top20": [
+      "solid_top": [
         {
           "target": "close_up_in_20d",
           "side": "DOWN",
@@ -701,20 +585,84 @@
           "worst_ret_train": 0.39,
           "n_test": 3,
           "test_hit": 1.0,
-          "active_today": false
-        },
-        {
-          "target": "close_up_in_20d",
-          "side": "DOWN",
-          "rule": "NOT green & NOT red & NOT above_5dma",
-          "n_train": 8,
-          "train_hit": 1.0,
-          "train_wilson_low": 0.676,
-          "avg_ret_train": 31.35,
-          "worst_ret_train": 0.39,
-          "n_test": 3,
-          "test_hit": 1.0,
-          "active_today": false
+          "active_today": false,
+          "full_n": 14,
+          "full_acc": 1.0,
+          "luck_chance": 6.87e-06,
+          "avg_move": 32.66,
+          "worst_move": 0.39,
+          "events": [
+            {
+              "d": "2021-10-27",
+              "r": 7.1,
+              "ok": true
+            },
+            {
+              "d": "2022-01-21",
+              "r": 2.84,
+              "ok": true
+            },
+            {
+              "d": "2023-01-03",
+              "r": 0.39,
+              "ok": true
+            },
+            {
+              "d": "2023-05-11",
+              "r": 5.55,
+              "ok": true
+            },
+            {
+              "d": "2024-03-14",
+              "r": 94.51,
+              "ok": true
+            },
+            {
+              "d": "2024-03-18",
+              "r": 94.42,
+              "ok": true
+            },
+            {
+              "d": "2024-03-22",
+              "r": 94.78,
+              "ok": true
+            },
+            {
+              "d": "2024-03-26",
+              "r": 95.21,
+              "ok": true
+            },
+            {
+              "d": "2024-04-04",
+              "r": 21.79,
+              "ok": true
+            },
+            {
+              "d": "2024-04-09",
+              "r": 25.59,
+              "ok": true
+            },
+            {
+              "d": "2024-07-26",
+              "r": 0.88,
+              "ok": true
+            },
+            {
+              "d": "2024-11-18",
+              "r": 4.37,
+              "ok": true
+            },
+            {
+              "d": "2024-11-27",
+              "r": 7.61,
+              "ok": true
+            },
+            {
+              "d": "2025-01-24",
+              "r": 2.21,
+              "ok": true
+            }
+          ]
         },
         {
           "target": "close_up_in_20d",
@@ -727,140 +675,432 @@
           "worst_ret_train": 2.84,
           "n_test": 3,
           "test_hit": 1.0,
-          "active_today": false
+          "active_today": false,
+          "full_n": 11,
+          "full_acc": 1.0,
+          "luck_chance": 8.78e-05,
+          "avg_move": 32.8,
+          "worst_move": 2.21,
+          "events": [
+            {
+              "d": "2021-10-27",
+              "r": 7.1,
+              "ok": true
+            },
+            {
+              "d": "2022-01-21",
+              "r": 2.84,
+              "ok": true
+            },
+            {
+              "d": "2023-05-11",
+              "r": 5.55,
+              "ok": true
+            },
+            {
+              "d": "2024-03-14",
+              "r": 94.51,
+              "ok": true
+            },
+            {
+              "d": "2024-03-18",
+              "r": 94.42,
+              "ok": true
+            },
+            {
+              "d": "2024-03-22",
+              "r": 94.78,
+              "ok": true
+            },
+            {
+              "d": "2024-04-04",
+              "r": 21.79,
+              "ok": true
+            },
+            {
+              "d": "2024-04-09",
+              "r": 25.59,
+              "ok": true
+            },
+            {
+              "d": "2024-11-18",
+              "r": 4.37,
+              "ok": true
+            },
+            {
+              "d": "2024-11-27",
+              "r": 7.61,
+              "ok": true
+            },
+            {
+              "d": "2025-01-24",
+              "r": 2.21,
+              "ok": true
+            }
+          ]
         },
         {
           "target": "close_up_in_20d",
-          "side": "UP",
-          "rule": "close_top30% & gap_down<-0.5% & prev_green",
-          "n_train": 19,
-          "train_hit": 0.842,
-          "train_wilson_low": 0.624,
-          "avg_ret_train": 22.45,
-          "worst_ret_train": -94.8,
-          "n_test": 13,
-          "test_hit": 0.923,
-          "active_today": false
+          "side": "DOWN",
+          "rule": "NOT green & NOT red & NOT above_5dma",
+          "n_train": 8,
+          "train_hit": 1.0,
+          "train_wilson_low": 0.676,
+          "avg_ret_train": 31.35,
+          "worst_ret_train": 0.39,
+          "n_test": 3,
+          "test_hit": 1.0,
+          "active_today": false,
+          "full_n": 11,
+          "full_acc": 1.0,
+          "luck_chance": 8.78e-05,
+          "avg_move": 24.09,
+          "worst_move": 0.39,
+          "events": [
+            {
+              "d": "2022-01-17",
+              "r": 5.73,
+              "ok": true
+            },
+            {
+              "d": "2022-01-21",
+              "r": 2.84,
+              "ok": true
+            },
+            {
+              "d": "2023-01-03",
+              "r": 0.39,
+              "ok": true
+            },
+            {
+              "d": "2023-05-11",
+              "r": 5.55,
+              "ok": true
+            },
+            {
+              "d": "2024-03-14",
+              "r": 94.51,
+              "ok": true
+            },
+            {
+              "d": "2024-03-18",
+              "r": 94.42,
+              "ok": true
+            },
+            {
+              "d": "2024-04-04",
+              "r": 21.79,
+              "ok": true
+            },
+            {
+              "d": "2024-04-09",
+              "r": 25.59,
+              "ok": true
+            },
+            {
+              "d": "2024-11-18",
+              "r": 4.37,
+              "ok": true
+            },
+            {
+              "d": "2024-11-27",
+              "r": 7.61,
+              "ok": true
+            },
+            {
+              "d": "2025-01-24",
+              "r": 2.21,
+              "ok": true
+            }
+          ]
         },
         {
           "target": "close_up_in_20d",
-          "side": "UP",
-          "rule": "close_top30% & gap_down<-0.5% & NOT prev_red",
-          "n_train": 19,
-          "train_hit": 0.842,
-          "train_wilson_low": 0.624,
-          "avg_ret_train": 22.45,
-          "worst_ret_train": -94.8,
-          "n_test": 13,
-          "test_hit": 0.923,
-          "active_today": false
+          "side": "DOWN",
+          "rule": "NOT green & NOT red & NOT above_20dma",
+          "n_train": 9,
+          "train_hit": 1.0,
+          "train_wilson_low": 0.701,
+          "avg_ret_train": 49.09,
+          "worst_ret_train": 2.84,
+          "n_test": 2,
+          "test_hit": 1.0,
+          "active_today": false,
+          "full_n": 11,
+          "full_acc": 1.0,
+          "luck_chance": 8.78e-05,
+          "avg_move": 41.06,
+          "worst_move": 2.21,
+          "events": [
+            {
+              "d": "2021-10-27",
+              "r": 7.1,
+              "ok": true
+            },
+            {
+              "d": "2022-01-21",
+              "r": 2.84,
+              "ok": true
+            },
+            {
+              "d": "2023-05-11",
+              "r": 5.55,
+              "ok": true
+            },
+            {
+              "d": "2024-03-14",
+              "r": 94.51,
+              "ok": true
+            },
+            {
+              "d": "2024-03-18",
+              "r": 94.42,
+              "ok": true
+            },
+            {
+              "d": "2024-03-22",
+              "r": 94.78,
+              "ok": true
+            },
+            {
+              "d": "2024-03-26",
+              "r": 95.21,
+              "ok": true
+            },
+            {
+              "d": "2024-04-04",
+              "r": 21.79,
+              "ok": true
+            },
+            {
+              "d": "2024-04-09",
+              "r": 25.59,
+              "ok": true
+            },
+            {
+              "d": "2024-11-27",
+              "r": 7.61,
+              "ok": true
+            },
+            {
+              "d": "2025-01-24",
+              "r": 2.21,
+              "ok": true
+            }
+          ]
         },
         {
           "target": "close_up_in_20d",
-          "side": "UP",
-          "rule": "lower_wick>=50% & prev_green & NOT gap_up>0.5%",
-          "n_train": 16,
-          "train_hit": 0.875,
-          "train_wilson_low": 0.64,
-          "avg_ret_train": 12.4,
-          "worst_ret_train": -6.86,
-          "n_test": 27,
-          "test_hit": 0.889,
-          "active_today": false
+          "side": "DOWN",
+          "rule": "gap_down<-0.5% & NOT green & NOT lower_wick>=10%",
+          "n_train": 10,
+          "train_hit": 1.0,
+          "train_wilson_low": 0.722,
+          "avg_ret_train": 45.0,
+          "worst_ret_train": 2.46,
+          "n_test": 1,
+          "test_hit": 1.0,
+          "active_today": false,
+          "full_n": 11,
+          "full_acc": 1.0,
+          "luck_chance": 8.78e-05,
+          "avg_move": 41.25,
+          "worst_move": 2.46,
+          "events": [
+            {
+              "d": "2023-05-24",
+              "r": 2.46,
+              "ok": true
+            },
+            {
+              "d": "2024-03-04",
+              "r": 95.2,
+              "ok": true
+            },
+            {
+              "d": "2024-03-06",
+              "r": 94.67,
+              "ok": true
+            },
+            {
+              "d": "2024-03-14",
+              "r": 94.51,
+              "ok": true
+            },
+            {
+              "d": "2024-03-18",
+              "r": 94.42,
+              "ok": true
+            },
+            {
+              "d": "2024-04-04",
+              "r": 21.79,
+              "ok": true
+            },
+            {
+              "d": "2024-04-30",
+              "r": 13.24,
+              "ok": true
+            },
+            {
+              "d": "2024-05-06",
+              "r": 12.15,
+              "ok": true
+            },
+            {
+              "d": "2024-07-31",
+              "r": 5.97,
+              "ok": true
+            },
+            {
+              "d": "2024-08-12",
+              "r": 15.6,
+              "ok": true
+            },
+            {
+              "d": "2025-03-11",
+              "r": 3.79,
+              "ok": true
+            }
+          ]
         },
         {
           "target": "close_up_in_20d",
-          "side": "UP",
-          "rule": "lower_wick>=50% & NOT gap_up>0.5% & NOT prev_red",
-          "n_train": 16,
-          "train_hit": 0.875,
-          "train_wilson_low": 0.64,
-          "avg_ret_train": 12.4,
-          "worst_ret_train": -6.86,
-          "n_test": 27,
-          "test_hit": 0.889,
-          "active_today": false
+          "side": "DOWN",
+          "rule": "NOT body>=20% & NOT upper_wick>=10% & NOT above_20dma",
+          "n_train": 8,
+          "train_hit": 1.0,
+          "train_wilson_low": 0.676,
+          "avg_ret_train": 44.03,
+          "worst_ret_train": 3.62,
+          "n_test": 2,
+          "test_hit": 1.0,
+          "active_today": false,
+          "full_n": 10,
+          "full_acc": 1.0,
+          "luck_chance": 0.000205,
+          "avg_move": 36.46,
+          "worst_move": 3.29,
+          "events": [
+            {
+              "d": "2021-05-20",
+              "r": 3.62,
+              "ok": true
+            },
+            {
+              "d": "2022-06-02",
+              "r": 10.8,
+              "ok": true
+            },
+            {
+              "d": "2024-03-14",
+              "r": 94.51,
+              "ok": true
+            },
+            {
+              "d": "2024-03-22",
+              "r": 94.78,
+              "ok": true
+            },
+            {
+              "d": "2024-03-26",
+              "r": 95.21,
+              "ok": true
+            },
+            {
+              "d": "2024-04-04",
+              "r": 21.79,
+              "ok": true
+            },
+            {
+              "d": "2024-04-09",
+              "r": 25.59,
+              "ok": true
+            },
+            {
+              "d": "2024-09-04",
+              "r": 5.98,
+              "ok": true
+            },
+            {
+              "d": "2024-12-26",
+              "r": 9.03,
+              "ok": true
+            },
+            {
+              "d": "2025-01-09",
+              "r": 3.29,
+              "ok": true
+            }
+          ]
         },
         {
           "target": "close_up_in_20d",
-          "side": "UP",
-          "rule": "prev_green & NOT lower_wick<50% & NOT gap_up>0.5%",
-          "n_train": 16,
-          "train_hit": 0.875,
-          "train_wilson_low": 0.64,
-          "avg_ret_train": 12.4,
-          "worst_ret_train": -6.86,
-          "n_test": 27,
-          "test_hit": 0.889,
-          "active_today": false
-        },
-        {
-          "target": "close_up_in_20d",
-          "side": "UP",
-          "rule": "NOT lower_wick<50% & NOT gap_up>0.5% & NOT prev_red",
-          "n_train": 16,
-          "train_hit": 0.875,
-          "train_wilson_low": 0.64,
-          "avg_ret_train": 12.4,
-          "worst_ret_train": -6.86,
-          "n_test": 27,
-          "test_hit": 0.889,
-          "active_today": false
-        },
-        {
-          "target": "close_up_in_20d",
-          "side": "UP",
-          "rule": "body>=40% & upper_wick<10% & near_20d_high",
-          "n_train": 21,
-          "train_hit": 0.81,
-          "train_wilson_low": 0.6,
-          "avg_ret_train": 16.76,
-          "worst_ret_train": -12.23,
-          "n_test": 41,
-          "test_hit": 0.854,
-          "active_today": false
-        },
-        {
-          "target": "close_up_in_20d",
-          "side": "UP",
-          "rule": "body>=40% & near_20d_high & NOT upper_wick>=10%",
-          "n_train": 21,
-          "train_hit": 0.81,
-          "train_wilson_low": 0.6,
-          "avg_ret_train": 16.76,
-          "worst_ret_train": -12.23,
-          "n_test": 41,
-          "test_hit": 0.854,
-          "active_today": false
-        },
-        {
-          "target": "close_up_in_20d",
-          "side": "UP",
-          "rule": "upper_wick<10% & near_20d_high & NOT body<40%",
-          "n_train": 21,
-          "train_hit": 0.81,
-          "train_wilson_low": 0.6,
-          "avg_ret_train": 16.76,
-          "worst_ret_train": -12.23,
-          "n_test": 41,
-          "test_hit": 0.854,
-          "active_today": false
-        },
-        {
-          "target": "close_up_in_20d",
-          "side": "UP",
-          "rule": "gap_down<-0.5% & sweep_high & NOT near_20d_high",
-          "n_train": 21,
-          "train_hit": 0.81,
-          "train_wilson_low": 0.6,
-          "avg_ret_train": 13.15,
-          "worst_ret_train": -13.24,
-          "n_test": 5,
-          "test_hit": 0.8,
-          "active_today": false
+          "side": "DOWN",
+          "rule": "lower_wick<10% & gap_down<-0.5% & NOT green",
+          "n_train": 8,
+          "train_hit": 1.0,
+          "train_wilson_low": 0.676,
+          "avg_ret_train": 41.71,
+          "worst_ret_train": 2.46,
+          "n_test": 1,
+          "test_hit": 1.0,
+          "active_today": false,
+          "full_n": 9,
+          "full_acc": 1.0,
+          "luck_chance": 0.00048,
+          "avg_move": 37.5,
+          "worst_move": 2.46,
+          "events": [
+            {
+              "d": "2023-05-24",
+              "r": 2.46,
+              "ok": true
+            },
+            {
+              "d": "2024-03-04",
+              "r": 95.2,
+              "ok": true
+            },
+            {
+              "d": "2024-03-06",
+              "r": 94.67,
+              "ok": true
+            },
+            {
+              "d": "2024-03-18",
+              "r": 94.42,
+              "ok": true
+            },
+            {
+              "d": "2024-04-30",
+              "r": 13.24,
+              "ok": true
+            },
+            {
+              "d": "2024-05-06",
+              "r": 12.15,
+              "ok": true
+            },
+            {
+              "d": "2024-07-31",
+              "r": 5.97,
+              "ok": true
+            },
+            {
+              "d": "2024-08-12",
+              "r": 15.6,
+              "ok": true
+            },
+            {
+              "d": "2025-03-11",
+              "r": 3.79,
+              "ok": true
+            }
+          ]
         }
       ],
-      "survivors_active_today": []
+      "alerts": []
     }
   }
 }
