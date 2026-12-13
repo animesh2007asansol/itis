@@ -2043,7 +2043,7 @@
     }
   },
   "2026-04-20": {
-    "fetched_at": "2026-04-20T15:52:56.903476Z",
+    "fetched_at": "2026-12-13T15:51:19.796071Z",
     "results": {
       "equity": true,
       "fo": true,
@@ -2060,7 +2060,7 @@
     }
   },
   "2026-04-17": {
-    "fetched_at": "2026-04-17T16:16:38.291034Z",
+    "fetched_at": "2026-12-13T15:51:08.937240Z",
     "results": {
       "equity": true,
       "fo": true,
@@ -2077,7 +2077,7 @@
     }
   },
   "2026-04-16": {
-    "fetched_at": "2026-04-16T16:58:36.513072Z",
+    "fetched_at": "2026-12-13T15:50:58.419003Z",
     "results": {
       "equity": true,
       "fo": true,
@@ -2094,7 +2094,7 @@
     }
   },
   "2026-04-15": {
-    "fetched_at": "2026-04-15T16:40:47.589065Z",
+    "fetched_at": "2026-12-13T15:50:48.646650Z",
     "results": {
       "equity": true,
       "fo": true,
@@ -2110,11 +2110,24 @@
       "index": "data/index/2026/04/2026-04-15.csv"
     }
   },
+  "2026-04-14": {
+    "fetched_at": "2026-12-13T15:50:38.230716Z",
+    "results": {
+      "equity": false,
+      "fo": false,
+      "index": false,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
+    },
+    "success": false,
+    "files": {}
+  },
   "2026-04-13": {
-    "fetched_at": "2026-04-13T12:28:21.850152Z",
+    "fetched_at": "2026-12-13T15:50:21.486207Z",
     "results": {
       "equity": true,
-      "fo": false,
+      "fo": true,
       "index": true,
       "delivery": false,
       "corporate_actions": false,
@@ -2123,497 +2136,655 @@
     "success": true,
     "files": {
       "equity": "data/equity/2026/04/2026-04-13.csv",
+      "fo": "data/fo/2026/04/2026-04-13.csv",
       "index": "data/index/2026/04/2026-04-13.csv"
     }
   },
   "2026-04-10": {
-    "fetched_at": "2026-04-11T19:21:13.618596Z",
+    "fetched_at": "2026-12-13T15:50:11.254408Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/04/2026-04-10.csv",
       "equity": "data/equity/2026/04/2026-04-10.csv",
-      "fo": "data/fo/2026/04/2026-04-10.csv"
+      "fo": "data/fo/2026/04/2026-04-10.csv",
+      "index": "data/index/2026/04/2026-04-10.csv"
     }
   },
   "2026-04-09": {
-    "fetched_at": "2026-04-11T19:21:13.618590Z",
+    "fetched_at": "2026-12-13T15:50:00.336417Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/04/2026-04-09.csv",
       "equity": "data/equity/2026/04/2026-04-09.csv",
-      "fo": "data/fo/2026/04/2026-04-09.csv"
+      "fo": "data/fo/2026/04/2026-04-09.csv",
+      "index": "data/index/2026/04/2026-04-09.csv"
     }
   },
   "2026-04-08": {
-    "fetched_at": "2026-04-11T19:21:13.618586Z",
+    "fetched_at": "2026-12-13T15:49:49.715673Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/04/2026-04-08.csv",
       "equity": "data/equity/2026/04/2026-04-08.csv",
-      "fo": "data/fo/2026/04/2026-04-08.csv"
+      "fo": "data/fo/2026/04/2026-04-08.csv",
+      "index": "data/index/2026/04/2026-04-08.csv"
     }
   },
   "2026-04-07": {
-    "fetched_at": "2026-04-11T19:21:13.618581Z",
+    "fetched_at": "2026-12-13T15:49:39.024697Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/04/2026-04-07.csv",
       "equity": "data/equity/2026/04/2026-04-07.csv",
-      "fo": "data/fo/2026/04/2026-04-07.csv"
+      "fo": "data/fo/2026/04/2026-04-07.csv",
+      "index": "data/index/2026/04/2026-04-07.csv"
     }
   },
   "2026-04-06": {
-    "fetched_at": "2026-04-11T19:21:13.618576Z",
+    "fetched_at": "2026-12-13T15:49:28.218139Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/04/2026-04-06.csv",
       "equity": "data/equity/2026/04/2026-04-06.csv",
-      "fo": "data/fo/2026/04/2026-04-06.csv"
+      "fo": "data/fo/2026/04/2026-04-06.csv",
+      "index": "data/index/2026/04/2026-04-06.csv"
     }
   },
-  "2026-04-02": {
-    "fetched_at": "2026-04-11T19:21:13.618570Z",
+  "2026-04-03": {
+    "fetched_at": "2026-12-13T15:49:17.835894Z",
     "results": {
-      "index": true,
+      "equity": false,
+      "fo": false,
+      "index": false,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
+    },
+    "success": false,
+    "files": {}
+  },
+  "2026-04-02": {
+    "fetched_at": "2026-12-13T15:49:01.029913Z",
+    "results": {
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/04/2026-04-02.csv",
       "equity": "data/equity/2026/04/2026-04-02.csv",
-      "fo": "data/fo/2026/04/2026-04-02.csv"
+      "fo": "data/fo/2026/04/2026-04-02.csv",
+      "index": "data/index/2026/04/2026-04-02.csv"
     }
   },
   "2026-04-01": {
-    "fetched_at": "2026-04-11T19:21:13.618565Z",
+    "fetched_at": "2026-12-13T15:48:50.974879Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/04/2026-04-01.csv",
       "equity": "data/equity/2026/04/2026-04-01.csv",
-      "fo": "data/fo/2026/04/2026-04-01.csv"
+      "fo": "data/fo/2026/04/2026-04-01.csv",
+      "index": "data/index/2026/04/2026-04-01.csv"
     }
   },
-  "2026-03-30": {
-    "fetched_at": "2026-04-11T19:21:13.618560Z",
+  "2026-03-31": {
+    "fetched_at": "2026-12-13T15:48:40.850609Z",
     "results": {
-      "index": true,
+      "equity": false,
+      "fo": false,
+      "index": false,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
+    },
+    "success": false,
+    "files": {}
+  },
+  "2026-03-30": {
+    "fetched_at": "2026-12-13T15:48:23.938579Z",
+    "results": {
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/03/2026-03-30.csv",
       "equity": "data/equity/2026/03/2026-03-30.csv",
-      "fo": "data/fo/2026/03/2026-03-30.csv"
+      "fo": "data/fo/2026/03/2026-03-30.csv",
+      "index": "data/index/2026/03/2026-03-30.csv"
     }
   },
   "2026-03-27": {
-    "fetched_at": "2026-04-11T19:21:13.618556Z",
+    "fetched_at": "2026-12-13T15:48:14.261038Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/03/2026-03-27.csv",
       "equity": "data/equity/2026/03/2026-03-27.csv",
-      "fo": "data/fo/2026/03/2026-03-27.csv"
+      "fo": "data/fo/2026/03/2026-03-27.csv",
+      "index": "data/index/2026/03/2026-03-27.csv"
     }
   },
-  "2026-03-25": {
-    "fetched_at": "2026-04-11T19:21:13.618551Z",
+  "2026-03-26": {
+    "fetched_at": "2026-12-13T15:48:01.447194Z",
     "results": {
-      "index": true,
+      "equity": false,
+      "fo": false,
+      "index": false,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
+    },
+    "success": false,
+    "files": {}
+  },
+  "2026-03-25": {
+    "fetched_at": "2026-12-13T15:47:42.665215Z",
+    "results": {
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/03/2026-03-25.csv",
       "equity": "data/equity/2026/03/2026-03-25.csv",
-      "fo": "data/fo/2026/03/2026-03-25.csv"
+      "fo": "data/fo/2026/03/2026-03-25.csv",
+      "index": "data/index/2026/03/2026-03-25.csv"
     }
   },
   "2026-03-24": {
-    "fetched_at": "2026-04-11T19:21:13.618546Z",
+    "fetched_at": "2026-12-13T15:47:31.902921Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/03/2026-03-24.csv",
       "equity": "data/equity/2026/03/2026-03-24.csv",
-      "fo": "data/fo/2026/03/2026-03-24.csv"
+      "fo": "data/fo/2026/03/2026-03-24.csv",
+      "index": "data/index/2026/03/2026-03-24.csv"
     }
   },
   "2026-03-23": {
-    "fetched_at": "2026-04-11T19:21:13.618540Z",
+    "fetched_at": "2026-12-13T15:47:21.391123Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/03/2026-03-23.csv",
       "equity": "data/equity/2026/03/2026-03-23.csv",
-      "fo": "data/fo/2026/03/2026-03-23.csv"
+      "fo": "data/fo/2026/03/2026-03-23.csv",
+      "index": "data/index/2026/03/2026-03-23.csv"
     }
   },
   "2026-03-20": {
-    "fetched_at": "2026-04-11T19:21:13.618535Z",
+    "fetched_at": "2026-12-13T15:47:10.653542Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/03/2026-03-20.csv",
       "equity": "data/equity/2026/03/2026-03-20.csv",
-      "fo": "data/fo/2026/03/2026-03-20.csv"
+      "fo": "data/fo/2026/03/2026-03-20.csv",
+      "index": "data/index/2026/03/2026-03-20.csv"
     }
   },
   "2026-03-19": {
-    "fetched_at": "2026-04-11T19:21:13.618531Z",
+    "fetched_at": "2026-12-13T15:47:00.157076Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/03/2026-03-19.csv",
       "equity": "data/equity/2026/03/2026-03-19.csv",
-      "fo": "data/fo/2026/03/2026-03-19.csv"
+      "fo": "data/fo/2026/03/2026-03-19.csv",
+      "index": "data/index/2026/03/2026-03-19.csv"
     }
   },
   "2026-03-18": {
-    "fetched_at": "2026-04-11T19:21:13.618526Z",
+    "fetched_at": "2026-12-13T15:46:50.254316Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/03/2026-03-18.csv",
       "equity": "data/equity/2026/03/2026-03-18.csv",
-      "fo": "data/fo/2026/03/2026-03-18.csv"
+      "fo": "data/fo/2026/03/2026-03-18.csv",
+      "index": "data/index/2026/03/2026-03-18.csv"
     }
   },
   "2026-03-17": {
-    "fetched_at": "2026-04-11T15:15:43.381973Z",
+    "fetched_at": "2026-12-13T15:46:40.428661Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/03/2026-03-17.csv",
       "equity": "data/equity/2026/03/2026-03-17.csv",
-      "fo": "data/fo/2026/03/2026-03-17.csv"
+      "fo": "data/fo/2026/03/2026-03-17.csv",
+      "index": "data/index/2026/03/2026-03-17.csv"
     }
   },
   "2026-03-16": {
-    "fetched_at": "2026-04-11T15:15:43.381968Z",
+    "fetched_at": "2026-12-13T15:46:29.246215Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/03/2026-03-16.csv",
       "equity": "data/equity/2026/03/2026-03-16.csv",
-      "fo": "data/fo/2026/03/2026-03-16.csv"
+      "fo": "data/fo/2026/03/2026-03-16.csv",
+      "index": "data/index/2026/03/2026-03-16.csv"
     }
   },
   "2026-03-13": {
-    "fetched_at": "2026-04-11T15:15:43.381963Z",
+    "fetched_at": "2026-12-13T15:46:19.370547Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/03/2026-03-13.csv",
       "equity": "data/equity/2026/03/2026-03-13.csv",
-      "fo": "data/fo/2026/03/2026-03-13.csv"
+      "fo": "data/fo/2026/03/2026-03-13.csv",
+      "index": "data/index/2026/03/2026-03-13.csv"
     }
   },
   "2026-03-12": {
-    "fetched_at": "2026-04-11T15:15:43.381958Z",
+    "fetched_at": "2026-12-13T15:46:07.177377Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/03/2026-03-12.csv",
       "equity": "data/equity/2026/03/2026-03-12.csv",
-      "fo": "data/fo/2026/03/2026-03-12.csv"
+      "fo": "data/fo/2026/03/2026-03-12.csv",
+      "index": "data/index/2026/03/2026-03-12.csv"
     }
   },
   "2026-03-11": {
-    "fetched_at": "2026-04-11T15:15:43.381953Z",
+    "fetched_at": "2026-12-13T15:45:54.542968Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/03/2026-03-11.csv",
       "equity": "data/equity/2026/03/2026-03-11.csv",
-      "fo": "data/fo/2026/03/2026-03-11.csv"
+      "fo": "data/fo/2026/03/2026-03-11.csv",
+      "index": "data/index/2026/03/2026-03-11.csv"
     }
   },
   "2026-03-10": {
-    "fetched_at": "2026-04-11T15:15:43.381948Z",
+    "fetched_at": "2026-12-13T15:45:43.904968Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/03/2026-03-10.csv",
       "equity": "data/equity/2026/03/2026-03-10.csv",
-      "fo": "data/fo/2026/03/2026-03-10.csv"
+      "fo": "data/fo/2026/03/2026-03-10.csv",
+      "index": "data/index/2026/03/2026-03-10.csv"
     }
   },
   "2026-03-09": {
-    "fetched_at": "2026-04-11T15:15:43.381943Z",
+    "fetched_at": "2026-12-13T15:45:32.987242Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/03/2026-03-09.csv",
       "equity": "data/equity/2026/03/2026-03-09.csv",
-      "fo": "data/fo/2026/03/2026-03-09.csv"
+      "fo": "data/fo/2026/03/2026-03-09.csv",
+      "index": "data/index/2026/03/2026-03-09.csv"
     }
   },
   "2026-03-06": {
-    "fetched_at": "2026-04-11T15:15:43.381935Z",
+    "fetched_at": "2026-12-13T15:45:22.363478Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/03/2026-03-06.csv",
       "equity": "data/equity/2026/03/2026-03-06.csv",
-      "fo": "data/fo/2026/03/2026-03-06.csv"
+      "fo": "data/fo/2026/03/2026-03-06.csv",
+      "index": "data/index/2026/03/2026-03-06.csv"
     }
   },
   "2026-03-05": {
-    "fetched_at": "2026-04-11T15:15:43.381930Z",
+    "fetched_at": "2026-12-13T15:45:11.171531Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/03/2026-03-05.csv",
       "equity": "data/equity/2026/03/2026-03-05.csv",
-      "fo": "data/fo/2026/03/2026-03-05.csv"
+      "fo": "data/fo/2026/03/2026-03-05.csv",
+      "index": "data/index/2026/03/2026-03-05.csv"
     }
   },
   "2026-03-04": {
-    "fetched_at": "2026-04-11T15:15:43.381923Z",
+    "fetched_at": "2026-12-13T15:45:00.432202Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/03/2026-03-04.csv",
       "equity": "data/equity/2026/03/2026-03-04.csv",
-      "fo": "data/fo/2026/03/2026-03-04.csv"
+      "fo": "data/fo/2026/03/2026-03-04.csv",
+      "index": "data/index/2026/03/2026-03-04.csv"
     }
   },
-  "2026-03-02": {
-    "fetched_at": "2026-04-11T15:15:43.381917Z",
+  "2026-03-03": {
+    "fetched_at": "2026-12-13T15:44:50.618826Z",
     "results": {
-      "index": true,
+      "equity": false,
+      "fo": false,
+      "index": false,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
+    },
+    "success": false,
+    "files": {}
+  },
+  "2026-03-02": {
+    "fetched_at": "2026-12-13T15:44:32.900049Z",
+    "results": {
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/03/2026-03-02.csv",
       "equity": "data/equity/2026/03/2026-03-02.csv",
-      "fo": "data/fo/2026/03/2026-03-02.csv"
+      "fo": "data/fo/2026/03/2026-03-02.csv",
+      "index": "data/index/2026/03/2026-03-02.csv"
     }
   },
   "2026-02-27": {
-    "fetched_at": "2026-04-11T15:15:43.381912Z",
+    "fetched_at": "2026-12-13T15:44:23.837273Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/02/2026-02-27.csv",
       "equity": "data/equity/2026/02/2026-02-27.csv",
-      "fo": "data/fo/2026/02/2026-02-27.csv"
+      "fo": "data/fo/2026/02/2026-02-27.csv",
+      "index": "data/index/2026/02/2026-02-27.csv"
     }
   },
   "2026-02-26": {
-    "fetched_at": "2026-04-11T15:15:43.381907Z",
+    "fetched_at": "2026-12-13T15:44:14.351709Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/02/2026-02-26.csv",
       "equity": "data/equity/2026/02/2026-02-26.csv",
-      "fo": "data/fo/2026/02/2026-02-26.csv"
+      "fo": "data/fo/2026/02/2026-02-26.csv",
+      "index": "data/index/2026/02/2026-02-26.csv"
     }
   },
   "2026-02-25": {
-    "fetched_at": "2026-04-11T15:15:43.381902Z",
+    "fetched_at": "2026-12-13T15:44:03.908087Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/02/2026-02-25.csv",
       "equity": "data/equity/2026/02/2026-02-25.csv",
-      "fo": "data/fo/2026/02/2026-02-25.csv"
+      "fo": "data/fo/2026/02/2026-02-25.csv",
+      "index": "data/index/2026/02/2026-02-25.csv"
     }
   },
   "2026-02-24": {
-    "fetched_at": "2026-04-11T15:15:43.381895Z",
+    "fetched_at": "2026-12-13T15:43:53.491329Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/02/2026-02-24.csv",
       "equity": "data/equity/2026/02/2026-02-24.csv",
-      "fo": "data/fo/2026/02/2026-02-24.csv"
+      "fo": "data/fo/2026/02/2026-02-24.csv",
+      "index": "data/index/2026/02/2026-02-24.csv"
     }
   },
   "2026-02-23": {
-    "fetched_at": "2026-04-11T15:15:43.381889Z",
+    "fetched_at": "2026-12-13T15:43:43.429161Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/02/2026-02-23.csv",
       "equity": "data/equity/2026/02/2026-02-23.csv",
-      "fo": "data/fo/2026/02/2026-02-23.csv"
+      "fo": "data/fo/2026/02/2026-02-23.csv",
+      "index": "data/index/2026/02/2026-02-23.csv"
     }
   },
   "2026-02-20": {
-    "fetched_at": "2026-04-11T15:15:43.381884Z",
+    "fetched_at": "2026-12-13T15:43:33.513351Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/02/2026-02-20.csv",
       "equity": "data/equity/2026/02/2026-02-20.csv",
-      "fo": "data/fo/2026/02/2026-02-20.csv"
+      "fo": "data/fo/2026/02/2026-02-20.csv",
+      "index": "data/index/2026/02/2026-02-20.csv"
     }
   },
   "2026-02-19": {
-    "fetched_at": "2026-04-11T15:15:43.381879Z",
+    "fetched_at": "2026-12-13T15:43:23.626001Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/02/2026-02-19.csv",
       "equity": "data/equity/2026/02/2026-02-19.csv",
-      "fo": "data/fo/2026/02/2026-02-19.csv"
+      "fo": "data/fo/2026/02/2026-02-19.csv",
+      "index": "data/index/2026/02/2026-02-19.csv"
     }
   },
   "2026-02-18": {
-    "fetched_at": "2026-04-11T15:15:43.381874Z",
+    "fetched_at": "2026-12-13T15:43:13.772519Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/02/2026-02-18.csv",
       "equity": "data/equity/2026/02/2026-02-18.csv",
-      "fo": "data/fo/2026/02/2026-02-18.csv"
+      "fo": "data/fo/2026/02/2026-02-18.csv",
+      "index": "data/index/2026/02/2026-02-18.csv"
     }
   },
   "2026-02-17": {
-    "fetched_at": "2026-04-11T15:15:43.381867Z",
+    "fetched_at": "2026-12-13T15:43:03.427467Z",
     "results": {
-      "index": true,
       "equity": true,
-      "fo": true
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
     },
     "success": true,
     "files": {
-      "index": "data/index/2026/02/2026-02-17.csv",
       "equity": "data/equity/2026/02/2026-02-17.csv",
-      "fo": "data/fo/2026/02/2026-02-17.csv"
+      "fo": "data/fo/2026/02/2026-02-17.csv",
+      "index": "data/index/2026/02/2026-02-17.csv"
     }
   },
   "2026-02-16": {
