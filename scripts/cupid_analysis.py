@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-cupid_analysis.py  -  "always up / always down" pattern finder for one NSE stock.
+cupid_analysis.py  -  signal history and next-day / 5-day / next-month verdicts for one NSE stock.
 
 Reads whatever daily CSVs are under data/equity (one file per symbol OR one
 bhavcopy-style file per day), builds candle features, searches 1-3 condition
-rules, and only trusts a rule if it ALSO works on later data it never saw.
+rules, and judges each signal on later data it never saw. Writes an interactive HTML report.
 
 Usage:  python scripts/cupid_analysis.py            (defaults to CUPID)
         SYMBOL=RELIANCE python scripts/cupid_analysis.py
@@ -20,7 +20,7 @@ DATA_DIR = os.environ.get("DATA_DIR", "data/equity")
 OUT_DIR  = "pattern_signals"
 MIN_OCC  = int(os.environ.get("MIN_OCC", "8"))       # min occurrences in discovery
 SPLIT    = float(os.environ.get("TRAIN_FRAC", "0.7"))  # chronological split
-SHUFFLES = int(os.environ.get("SHUFFLES", "20"))     # luck check
+SHUFFLES = int(os.environ.get("SHUFFLES", "10"))     # luck check
 DIAG = {"files_used": [], "column_map": {}, "files_skipped": 0}
 
 ALIASES = {
@@ -157,6 +157,7 @@ def features(d):
     F["above_5dma"] = C > C.rolling(5).mean()
     F["above_20dma"] = C > C.rolling(20).mean()
     F["up_5d"] = C > C.shift(5)
+    F["up_20d"] = C > C.shift(20)
     F["near_20d_high"] = C >= C.rolling(20).max() * 0.98
     if V.notna().sum() > 30:
         va = V.shift().rolling(10).mean()
@@ -167,192 +168,449 @@ def features(d):
     stats = {"body%": body.iloc[-1], "upper_wick%": up.iloc[-1], "lower_wick%": lo.iloc[-1]}
     return F, stats
 
-def targets(d):
-    O, C = d.O, d.C
-    T = {
-        "next_day_green (close>open)": (C.shift(-1) > O.shift(-1)),
-        "next_day_close_up": (C.shift(-1) > C),
-        "close_up_in_5d": (C.shift(-5) > C),
-        "close_up_in_20d": (C.shift(-20) > C),
-    }
-    R = {
-        "next_day_green (close>open)": (C.shift(-1) / O.shift(-1) - 1) * 100,
-        "next_day_close_up": (C.shift(-1) / C - 1) * 100,
-        "close_up_in_5d": (C.shift(-5) / C - 1) * 100,
-        "close_up_in_20d": (C.shift(-20) / C - 1) * 100,
-    }
-    valid = {k: ~(C.shift(-int(k.split("_")[-1].rstrip("d"))).isna() if k.endswith("d") else C.shift(-1).isna())
-             for k in T}
-    return T, R, valid
+# ════════════════════════════════════════════════════════════════
+#  Signals, history and verdicts
+# ════════════════════════════════════════════════════════════════
+WARM = 21                                   # first rows have no moving averages
+MIN_ACC = float(os.environ.get("MIN_ACC", "0.8"))
+MIN_IND = int(os.environ.get("MIN_IND", "5"))    # min independent episodes in discovery
+MAX_RULES = 40
+HORIZONS = [
+    ("1d", 1, "Next day", "the next day"),
+    ("5d", 5, "Next 5 days", "5 trading days later"),
+    ("20d", 20, "Next month", "20 trading days (about a month) later"),
+]
 
-def search(F, y, ret, valid, tr_idx, te_idx, label, all_idx=None):
+FEATURE_TEXT = {
+    "green": ("the day closed green (close above open)", "the day did not close green"),
+    "red": ("the day closed red (close below open)", "the day did not close red"),
+    "close_top30%": ("close was in the top 30% of the day's range", "close was not in the top 30% of the range"),
+    "close_bottom30%": ("close was in the bottom 30% of the day's range", "close was not in the bottom 30% of the range"),
+    "gap_up>0.5%": ("opened more than 0.5% above the previous close", "did not open more than 0.5% above the previous close"),
+    "gap_down<-0.5%": ("opened more than 0.5% below the previous close", "did not open more than 0.5% below the previous close"),
+    "prev_green": ("the previous day was green", "the previous day was not green"),
+    "prev_red": ("the previous day was red", "the previous day was not red"),
+    "higher_high": ("made a higher high than yesterday", "did not make a higher high than yesterday"),
+    "higher_low": ("made a higher low than yesterday", "did not make a higher low than yesterday"),
+    "range_expanding": ("range was wider than yesterday", "range was not wider than yesterday"),
+    "sweep_low": ("dipped below yesterday's low but closed back above it (liquidity sweep)", "no low sweep"),
+    "sweep_high": ("pushed above yesterday's high but closed back below it", "no high sweep"),
+    "above_5dma": ("close above its 5-day average", "close at or below its 5-day average"),
+    "above_20dma": ("close above its 20-day average", "close at or below its 20-day average"),
+    "up_5d": ("close higher than 5 sessions ago", "close not higher than 5 sessions ago"),
+    "up_20d": ("close higher than 20 sessions ago", "close not higher than 20 sessions ago"),
+    "near_20d_high": ("close within 2% of the 20-day high", "close more than 2% below the 20-day high"),
+    "vol>1.5x_avg": ("volume above 1.5x its 10-day average", "volume not above 1.5x its 10-day average"),
+    "vol<0.7x_avg": ("volume below 0.7x its 10-day average", "volume not below 0.7x its 10-day average"),
+    "vol_up": ("volume higher than yesterday", "volume not higher than yesterday"),
+}
+
+def feat_text(name):
+    neg = name.startswith("NOT ")
+    b = name[4:] if neg else name
+    if b in FEATURE_TEXT:
+        return FEATURE_TEXT[b][1 if neg else 0]
+    m = re.match(r"(body|upper_wick|lower_wick)(>=|<)(\d+)%", b)
+    if m:
+        nm = {"body": "candle body", "upper_wick": "upper wick", "lower_wick": "lower wick"}[m.group(1)]
+        ge = (m.group(2) == ">=") != neg
+        return f"{nm} is {'at least' if ge else 'under'} {m.group(3)}% of the day's range"
+    return ("NOT " if neg else "") + b
+
+def plain_rule(names):
+    s = " AND ".join(feat_text(n) for n in names)
+    return s[0].upper() + s[1:]
+
+def indep(idx, h):
+    keep, last = [], -10 ** 9
+    for i in idx:
+        if i - last >= h:
+            keep.append(int(i))
+            last = i
+    return np.array(keep, dtype=int)
+
+def binom_tail(n, k, p):
+    if n <= 0:
+        return 1.0
+    p = min(max(p, 1e-9), 1 - 1e-9)
+    s = 0.0
+    for j in range(int(k), int(n) + 1):
+        s += math.comb(int(n), j) * p ** j * (1 - p) ** (n - j)
+    return float(min(1.0, s))
+
+def find_rules(F, up_a, dn_a, valid, tr_idx, h, collect=True):
+    """Rules (1-3 conditions) that were right >= MIN_ACC of the time on the learning period."""
     names = list(F.columns)
     lits = [(n, F[n].values) for n in names] + [("NOT " + n, ~F[n].values) for n in names]
-    yv, rv, vv = y.values, ret.values, valid.values
-    found = []
+    vtr = valid[tr_idx]
+    seen, out, count = set(), [], 0
     for k in (1, 2, 3):
         for combo in combinations(lits, k):
-            base = {n.replace("NOT ", "") for n, _ in combo}
-            if len(base) < k:
+            if len({n.replace("NOT ", "") for n, _ in combo}) < k:
                 continue
-            m = np.logical_and.reduce([v for _, v in combo]) & vv
-            a = tr_idx[m[tr_idx]]
-            if len(a) < MIN_OCC:
+            m = np.logical_and.reduce([v for _, v in combo])
+            m[:WARM] = False
+            sel = tr_idx[m[tr_idx] & vtr]
+            if len(sel) < MIN_OCC:
                 continue
-            hit = yv[a].mean()
-            for side in ("UP", "DOWN"):
-                acc = hit if side == "UP" else 1 - hit
-                if acc < 0.8:
+            for side, arr in (("UP", up_a), ("DOWN", dn_a)):
+                if arr[sel].mean() < MIN_ACC:
                     continue
-                b = te_idx[m[te_idx]]
-                tacc = (yv[b].mean() if side == "UP" else 1 - yv[b].mean()) if len(b) else None
-                sign = 1 if side == "UP" else -1
-                rec = {
-                    "target": label, "side": side,
-                    "rule": " & ".join(n for n, _ in combo),
-                    "n_train": int(len(a)), "train_hit": round(float(acc), 3),
-                    "train_wilson_low": round(wilson_low(round(acc * len(a)), len(a)), 3),
-                    "avg_ret_train": round(float(np.nanmean(rv[a]) * sign), 2),
-                    "worst_ret_train": round(float(np.nanmin(rv[a] * sign)), 2),
-                    "n_test": int(len(b)),
-                    "test_hit": None if tacc is None else round(float(tacc), 3),
-                    "active_today": bool(m_today(combo)),
-                }
-                if all_idx is not None:
-                    fa = all_idx[m[all_idx]]
-                    fh = yv[fa].mean() if len(fa) else 0.0
-                    facc = fh if side == "UP" else 1 - fh
-                    rec["full_n"] = int(len(fa))
-                    rec["full_acc"] = round(float(facc), 4)
-                    if facc == 1.0 and len(fa) >= MIN_OCC:
-                        rec["_idx"] = fa.tolist()
-                found.append(rec)
-    return found
+                ind = indep(sel, h)
+                if len(ind) < MIN_IND or arr[ind].mean() < MIN_ACC:
+                    continue
+                key = (side, m.tobytes())
+                if key in seen:
+                    continue
+                seen.add(key)
+                count += 1
+                if collect:
+                    out.append({"side": side, "feats": [n for n, _ in combo], "m": m,
+                                "score": wilson_low(int(arr[ind].sum()), len(ind)), "n_tr": len(ind)})
+    return out, count
 
-def m_today(combo):
-    return np.logical_and.reduce([v[-1] for _, v in combo])
+def side_stats(idx, side, up_a, dn_a, valid, h, lo=0, hi=10 ** 9):
+    arr = up_a if side == "UP" else dn_a
+    v = [int(i) for i in idx if lo <= i < hi and valid[i] and i >= WARM]
+    ind = indep(v, h)
+    return {"n": len(v), "w": int(sum(arr[i] for i in v)),
+            "ind_n": int(len(ind)), "ind_w": int(sum(arr[i] for i in ind))}
 
-HORIZON = {
-    "next_day_green (close>open)": "next session",
-    "next_day_close_up": "next session",
-    "close_up_in_5d": "within 5 sessions",
-    "close_up_in_20d": "within 20 sessions",
-}
-MEASURE = {
-    "next_day_green (close>open)": "Move = next day open to next day close",
-    "next_day_close_up": "Move = next day close vs signal day close",
-    "close_up_in_5d": "Move = close 5 sessions later vs signal day close",
-    "close_up_in_20d": "Move = close 20 sessions later vs signal day close",
-}
+def verdict_for(label, h, hp, side, a, b, comb, base, chance_flag, rules_active, cut, up_a, dn_a, valid, need=(0, 0)):
+    v = {"label": label, "h": h, "n_up_rules": a, "n_down_rules": b, "side": side,
+         "active_rules": rules_active[:6]}
+    if side == "NONE":
+        v["headline"] = f"{label}: no clear signal"
+        if a and b:
+            v["sub"] = "Some rules point up and others point down, so there is no clear call."
+        elif a or b:
+            v["sub"] = (f"Only {a or b} rule(s) fire on the latest candle, and at least "
+                        f"{need[0] if a else need[1]} must agree before it counts as a signal.")
+        else:
+            v["sub"] = "No rule that worked well in the past matches the latest candle."
+        v["unseen_line"] = ""
+        v["evidence"] = "None"
+        v["evidence_note"] = ""
+        return v
+    idx = comb["up" if side == "UP" else "down"]
+    s_all = side_stats(idx, side, up_a, dn_a, valid, h)
+    s_un = side_stats(idx, side, up_a, dn_a, valid, h, lo=cut)
+    base_side = base["full_up"] if side == "UP" else base["full_down"]
+    base_un = base["test_up"] if side == "UP" else base["test_down"]
+    word = "higher" if side == "UP" else "lower"
+    if s_all["n"]:
+        v["sub"] = (f"When this signal appeared before, the price was {word} {hp} on {s_all['w']} of "
+                    f"{s_all['n']} occasions ({100 * s_all['w'] / s_all['n']:.0f}%). "
+                    f"On an ordinary day that happens {100 * base_side:.0f}% of the time.")
+    else:
+        v["sub"] = "This signal has not been seen with a known outcome yet."
+    if s_un["n"]:
+        v["unseen_line"] = (f"On the later part of the history, which was not used to find the rules: "
+                            f"{s_un['w']} of {s_un['n']} ({100 * s_un['w'] / s_un['n']:.0f}%).")
+    else:
+        v["unseen_line"] = "There is too little later history to check this signal."
+    win_un = s_un["ind_w"] / s_un["ind_n"] if s_un["ind_n"] else 0
+    edge = win_un - base_un
+    if s_un["ind_n"] >= 5 and win_un >= 0.8 and edge >= 0.10:
+        ev, note = "Moderate", "It held up on later data and beat the ordinary-day rate by a clear margin."
+    elif s_un["ind_n"] >= 3 and win_un >= 0.7:
+        ev, note = "Weak", "It held up on later data, but there are few cases."
+    else:
+        ev, note = "Very weak", "Too few or too mixed results on later data to rely on."
+    if base_side >= 0.9 and ev == "Moderate":
+        ev, note = "Weak", f"The price moves this way on {100 * base_side:.0f}% of ordinary days, so the signal adds little."
+    elif base_side >= 0.9:
+        note += f" The price moves this way on {100 * base_side:.0f}% of ordinary days anyway."
+    if chance_flag:
+        ev = "Very weak"
+        note = "Scrambled data produces about as many 'good' rules as the real data, so this may be coincidence."
+    head = (f"{label}: history leans {side}" if ev != "Very weak"
+            else f"{label}: weak hint of {side} (not reliable)")
+    v.update({"headline": head, "evidence": ev, "evidence_note": note,
+              "stats_all": s_all, "stats_unseen": s_un, "base_side": round(base_side, 3)})
+    return v
 
-HTML = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pattern scan</title><style>
-body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;padding:16px;background:#f6f7f9;color:#1a1a1a;max-width:980px;margin:auto}
-h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:0 0 8px}.sub{color:#666;font-size:13px;margin-bottom:14px}
-.card{background:#fff;border:1px solid #e2e4e8;border-radius:10px;padding:14px;margin-bottom:14px}
-.alert{border:2px solid #0f7b5f}.alert.none{border:2px solid #c9ccd2}
-.al{padding:8px 0;border-bottom:1px solid #eee}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}
-.m{background:#f1f3f6;border-radius:8px;padding:8px 10px}.m b{display:block;font-size:19px}.m span{font-size:12px;color:#666}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px;border-bottom:1px solid #eee}
-th{color:#666;font-weight:500}.up{color:#0f7b5f}.down{color:#b3261e}
-details.blk{border:1px solid #e2e4e8;border-radius:8px;padding:8px 10px;margin-bottom:8px}
-details.blk.on{background:#fff6d6;border-color:#f0d78c}
-summary{cursor:pointer;font-size:13px}
-.warn{background:#fff3cd;border:1px solid #f0d78c;padding:10px;border-radius:8px;font-size:13px;margin-bottom:14px}
-.small{font-size:12px;color:#666;overflow-wrap:anywhere;margin:4px 0}svg{width:100%;height:auto}
-</style></head><body><div id="app"></div>
+def build_horizon(F, d, key, h, label, hp, cut, rng):
+    n = len(d)
+    C = d.C.values
+    fwd = np.full(n, np.nan)
+    fwd[:n - h] = (C[h:] / C[:n - h] - 1) * 100
+    valid = ~np.isnan(fwd)
+    up_a, dn_a = fwd > 0, fwd < 0
+    tr_idx = np.arange(WARM, cut)
+    allv = np.arange(WARM, n)
+    allv = allv[valid[allv]]
+    te = allv[allv >= cut]
+    base = {"full_up": float(up_a[allv].mean()), "full_down": float(dn_a[allv].mean()),
+            "test_up": float(up_a[te].mean()) if len(te) else float(up_a[allv].mean()),
+            "test_down": float(dn_a[te].mean()) if len(te) else float(dn_a[allv].mean())}
+    cands, real_count = find_rules(F, up_a, dn_a, valid, tr_idx, h)
+    sh = []
+    last_ok = n - h
+    for _ in range(SHUFFLES):
+        k = int(rng.integers(h + 20, max(h + 21, last_ok - 20)))
+        u2, d2 = np.zeros(n, bool), np.zeros(n, bool)
+        u2[:last_ok] = np.roll(up_a[:last_ok], k)
+        d2[:last_ok] = np.roll(dn_a[:last_ok], k)
+        sh.append(find_rules(F, u2, d2, valid, tr_idx, h, collect=False)[1])
+    shuf = float(np.mean(sh)) if sh else 0.0
+    chance_flag = real_count <= max(shuf * 1.5, shuf + 2)
+    cands.sort(key=lambda c: (c["score"], c["n_tr"]), reverse=True)
+    rules = []
+    for k, c in enumerate(cands[:MAX_RULES]):
+        m, side = c["m"], c["side"]
+        occ = np.where(m)[0]
+        vo = occ[valid[occ]]
+        arr = up_a if side == "UP" else dn_a
+        ind = indep(vo, h)
+        base_side = base["full_up"] if side == "UP" else base["full_down"]
+        learn, unseen = vo[vo < cut], vo[vo >= cut]
+        ind_un = indep(unseen, h)
+        rules.append({
+            "id": f"r{k}", "side": side, "plain": plain_rule(c["feats"]), "feats": c["feats"],
+            "idx": [int(i) for i in occ], "active": bool(m[-1]),
+            "all": {"fired": int(len(occ)), "n": int(len(vo)), "w": int(arr[vo].sum()),
+                    "ind_n": int(len(ind)), "ind_w": int(arr[ind].sum()),
+                    "p": float(f"{binom_tail(len(ind), arr[ind].sum(), base_side):.3g}")},
+            "learn": {"n": int(len(learn)), "w": int(arr[learn].sum())},
+            "unseen": {"n": int(len(unseen)), "w": int(arr[unseen].sum()),
+                       "ind_n": int(len(ind_un)), "ind_w": int(arr[ind_un].sum())},
+            "perfect_all": bool(len(vo) and arr[vo].all()),
+            "perfect_unseen": bool(len(unseen) and arr[unseen].all()),
+        })
+    vu = np.zeros(n, int)
+    vd = np.zeros(n, int)
+    for r in rules:
+        (vu if r["side"] == "UP" else vd)[r["idx"]] += 1
+    nu = sum(1 for r in rules if r["side"] == "UP")
+    nd = len(rules) - nu
+    need_u, need_d = min(3, nu), min(3, nd)
+    ar = np.arange(n)
+    comb = {"up": [int(i) for i in ar[(ar >= WARM) & (vu >= max(need_u, 1)) & (vd == 0)]] if nu else [],
+            "down": [int(i) for i in ar[(ar >= WARM) & (vd >= max(need_d, 1)) & (vu == 0)]] if nd else []}
+    a, b = int(vu[-1]), int(vd[-1])
+    side = "UP" if nu and a >= need_u and b == 0 else "DOWN" if nd and b >= need_d and a == 0 else "NONE"
+    act = [f"{r['side']}: {r['plain']}" for r in rules if r["active"]]
+    ver = verdict_for(label, h, hp, side, a, b, comb, base, chance_flag, act, cut, up_a, dn_a, valid, (need_u, need_d))
+    return {"key": key, "h": h, "label": label, "phrase": hp,
+            "fwd": [None if np.isnan(x) else round(float(x), 2) for x in fwd],
+            "base": {k2: round(v2, 3) for k2, v2 in base.items()},
+            "rules": rules, "combo_up": comb["up"], "combo_down": comb["down"], "need_up": need_u, "need_down": need_d,
+            "luck": {"real": int(real_count), "scrambled": round(shuf, 1), "chance_like": bool(chance_flag)},
+            "verdict": ver}
+
+HTML = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal history</title><style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1a1a1a;--mute:#5f6670;--line:#e2e4e8;--soft:#f1f3f6;--up:#0f7b5f;--dn:#b3261e;--warn:#fff3cd;--warnl:#f0d78c;--acc:#1f5fbf;--hi:#fff6d6}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--ink:#ececec;--mute:#a0a7b2;--line:#2c313a;--soft:#262a31;--up:#38c79c;--dn:#ff7b72;--warn:#3a3217;--warnl:#6b5a1f;--acc:#7fb0ff;--hi:#3a3517}}
+*{box-sizing:border-box}body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;padding:12px 12px 40px;background:var(--bg);color:var(--ink);max-width:1000px;margin:auto;line-height:1.45}
+h1{font-size:21px;margin:6px 0 2px}h2{font-size:17px;margin:0 0 8px}h3{font-size:15px;margin:12px 0 6px}
+.sub{color:var(--mute);font-size:13px;margin-bottom:10px}.small{font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0 14px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-bottom:12px}
+.cards .card{margin:0}.vh{font-size:19px;font-weight:600;margin:4px 0 6px}.up{color:var(--up)}.dn{color:var(--dn)}.none{color:var(--mute)}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:var(--soft);border:1px solid var(--line)}
+.chip.ok{background:rgba(15,123,95,.15);color:var(--up);border-color:transparent}.chip.bad{background:rgba(179,38,30,.14);color:var(--dn);border-color:transparent}.chip.pend{color:var(--mute)}
+.btn{border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
+.m{background:var(--soft);border-radius:8px;padding:8px 10px}.m b{display:block;font-size:18px}.m span{font-size:12px;color:var(--mute)}
+.warn{background:var(--warn);border:1px solid var(--warnl);padding:10px;border-radius:8px;font-size:13px;margin:8px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.ctl label{font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:3px;flex:1 1 200px}
+select{font-size:14px;padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:500;cursor:pointer;user-select:none}td.w{white-space:normal;min-width:220px}tr.sel td{background:var(--hi)}tr.link{cursor:pointer}tr.link:hover td{background:var(--soft)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{border:0;background:var(--card);color:var(--ink);padding:5px 10px;font-size:12px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+svg{width:100%;height:auto;display:block}ul{margin:6px 0;padding-left:20px;font-size:13px}li{margin:3px 0}
+</style></head><body>
+<div id="top"></div><div class="tabs" role="tablist" id="tabs"></div><div id="main"></div>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 const D=JSON.parse(document.getElementById('data').textContent);
-const app=document.getElementById('app');
-function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
-const pc=v=>v===null||v===undefined?'-':Math.round(v*100)+'%';
-const fl=v=>v<0.0001?'under 0.01%':(v*100).toFixed(v<0.01?2:1)+'%';
-app.append(el('h1','',D.symbol+' - rules with a perfect record'));
-app.append(el('div','sub',D.sessions+' sessions, '+D.from+' to '+D.to+'. Latest candle: '+D.signal_date+'.'));
-app.append(el('div','warn','A rule that was right every time in the past can still be luck, because thousands of rules were tried. Always read the luck column. Not investment advice.'));
-const al=el('div','card alert');
-al.append(el('h2','','Alert for '+D.next_session+' (based on the '+D.signal_date+' candle)'));
-let any=0;
-Object.entries(D.targets).forEach(([name,t])=>{t.alerts.forEach(r=>{any++;
- const b=el('div','al');
- b.append(el('b',r.side==='UP'?'up':'down',(r.side==='UP'?'EXPECT UP':'EXPECT DOWN')+' - '+name+' ('+D.horizons[name]+')'));
- b.append(el('div','small','Rule: '+r.rule));
- b.append(el('div','small','Past record: right '+r.full_n+' of '+r.full_n+' times. Average move '+r.avg_move+'%, worst '+r.worst_move+'%. Chance of this by luck alone: '+fl(r.luck_chance)+'.'));
- al.append(b)})});
-if(!any){al.className='card alert none';al.append(el('p','','No alert. No rule with a perfect record fires on the latest candle.'))}
-al.append(el('p','small','Weekends are skipped, market holidays are not.'));
-app.append(al);
-const lc=D.last_candle;
-const c0=el('div','card');c0.append(el('h2','','Latest candle'));
-const g0=el('div','grid');
-[['Body',lc['body%']],['Upper wick',lc['upper_wick%']],['Lower wick',lc['lower_wick%']]].forEach(([k,v])=>{const m=el('div','m');m.append(el('b','',v+'%'),el('span','',k+' of range'));g0.append(m)});
-c0.append(g0);app.append(c0);
-if(D.candles&&D.candles.length){
- const c=el('div','card');c.append(el('h2','','Last '+D.candles.length+' candles'));
- const hs=D.candles.map(r=>r[2]),ls=D.candles.map(r=>r[3]),mx=Math.max(...hs),mn=Math.min(...ls),W=900,H=260,w=W/D.candles.length;
- const y=p=>10+(mx-p)/(mx-mn||1)*(H-20);
- let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Candlestick chart">';
- D.candles.forEach((r,i)=>{const x=i*w+w/2,g=r[4]>=r[1],col=g?'#0f7b5f':'#b3261e';
-  s+='<line x1="'+x+'" x2="'+x+'" y1="'+y(r[2])+'" y2="'+y(r[3])+'" stroke="'+col+'"/>';
-  s+='<rect x="'+(x-w*.35)+'" width="'+w*.7+'" y="'+y(Math.max(r[1],r[4]))+'" height="'+Math.max(1,y(Math.min(r[1],r[4]))-y(Math.max(r[1],r[4])))+'" fill="'+(g?'#fff':col)+'" stroke="'+col+'"/>'});
- s+='</svg>';const w2=el('div');w2.innerHTML=s;c.append(w2);app.append(c);
+const M=D.meta,N=D.dates.length,WARM=M.warm,CUT=M.cut;
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined&&x!==null)e.textContent=x;return e}
+const sg=v=>v===null||v===undefined?'-':(v>0?'+':'')+v.toFixed(2)+'%';
+const pc=(a,b)=>b?Math.round(100*a/b)+'%':'-';
+const pf=v=>v===null||v===undefined?'-':Math.round(v*100)+'%';
+const luck=p=>p<0.0001?'under 0.01%':(p*100).toFixed(p<0.01?2:1)+'%';
+const S={tab:'today',hz:0,sig:'combo_up',period:'all',res:'all',sort:'date',dir:-1,all:false,sel:null,range:'all',rhz:0,rf:'all',rs:'luck',rd:1};
+const TABS=[['today','Today'],['history','History'],['rules','Rules'],['about','About']];
+
+function render(){
+ const tb=document.getElementById('tabs');tb.replaceChildren();
+ TABS.forEach(([k,t])=>{const b=el('button','',t);b.setAttribute('role','tab');b.setAttribute('aria-selected',S.tab===k);b.onclick=()=>{S.tab=k;render();window.scrollTo(0,0)};tb.append(b)});
+ const m=document.getElementById('main');m.replaceChildren();
+ ({today:rToday,history:rHistory,rules:rRules,about:rAbout})[S.tab](m);
 }
-Object.entries(D.targets).forEach(([name,t])=>{
- const c=el('div','card');c.append(el('h2','',name+' ('+D.horizons[name]+')'));
- const g=el('div','grid');
- [['Happened on any day',pc(t.base_full)],['Perfect rules found',t.n_perfect],['Expected by luck','~'+t.perfect_rules_by_pure_luck_avg],
-  ['Active today',t.alerts.length]].forEach(([k,v])=>{const m=el('div','m');m.append(el('b','',v),el('span','',k));g.append(m)});
- c.append(g);
- if(t.base_full>=0.85||t.base_full<=0.15)c.append(el('div','warn','On a typical day this outcome already happened '+pc(t.base_full)+' of the time, so almost any rule looks perfect. Weigh the luck column heavily.'));
- c.append(el('div','small',D.measures[name]+'. Tap a rule to see every past date.'));
- if(!t.solid_top.length)c.append(el('p','small','No rule had a perfect record with enough cases.'));
- t.solid_top.forEach(r=>{
-  const blk=el('details','blk'+(r.active_today?' on':''));
-  blk.append(el('summary','',r.side+' | '+r.rule+' | right '+r.full_n+'/'+r.full_n+' | luck '+fl(r.luck_chance)+(r.active_today?' | ACTIVE TODAY':'')));
-  blk.append(el('div','small','Average move '+r.avg_move+'%, worst '+r.worst_move+'%. Check on the later period: '+(r.n_test?Math.round(r.test_hit*r.n_test)+' of '+r.n_test+' right':'no cases')+'.'));
-  const tb=el('table');const hd=el('tr');['Signal date','Result','Move'].forEach(h=>hd.append(el('th','',h)));tb.append(hd);
-  r.events.slice().reverse().forEach(e=>{const tr=el('tr');tr.append(el('td','',e.d),el('td',e.ok?'up':'down',e.ok?'Correct':'Wrong'),el('td','',e.r+'%'));tb.append(tr)});
-  blk.append(tb);
-  if(r.full_n>r.events.length)blk.append(el('div','small','Showing the latest '+r.events.length+' of '+r.full_n+' dates.'));
-  c.append(blk)});
- app.append(c)});
-const dg=el('div','card');dg.append(el('h2','','Data check'));
-dg.append(el('p','small','Files used: '+D.diagnostics.files_used+'. Example: '+D.diagnostics.sample_file));
-dg.append(el('p','small','Columns recognised: '+JSON.stringify(D.diagnostics.column_map)));
-dg.append(el('p','small','Split/bonus adjustments: '+(D.adjustments.length?D.adjustments.join('; '):'none detected')));
-app.append(dg);
+function openHist(hz,sig){S.tab='history';S.hz=hz;S.sig=sig;S.period='all';S.res='all';S.sel=null;S.all=false;render();window.scrollTo(0,0)}
+
+/* ---------- TODAY ---------- */
+function rToday(m){
+ m.append(el('h1','',D.symbol+': what the history says after the '+M.signal_date+' close'));
+ m.append(el('div','sub','Looking ahead from the '+M.signal_date+' close. Buying at that close is assumed. Latest data: '+M.to+'.'));
+ const cards=el('div','cards');
+ D.horizons.forEach((H,i)=>{
+  const v=H.verdict,c=el('div','card');
+  c.append(el('div','small',H.h+(H.h===1?' TRADING DAY AHEAD':' TRADING DAYS AHEAD')));
+  const cls=v.side==='NONE'||v.evidence==='Very weak'?'none':v.side==='UP'?'up':'dn';
+  c.append(el('div','vh '+cls,(v.side==='UP'?'↑ ':v.side==='DOWN'?'↓ ':'– ')+v.headline));
+  c.append(el('div','',v.sub));
+  if(v.unseen_line)c.append(el('div','small',v.unseen_line));
+  if(v.side!=='NONE'){
+   const e=el('div','');e.style.marginTop='6px';e.append(el('span','chip','Evidence: '+v.evidence));e.append(document.createTextNode(' '+v.evidence_note));c.append(e);
+   const b=el('button','btn','See every past date →');b.onclick=()=>openHist(i,v.side==='UP'?'combo_up':'combo_down');c.append(b);
+  }else{const b=el('button','btn','See the rules and past results →');b.onclick=()=>{S.tab='rules';S.rhz=i;render();window.scrollTo(0,0)};c.append(b)}
+  if(v.active_rules.length){const dt=el('details','');dt.style.marginTop='8px';dt.append(el('summary','small','Rules firing today ('+v.active_rules.length+')'));const u=el('ul','');v.active_rules.forEach(r=>u.append(el('li','',r)));dt.append(u);c.append(dt)}
+  cards.append(c)});
+ m.append(cards);
+ m.append(el('div','warn','This is a summary of what happened in the past after similar candles. It is not a promise and not investment advice. Rules were found by searching thousands of combinations, so some will look good by luck. The Evidence label shows how each signal did on later data it was not built from.'));
+ const lc=D.last_candle,c0=el('div','card');c0.append(el('h2','','Latest candle ('+M.signal_date+')'));
+ const g=el('div','grid');[['Body',lc['body%']],['Upper wick',lc['upper_wick%']],['Lower wick',lc['lower_wick%']]].forEach(([k,v])=>{const x=el('div','m');x.append(el('b','',v+'%'),el('span','',k+' of the range'));g.append(x)});
+ c0.append(g);m.append(c0);
+ m.append(candleCard());
+}
+function candleCard(){
+ const cs=D.candles,c=el('div','card');c.append(el('h2','','Last '+cs.length+' candles'));
+ const mx=Math.max(...cs.map(r=>r[2])),mn=Math.min(...cs.map(r=>r[3])),W=900,Hh=240,w=W/cs.length,y=p=>10+(mx-p)/(mx-mn||1)*(Hh-20);
+ let s='<svg viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="Candlestick chart of the last sessions">';
+ cs.forEach((r,i)=>{const x=i*w+w/2,g=r[4]>=r[1],col=g?'#0f7b5f':'#b3261e';
+  s+="<line x1='"+x+"' x2='"+x+"' y1='"+y(r[2])+"' y2='"+y(r[3])+"' stroke='"+col+"'/>";
+  s+="<rect x='"+(x-w*.35)+"' width='"+w*.7+"' y='"+y(Math.max(r[1],r[4]))+"' height='"+Math.max(1,y(Math.min(r[1],r[4]))-y(Math.max(r[1],r[4])))+"' fill='"+(g?'none':col)+"' stroke='"+col+"'/>"});
+ const d=el('div');d.innerHTML=s+'</svg>';c.append(d);return c}
+
+/* ---------- HISTORY ---------- */
+function sigList(hz){
+ const H=D.horizons[hz],L=[];
+ L.push({key:'combo_up',label:H.need_up?'Combined UP signal ('+H.need_up+' or more UP rules agree, no DOWN rule fires)':'Combined UP signal (no UP rules found)',side:'UP',idx:H.combo_up});
+ L.push({key:'combo_down',label:H.need_down?'Combined DOWN signal ('+H.need_down+' or more DOWN rules agree, no UP rule fires)':'Combined DOWN signal (no DOWN rules found)',side:'DOWN',idx:H.combo_down});
+ H.rules.forEach(r=>L.push({key:r.id,label:r.side+': '+(r.plain.length>80?r.plain.slice(0,78)+'...':r.plain),side:r.side,idx:r.idx,rule:r}));
+ const all=[];for(let i=WARM;i<N;i++)all.push(i);
+ L.push({key:'any_up',label:'Every day (baseline, price higher)',side:'UP',idx:all});
+ return L}
+function indepRows(rs,h){let last=-1e9,o=[];rs.forEach(r=>{if(r.i-last>=h){o.push(r);last=r.i}});return o}
+function calc(hz,sig,period){
+ const H=D.horizons[hz],f=H.fwd,h=H.h;
+ const idx=sig.idx.filter(i=>i>=WARM&&(period==='all'||(period==='learned'?i<CUT:i>=CUT)));
+ const rows=idx.map(i=>{const c=f[i];const ok=c===null?null:(sig.side==='UP'?c>0:c<0);
+  return {i,date:D.dates[i],close:D.c[i],exit:i+h<N?D.dates[i+h]:null,exitClose:i+h<N?D.c[i+h]:null,chg:c,ok,per:i<CUT?'Learned':'Unseen'}});
+ const res=rows.filter(r=>r.ok!==null),wins=res.filter(r=>r.ok).length,ind=indepRows(res,h);
+ let sum=0,best=null,worst=null,st=0,cur=0,lastWrong=null;
+ res.forEach(r=>{sum+=r.chg;if(best===null||r.chg>best)best=r.chg;if(worst===null||r.chg<worst)worst=r.chg;if(r.ok){cur++;if(cur>st)st=cur}else{cur=0;lastWrong=r.date}});
+ let bn=0,bw=0;for(let i=WARM;i<N;i++){if(f[i]===null)continue;if(period==='learned'&&i>=CUT)continue;if(period==='unseen'&&i<CUT)continue;bn++;if(sig.side==='UP'?f[i]>0:f[i]<0)bw++}
+ return {rows,res,wins,n:res.length,pending:rows.length-res.length,ind:ind.length,indW:ind.filter(r=>r.ok).length,avg:res.length?sum/res.length:null,best,worst,streak:st,cur,lastWrong,base:bn?bw/bn:null,perfect:res.length>0&&wins===res.length}}
+function rHistory(m){
+ const H=D.horizons[S.hz],L=sigList(S.hz);
+ if(!L.some(x=>x.key===S.sig))S.sig='combo_up';
+ const sig=L.find(x=>x.key===S.sig);
+ m.append(el('h1','','History of a signal'));
+ m.append(el('div','sub','Pick a signal and a time frame to see every past date it appeared and what the price did afterwards. Entry = close of the signal day.'));
+ const ctl=el('div','ctl');
+ function sel(label,opts,val,fn){const l=el('label','',label);const s=document.createElement('select');opts.forEach(([k,t])=>{const o=document.createElement('option');o.value=k;o.textContent=t;if(String(k)===String(val))o.selected=true;s.append(o)});s.onchange=()=>fn(s.value);l.append(s);ctl.append(l)}
+ sel('Look ahead',D.horizons.map((x,i)=>[i,x.label+' ('+x.h+(x.h===1?' session':' sessions')+')']),S.hz,v=>{S.hz=+v;S.sel=null;S.all=false;render()});
+ sel('Signal',L.map(x=>[x.key,x.label]),S.sig,v=>{S.sig=v;S.sel=null;S.all=false;render()});
+ sel('Period',[['all','All history'],['learned','Learning period (rules were found here)'],['unseen','Later period (rules never saw this)']],S.period,v=>{S.period=v;S.sel=null;S.all=false;render()});
+ sel('Show',[['all','All results'],['ok','Right only'],['bad','Wrong only']],S.res,v=>{S.res=v;S.all=false;render()});
+ m.append(ctl);
+ const R=calc(S.hz,sig,S.period),up=sig.side==='UP',word=up?'higher':'lower';
+ const sum=el('div','card');
+ sum.append(el('h2','',up?'When this signal appeared, was the price higher '+H.phrase+'?':'When this signal appeared, was the price lower '+H.phrase+'?'));
+ if(!R.n){sum.append(el('p','','No past occurrence with a known result in this period.'));
+  if(R.pending)sum.append(el('p','small',R.pending+' occurrence(s) have no result yet.'))}
+ else{
+  const big=el('div','vh '+(R.wins/R.n>=0.5?'up':'dn'),'Price was '+word+' after '+R.wins+' of '+R.n+' signals ('+pc(R.wins,R.n)+')');sum.append(big);
+  const bits=[];bits.push(R.perfect?'Right every time.':'Not perfect: '+(R.n-R.wins)+' miss'+(R.n-R.wins===1?'':'es')+(R.lastWrong?', last on '+R.lastWrong:'')+'.');
+  bits.push('On an ordinary day in this period the price was '+word+' '+pf(R.base)+' of the time.');
+  sum.append(el('div','',bits.join(' ')));
+  const g=el('div','grid');
+  [['Times it appeared',R.rows.length+(R.pending?' ('+R.pending+' pending)':'')],['Independent episodes',R.indW+' of '+R.ind+' right'],['Average price change',sg(R.avg)],['Biggest rise',sg(R.best)],['Biggest fall',sg(R.worst)],['Longest right streak',R.streak]].forEach(([k,v])=>{const x=el('div','m');x.append(el('b','',v),el('span','',k));g.append(x)});
+  sum.append(g);
+  if(R.n<10)sum.append(el('div','warn','Only '+R.n+' case'+(R.n===1?'':'s')+' with a known result. That is too few to judge, even if the record looks perfect.'));
+  sum.append(el('div','small','Independent episodes skip signals that fall inside the look-ahead window of an earlier one, so overlapping days are not counted twice.'));
+  if(S.period==='all')sum.append(el('div','small','The Learning period is where the rules were chosen, so it looks better than it should. The Later period is the fair test.'));
+ }
+ m.append(sum);
+ m.append(chartCard(H,R,sig));
+ m.append(tableCard(R,H));
+}
+function chartCard(H,R,sig){
+ const c=el('div','card');c.append(el('h2','','Price and signal dates'));
+ const seg=el('div','seg');[['6m','6M'],['1y','1Y'],['all','All']].forEach(([k,t])=>{const b=el('button','',t);b.setAttribute('aria-pressed',S.range===k);b.onclick=()=>{S.range=k;render()};seg.append(b)});c.append(seg);
+ const start=S.range==='all'?0:Math.max(0,N-(S.range==='1y'?252:126));
+ const W=900,Hh=260,pl=8,pr=8,pt=10,pb=22,cl=D.c.slice(start);
+ const mx=Math.max(...cl),mn=Math.min(...cl),x=i=>pl+(i-start)/Math.max(1,N-1-start)*(W-pl-pr),y=p=>pt+(mx-p)/(mx-mn||1)*(Hh-pt-pb);
+ let p='';for(let i=start;i<N;i++)p+=(i===start?'M':'L')+x(i).toFixed(1)+' '+y(D.c[i]).toFixed(1);
+ let s="<svg viewBox='0 0 "+W+' '+Hh+"' role='img' aria-label='Close price with signal dates marked'>";
+ s+="<path d='"+p+"' fill='none' stroke='#8892a0' stroke-width='1.5'/>";
+ if(CUT>start){s+="<line x1='"+x(CUT)+"' x2='"+x(CUT)+"' y1='"+pt+"' y2='"+(Hh-pb)+"' stroke='#c9a227' stroke-dasharray='5 4'/><text x='"+(x(CUT)+4)+"' y='"+(pt+11)+"' font-size='11' fill='#c9a227'>later period →</text>"}
+ s+="<text x='"+pl+"' y='"+(Hh-6)+"' font-size='11' fill='#8892a0'>"+D.dates[start]+"</text><text x='"+(W-pr)+"' y='"+(Hh-6)+"' font-size='11' text-anchor='end' fill='#8892a0'>"+D.dates[N-1]+"</text>";
+ R.rows.filter(r=>r.i>=start).forEach(r=>{const col=r.ok===null?'none':r.ok?'#0f7b5f':'#b3261e',st=r.ok===null?'#8892a0':col;
+  s+="<circle data-i='"+r.i+"' cx='"+x(r.i).toFixed(1)+"' cy='"+y(r.close).toFixed(1)+"' r='"+(S.sel===r.i?7:4)+"' fill='"+col+"' stroke='"+st+"' stroke-width='1.5'><title>"+r.date+': '+(r.ok===null?'result pending':r.ok?'right':'wrong')+"</title></circle>"});
+ s+='</svg>';const d=el('div');d.innerHTML=s;
+ d.querySelectorAll('circle').forEach(n=>n.onclick=()=>{S.sel=+n.getAttribute('data-i');const r=R.rows.find(q=>q.i===S.sel);S.all=S.all||R.rows.length>60;render();const tr=document.getElementById('row'+S.sel);if(tr)tr.scrollIntoView({block:'center'})});
+ c.append(d);c.append(el('div','small','Green dot = the signal was right, red = wrong, hollow = result not in yet. Tap a dot to jump to its row.'));return c}
+function tableCard(R,H){
+ const c=el('div','card');c.append(el('h2','','Every date this signal appeared'));
+ let rows=R.rows.slice();
+ if(S.res==='ok')rows=rows.filter(r=>r.ok===true);if(S.res==='bad')rows=rows.filter(r=>r.ok===false);
+ rows.sort((a,b)=>{const k=S.sort;let va=k==='date'?a.i:(a.chg===null?-1e9:a.chg),vb=k==='date'?b.i:(b.chg===null?-1e9:b.chg);return (va-vb)*S.dir});
+ if(!rows.length){c.append(el('p','small','Nothing to show for this selection.'));return c}
+ const lim=S.all?rows.length:60,tw=el('div','tw'),tb=el('table'),hd=el('tr');
+ [['date','Signal date'],['chg','Change'],[null,'Outcome'],[null,'Close'],[null,'Result on'],[null,'Close then'],[null,'Period']].forEach(([k,t])=>{const th=el('th','',t+(k&&S.sort===k?(S.dir>0?' ▲':' ▼'):''));if(k)th.onclick=()=>{if(S.sort===k)S.dir=-S.dir;else{S.sort=k;S.dir=-1}render()};hd.append(th)});tb.append(hd);
+ rows.slice(0,lim).forEach(r=>{const tr=el('tr',S.sel===r.i?'sel':'');tr.id='row'+r.i;
+  tr.append(el('td','',r.date),el('td','',sg(r.chg)));
+  const td=el('td'),ch=el('span','chip '+(r.ok===null?'pend':r.ok?'ok':'bad'),r.ok===null?'Pending':r.ok?'Right':'Wrong');td.append(ch);tr.append(td,el('td','',r.close.toFixed(2)),el('td','',r.exit||'-'),el('td','',r.exitClose===null?'-':r.exitClose.toFixed(2)),el('td','',r.per));tb.append(tr)});
+ tw.append(tb);c.append(tw);
+ if(rows.length>lim){const b=el('button','btn','Show all '+rows.length+' rows');b.onclick=()=>{S.all=true;render()};c.append(b)}
+ return c}
+
+/* ---------- RULES ---------- */
+function rRules(m){
+ const H=D.horizons[S.rhz];
+ m.append(el('h1','','Rules behind the signals'));
+ m.append(el('div','sub','Each rule is a plain-English candle condition that was right at least 80% of the time on the learning period. Tap a row to see its dates.'));
+ const ctl=el('div','ctl');
+ function sel(label,opts,val,fn){const l=el('label','',label);const s=document.createElement('select');opts.forEach(([k,t])=>{const o=document.createElement('option');o.value=k;o.textContent=t;if(String(k)===String(val))o.selected=true;s.append(o)});s.onchange=()=>fn(s.value);l.append(s);ctl.append(l)}
+ sel('Look ahead',D.horizons.map((x,i)=>[i,x.label]),S.rhz,v=>{S.rhz=+v;render()});
+ sel('Filter',[['all','All rules'],['pa','Right every time (all history)'],['pu','Right every time (later period)'],['act','Firing today']],S.rf,v=>{S.rf=v;render()});
+ m.append(ctl);
+ let rs=H.rules.slice();
+ if(S.rf==='pa')rs=rs.filter(r=>r.perfect_all);if(S.rf==='pu')rs=rs.filter(r=>r.perfect_unseen);if(S.rf==='act')rs=rs.filter(r=>r.active);
+ const val={luck:r=>r.all.p,win:r=>r.all.n?r.all.w/r.all.n:0,n:r=>r.all.n,un:r=>r.unseen.n?r.unseen.w/r.unseen.n:-1};
+ rs.sort((a,b)=>(val[S.rs](a)-val[S.rs](b))*S.rd);
+ const c=el('div','card');
+ if(H.luck.chance_like)c.append(el('div','warn','Warning: scrambling the outcomes finds about as many "good" rules ('+H.luck.scrambled+' on average) as the real data ('+H.luck.real+'). These rules may be coincidence.'));
+ else c.append(el('div','small','Real data gave '+H.luck.real+' qualifying rules; scrambled outcomes give about '+H.luck.scrambled+'. The bigger the gap, the more likely the rules are real.'));
+ if(!rs.length){c.append(el('p','small','No rules in this view.'));m.append(c);return}
+ const tw=el('div','tw'),tb=el('table'),hd=el('tr');
+ [[null,'Rule'],[null,'Side'],['n','Times'],['win','Right'],['un','Later period'],['luck','Luck chance'],[null,'Today']].forEach(([k,t])=>{const th=el('th','',t+(k&&S.rs===k?(S.rd>0?' ▲':' ▼'):''));if(k)th.onclick=()=>{if(S.rs===k)S.rd=-S.rd;else{S.rs=k;S.rd=k==='luck'?1:-1}render()};hd.append(th)});tb.append(hd);
+ rs.forEach(r=>{const tr=el('tr','link');tr.onclick=()=>openHist(S.rhz,r.id);
+  tr.append(el('td','w',r.plain));const sd=el('td',r.side==='UP'?'up':'dn',r.side);tr.append(sd);
+  tr.append(el('td','',r.all.n),el('td','',r.all.w+'/'+r.all.n+' ('+pc(r.all.w,r.all.n)+')'+(r.perfect_all?' ★':'')),el('td','',r.unseen.n?r.unseen.w+'/'+r.unseen.n:'-'),el('td','',luck(r.all.p)),el('td','',r.active?'Firing':'-'));tb.append(tr)});
+ tw.append(tb);c.append(tw);c.append(el('div','small','★ = right every time. Luck chance = how likely this record would be if the signal had no real edge, comparing with the ordinary-day rate. With thousands of rules tried, a few small numbers are expected by chance.'));m.append(c)}
+
+/* ---------- ABOUT ---------- */
+function rAbout(m){
+ m.append(el('h1','','How to read this page'));
+ const c=el('div','card');
+ const items=['Data: '+N+' sessions of '+D.symbol+', '+M.from+' to '+M.to+'. Prices are the daily close.','A signal is a candle condition (for example "closed in the top 30% of its range and volume above 1.5x average"). Rules with 1 to 3 conditions are tried.','The history is split in time. Rules are found on the earlier '+Math.round(M.split*100)+'% (up to '+M.split_date+'), then checked on the later part, which they never saw. The later part is the fair test.','"Next day", "Next 5 days" and "Next month" mean the close 1, 5 and 20 trading sessions after the signal day, compared with the signal-day close.','Evidence label: Moderate = held up on later data with a clear margin over the ordinary-day rate. Weak = held up but with few cases. Very weak = not enough or mixed.','Luck check: the same search is run on outcomes shifted in time. If that finds about as many rules as the real data, the rules are probably coincidence.','Not investment advice. Past patterns can fail, and costs and taxes are not included.'];
+ const u=el('ul','');items.forEach(t=>u.append(el('li','',t)));c.append(u);m.append(c);
+ const c2=el('div','card');c2.append(el('h2','','Luck check by look-ahead'));
+ const tb=el('table'),hd=el('tr');['Look ahead','Rules found','Found on scrambled data','Verdict'].forEach(t=>hd.append(el('th','',t)));tb.append(hd);
+ D.horizons.forEach(H=>{const tr=el('tr');tr.append(el('td','',H.label),el('td','',H.luck.real),el('td','',H.luck.scrambled),el('td','',H.luck.chance_like?'Looks like chance':'More than chance'));tb.append(tr)});
+ const tw=el('div','tw');tw.append(tb);c2.append(tw);m.append(c2);
+ const c3=el('div','card');c3.append(el('h2','','Data check'));
+ c3.append(el('div','small','Files used: '+D.diagnostics.files_used+'. Example: '+D.diagnostics.sample_file));
+ c3.append(el('div','small','Columns recognised: '+JSON.stringify(D.diagnostics.column_map)));
+ c3.append(el('div','small','Split/bonus adjustments: '+(D.adjustments.length?D.adjustments.join('; '):'none detected')));m.append(c3)}
+render();
 </script></body></html>"""
 
 def write_html(report):
-    blob = json.dumps(report, default=str).replace("</", "<\\/")
+    blob = json.dumps(report, default=str, separators=(",", ":")).replace("</", "<\\/")
     with open(os.path.join(OUT_DIR, "cupid_report.html"), "w", encoding="utf-8") as fh:
         fh.write(HTML.replace("__DATA__", blob))
-
-def build_solid(found, d, y, ret, valid, all_idx):
-    yv, rv = y.values, ret.values
-    base_full = float(yv[all_idx][valid.values[all_idx]].mean())
-    raw = [f for f in found if "_idx" in f]
-    seen = {}
-    for f in sorted(raw, key=lambda f: (f["rule"].count(" & "), len(f["rule"]))):
-        key = (f["side"], tuple(f["_idx"]))
-        if key not in seen:
-            seen[key] = f
-    solid = []
-    for f in seen.values():
-        sign = 1 if f["side"] == "UP" else -1
-        ids = f.pop("_idx")
-        p = base_full if f["side"] == "UP" else 1 - base_full
-        f["luck_chance"] = float(f"{p ** f['full_n']:.3g}")
-        moves = [float(rv[i]) * sign for i in ids]
-        f["avg_move"] = round(float(np.mean(moves)), 2)
-        f["worst_move"] = round(float(np.min(moves)), 2)
-        f["events"] = [{"d": str(d.index[i].date()), "r": round(float(rv[i]) * sign, 2),
-                        "ok": bool(yv[i] == (f["side"] == "UP"))} for i in ids[-60:]]
-        solid.append(f)
-    solid.sort(key=lambda f: (f["luck_chance"], -f["full_n"]))
-    return base_full, solid
 
 def main():
     d = load()
@@ -362,59 +620,45 @@ def main():
     if n < 60:
         sys.exit("Too little history for a meaningful test.")
     F, last = features(d)
-    T, R, V = targets(d)
     cut = int(n * SPLIT)
-    idx = np.arange(n)
-    tr_idx, te_idx, all_idx = idx[30:cut], idx[cut:], idx[30:]
+    rng = np.random.default_rng(1)
+    horizons = []
+    for key, h, label, hp in HORIZONS:
+        horizons.append(build_horizon(F, d, key, h, label, hp, cut, rng))
+        v = horizons[-1]["verdict"]
+        print(f"  {v['headline']} | evidence {v['evidence']} | rules {len(horizons[-1]['rules'])}", flush=True)
     sig_date = d.index[-1]
     nxt = pd.bdate_range(start=sig_date + pd.Timedelta(days=1), periods=1)[0]
-    report = {"symbol": SYMBOL, "sessions": n, "from": str(d.index[0].date()),
-              "to": str(d.index[-1].date()), "split_date": str(d.index[cut].date()),
-              "signal_date": str(sig_date.date()), "next_session": str(nxt.date()),
-              "horizons": HORIZON, "measures": MEASURE,
-              "adjustments": notes,
-              "diagnostics": {"files_used": len(DIAG["files_used"]), "sample_file": (DIAG["files_used"] or [""])[0],
-                              "column_map": DIAG["column_map"]},
-              "candles": [[str(i.date()), round(r.O, 2), round(r.H, 2), round(r.L, 2), round(r.C, 2)]
-                          for i, r in d.tail(40).iterrows()],
-              "last_candle": {k: round(float(v), 1) for k, v in last.items()},
-              "targets": {}}
-    md = [f"# {SYMBOL} rules with a perfect record",
-          f"{n} sessions, {d.index[0].date()} to {d.index[-1].date()}. Latest candle {sig_date.date()}.\n"]
-    alert_lines = []
-    rng = np.random.default_rng(1)
-    for label in T:
-        y, ret, valid = T[label], R[label], V[label]
-        found = search(F, y, ret, valid, tr_idx, te_idx, label, all_idx=all_idx)
-        perfect = [f for f in found if f.get("full_acc") == 1.0 and f["full_n"] >= MIN_OCC]
-        luck = []
-        for _ in range(SHUFFLES):
-            ys = pd.Series(rng.permutation(y.values), index=y.index)
-            luck.append(sum(1 for f in search(F, ys, ret, valid, tr_idx, te_idx, label)
-                            if f["train_hit"] == 1.0))
-        base_full, solid = build_solid(found, d, y, ret, valid, all_idx)
-        alerts = [f for f in solid if f["active_today"]][:8]
-        report["targets"][label] = {
-            "base_full": round(base_full, 3), "n_perfect": len(solid),
-            "perfect_rules_by_pure_luck_avg": round(float(np.mean(luck)), 1),
-            "solid_top": solid[:12], "alerts": alerts,
-        }
-        md.append(f"## {label} ({HORIZON[label]})")
-        md.append(f"- Outcome on a typical day: {base_full:.0%}")
-        md.append(f"- Rules right every time: {len(solid)}  |  expected by luck in earlier data: ~{np.mean(luck):.0f}")
-        for f in solid[:5]:
-            md.append(f"  - {f['side']}: {f['rule']}  right {f['full_n']}/{f['full_n']}, luck {f['luck_chance']:.2%}, "
-                      f"avg {f['avg_move']:+.1f}%, worst {f['worst_move']:+.1f}%")
-        for f in alerts:
-            alert_lines.append(f"{label} ({HORIZON[label]}): {f['side']} | {f['rule']} | right {f['full_n']}/{f['full_n']} | "
-                               f"luck {f['luck_chance']:.2%}")
+    report = {
+        "symbol": SYMBOL,
+        "meta": {"from": str(d.index[0].date()), "to": str(d.index[-1].date()), "sessions": n,
+                 "cut": cut, "warm": WARM, "split": SPLIT, "split_date": str(d.index[cut].date()),
+                 "signal_date": str(sig_date.date()), "next_session": str(nxt.date())},
+        "dates": [str(i.date()) for i in d.index],
+        "c": [round(float(x), 2) for x in d.C.values],
+        "candles": [[str(i.date()), round(r.O, 2), round(r.H, 2), round(r.L, 2), round(r.C, 2)]
+                    for i, r in d.tail(40).iterrows()],
+        "last_candle": {k: round(float(v), 1) for k, v in last.items()},
+        "adjustments": notes,
+        "diagnostics": {"files_used": len(DIAG["files_used"]),
+                        "sample_file": (DIAG["files_used"] or [""])[0], "column_map": DIAG["column_map"]},
+        "horizons": horizons,
+    }
+    md = [f"# {SYMBOL}: what the history says after the {sig_date.date()} close", ""]
+    for H in horizons:
+        v = H["verdict"]
+        md.append(f"## {v['headline']}")
+        md.append(v["sub"])
+        if v.get("unseen_line"):
+            md.append(v["unseen_line"])
+        if v["side"] != "NONE":
+            md.append(f"Evidence: {v['evidence']}. {v['evidence_note']}")
+        for r in v["active_rules"]:
+            md.append(f"- {r}")
         md.append("")
-    head = [f"## ALERT for {nxt.date()} (from the {sig_date.date()} candle)"]
-    head += [f"- {a}" for a in alert_lines] or ["- No alert: no perfect-record rule fires on the latest candle."]
-    md[2:2] = head + [""]
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(OUT_DIR, "cupid_analysis.json"), "w") as fh:
-        json.dump(report, fh, indent=2, default=str)
+        json.dump(report, fh, separators=(",", ":"), default=str)
     write_html(report)
     with open(os.path.join(OUT_DIR, "cupid_report.md"), "w") as fh:
         fh.write("\n".join(md) + "\nNot investment advice. Past patterns can fail.\n")
