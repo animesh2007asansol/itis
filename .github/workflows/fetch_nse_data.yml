@@ -1,36 +1,64 @@
 # ─────────────────────────────────────────────────────────────
 #  NSE Daily Data Fetcher – GitHub Actions Workflow
 #
-#  Schedule (IST = UTC + 5:30):
-#    • 21:00 IST = 15:30 UTC  ← primary run
-#    • 21:30 IST = 16:00 UTC  ← first retry
-#    • 22:30 IST = 17:00 UTC  ← second retry (catches NSE delays)
-#    • 23:00 IST = 17:30 UTC  ← final safety net
+#  Scheduled runs (IST = UTC + 5:30):
+#    • 12:30 UTC = 18:00 IST  primary
+#    • 13:00 UTC = 18:30 IST  retry 1
+#    • 14:00 UTC = 19:30 IST  retry 2
+#    • 15:30 UTC = 21:00 IST  final retry (opens an issue if today is still missing)
 #
-#  Manual trigger also available (with optional date override).
+#  Every scheduled run also looks back 10 days and fills any gap it finds,
+#  so a day that failed earlier is repaired automatically.
+#
+#  Manual run ("Run workflow" button), choose a mode:
+#    missing     – last N days (lookback_days), only dates that have no file   [default]
+#    from_start  – from start_date (default 2024-07-08) to today, only missing dates
+#    range       – start_date to end_date, only missing dates
+#    single      – just start_date
+#  Tick force = true to re-download dates that already have a file.
+#  A date that cannot be fetched (holiday, NSE down) never turns the run red.
+#  It is listed in the run summary and retried next time.
 # ─────────────────────────────────────────────────────────────
 
 name: 📈 NSE Daily Data Fetch
 
 on:
   schedule:
-    - cron: '30 12 * * 1-5'   # 21:00 IST – primary
-    - cron: '0  13 * * 1-5'   # 21:30 IST – retry 1
-    - cron: '0  14 * * 1-5'   # 22:30 IST – retry 2
-    - cron: '30 15 * * 1-5'   # 23:00 IST – final safety net
+    - cron: '30 12 * * 1-5'   # 18:00 IST – primary
+    - cron: '0  13 * * 1-5'   # 18:30 IST – retry 1
+    - cron: '0  14 * * 1-5'   # 19:30 IST – retry 2
+    - cron: '30 15 * * 1-5'   # 21:00 IST – final retry
 
   workflow_dispatch:
     inputs:
-      date:
-        description: 'Date to fetch (YYYY-MM-DD). Leave blank for today.'
+      mode:
+        description: 'What to fetch'
+        required: true
+        default: 'missing'
+        type: choice
+        options:
+          - missing
+          - from_start
+          - range
+          - single
+      start_date:
+        description: 'YYYY-MM-DD. from_start: first date (blank = 2024-07-08). range/single: the date.'
         required: false
         default: ''
+      end_date:
+        description: 'YYYY-MM-DD. range only (blank = today).'
+        required: false
+        default: ''
+      lookback_days:
+        description: 'missing mode: how many days back to check'
+        required: false
+        default: '45'
       force:
-        description: 'Force re-download even if data exists'
+        description: 'Re-download even if the file already exists (true/false)'
         required: false
         default: 'false'
       skip_holidays:
-        description: 'Skip weekend/holiday check? Set true to fetch on any day.'
+        description: 'Also try weekends (true/false)'
         required: false
         default: 'false'
 
@@ -49,7 +77,7 @@ jobs:
   fetch:
     name: Fetch NSE Data
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 350
 
     steps:
       # ── 1. Checkout ──────────────────────────────────────────
@@ -73,120 +101,213 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r scripts/requirements.txt
 
-      # ── 4. Determine date ────────────────────────────────────
-      - name: Determine target date
-        id: date
+      # ── 4. Work out which dates to try ───────────────────────
+      - name: Build date list
+        id: plan
+        env:
+          MODE: ${{ github.event.inputs.mode || 'missing' }}
+          START: ${{ github.event.inputs.start_date || '' }}
+          END: ${{ github.event.inputs.end_date || '' }}
+          LOOKBACK: ${{ github.event.inputs.lookback_days || '10' }}
+          WEEKENDS: ${{ github.event.inputs.skip_holidays || 'false' }}
         run: |
-          if [ -n "${{ github.event.inputs.date }}" ]; then
-            TARGET="${{ github.event.inputs.date }}"
-          else
-            # Use IST date (UTC+5:30)
-            TARGET=$(TZ="Asia/Kolkata" date +'%Y-%m-%d')
-          fi
-          echo "target=$TARGET" >> $GITHUB_OUTPUT
-          echo "Target date: $TARGET"
+          python3 - <<'PY'
+          import os, sys, datetime as dt
+          from zoneinfo import ZoneInfo
 
-      # ── 5. Skip if data already exists ───────────────────────
-      - name: Check if data already fetched
-        id: check
-        run: |
-          DATE="${{ steps.date.outputs.target }}"
-          YEAR=$(echo $DATE | cut -d'-' -f1)
-          MONTH=$(echo $DATE | cut -d'-' -f2)
-          FILE="data/equity/$YEAR/$MONTH/$DATE.csv"
-          if [ "${{ github.event.inputs.force }}" = "true" ]; then
-            echo "skip=false" >> $GITHUB_OUTPUT
-            echo "Force mode: will re-download."
-          elif [ -f "$FILE" ]; then
-            echo "skip=true" >> $GITHUB_OUTPUT
-            echo "Data already exists for $DATE – skipping."
-          else
-            echo "skip=false" >> $GITHUB_OUTPUT
-            echo "No existing data for $DATE – will fetch."
-          fi
+          today = dt.datetime.now(ZoneInfo("Asia/Kolkata")).date()
+          mode = os.environ["MODE"].strip()
+          start_s = os.environ["START"].strip()
+          end_s = os.environ["END"].strip()
+          FIRST = dt.date(2024, 7, 8)
 
-      # ── 6. Fetch NSE data ────────────────────────────────────
+          def parse(s, what):
+              try:
+                  return dt.date.fromisoformat(s)
+              except ValueError:
+                  sys.exit(f"{what} '{s}' is not a valid YYYY-MM-DD date")
+
+          if mode == "single":
+              s = e = parse(start_s, "start_date") if start_s else today
+          elif mode == "range":
+              s = parse(start_s, "start_date") if start_s else FIRST
+              e = parse(end_s, "end_date") if end_s else today
+          elif mode == "from_start":
+              s = parse(start_s, "start_date") if start_s else FIRST
+              e = today
+          else:
+              try:
+                  n = max(1, min(int(os.environ["LOOKBACK"]), 4000))
+              except ValueError:
+                  n = 10
+              s, e = today - dt.timedelta(days=n), today
+          if s > e:
+              s, e = e, s
+          e = min(e, today)
+
+          weekends = os.environ["WEEKENDS"].strip().lower() == "true" or mode == "single"
+          days, d = [], s
+          while d <= e:
+              if weekends or d.weekday() < 5:
+                  days.append(d.isoformat())
+              d += dt.timedelta(days=1)
+
+          with open("/tmp/dates.txt", "w") as fh:
+              fh.write("\n".join(days) + ("\n" if days else ""))
+          print(f"Mode {mode}: {len(days)} date(s) from {s} to {e}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"today={today.isoformat()}\n")
+              fh.write(f"count={len(days)}\n")
+          PY
+
+      # ── 5. Fetch every date that has no file yet ─────────────
+      #  Never fails because of one bad date. It saves progress to the
+      #  repo every 40 files, so a long backfill is not lost if it stops.
       - name: Fetch NSE data
         id: fetch
-        if: steps.check.outputs.skip == 'false'
-        run: |
-          python scripts/fetch_nse_data.py "${{ steps.date.outputs.target }}"
         env:
           PYTHONPATH: ${{ github.workspace }}
           PYTHONUNBUFFERED: '1'
           NSE_SKIP_HOLIDAYS: ${{ github.event.inputs.skip_holidays || 'false' }}
-
-      # ── 7. Commit & push ─────────────────────────────────────
-      - name: Commit and push new data
-        if: steps.check.outputs.skip == 'false'
+          FORCE: ${{ github.event.inputs.force || 'false' }}
+          BRANCH: ${{ github.ref_name }}
         run: |
+          set +e
           git config --global user.name  "NSE Data Bot 🤖"
           git config --global user.email "nse-bot@users.noreply.github.com"
-          git add -A
-          if git diff --staged --quiet; then
-            echo "Nothing new to commit."
-          else
-            COMMIT_MSG="📊 NSE Data: ${{ steps.date.outputs.target }} [auto-fetch]"
-            git commit -m "$COMMIT_MSG"
 
-            # Push with retry
-            for i in 1 2 3; do
-              git push && break
-              echo "Push attempt $i failed, retrying in 10s..."
-              sleep 10
-              git pull --rebase
+          got=0; skipped=0; pending=0; pushfail=0
+          : > /tmp/failed.txt
+          : > /tmp/fetched.txt
+
+          commit_push() {
+            git add -A data 2>/dev/null
+            if git diff --cached --quiet; then pending=0; return 0; fi
+            git diff --cached --name-only > /tmp/changed.txt
+            n=$(wc -l < /tmp/changed.txt)
+            tar -cf /tmp/new.tar -T /tmp/changed.txt
+            MSG="📊 NSE Data: ${n} file(s) [auto-fetch] $(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M IST')"
+            for i in 1 2 3 4 5; do
+              git commit -q -m "$MSG"
+              if git push -q origin HEAD:"$BRANCH"; then
+                echo "Pushed ${n} file(s)."
+                pending=0
+                return 0
+              fi
+              echo "Push attempt $i rejected, refreshing from remote..."
+              git fetch -q --depth=1 origin "$BRANCH" && git reset -q --hard FETCH_HEAD
+              tar -xf /tmp/new.tar
+              git add -A data
+              sleep $((i * 5))
             done
+            pushfail=1
+            return 1
+          }
+
+          while read -r D; do
+            [ -z "$D" ] && continue
+            Y=${D:0:4}; M=${D:5:2}
+            F="data/equity/$Y/$M/$D.csv"
+            if [ -f "$F" ] && [ "$FORCE" != "true" ]; then
+              skipped=$((skipped + 1)); continue
+            fi
+            BAK=""
+            if [ -f "$F" ]; then BAK="/tmp/bak_$D.csv"; mv "$F" "$BAK"; fi
+
+            echo "::group::$D"
+            timeout 180 python scripts/fetch_nse_data.py "$D"
+            echo "exit code: $?"
+            echo "::endgroup::"
+
+            if [ -f "$F" ]; then
+              got=$((got + 1)); pending=$((pending + 1)); echo "$D" >> /tmp/fetched.txt
+            else
+              [ -n "$BAK" ] && mv "$BAK" "$F"
+              echo "$D" >> /tmp/failed.txt
+              echo "No data for $D (holiday, not published yet, or NSE unreachable)."
+            fi
+            if [ "$pending" -ge 40 ]; then commit_push; fi
+            sleep 2
+          done < /tmp/dates.txt
+
+          commit_push
+
+          {
+            echo "got=$got"
+            echo "skipped=$skipped"
+            echo "failed=$(wc -l < /tmp/failed.txt | tr -d ' ')"
+            echo "pushfail=$pushfail"
+          } >> "$GITHUB_OUTPUT"
+          exit 0
+
+      # ── 6. Did we get today's file? ──────────────────────────
+      - name: Check today
+        id: today
+        run: |
+          D="${{ steps.plan.outputs.today }}"
+          DOW=$(date -d "$D" +%u)
+          F="data/equity/${D:0:4}/${D:5:2}/$D.csv"
+          if [ "$DOW" -le 5 ] && [ ! -f "$F" ]; then
+            echo "missing=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "missing=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # ── 8. Failure alert via GitHub Issue ────────────────────
-      - name: Create failure issue
-        if: failure() && steps.check.outputs.skip == 'false'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const date = '${{ steps.date.outputs.target }}';
-            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
-            
-            // Check if an open issue already exists for today
-            const issues = await github.rest.issues.listForRepo({
-              owner: context.repo.owner,
-              repo:  context.repo.repo,
-              labels: 'fetch-failure',
-              state: 'open',
-            });
-            
-            const alreadyOpen = issues.data.some(i => i.title.includes(date));
-            if (!alreadyOpen) {
-              await github.rest.issues.create({
-                owner: context.repo.owner,
-                repo:  context.repo.repo,
-                title: `⚠️ NSE Fetch Failed: ${date}`,
-                body: [
-                  `## NSE Data Fetch Failure`,
-                  ``,
-                  `**Date:** ${date}`,
-                  `**Workflow run:** [View logs](${runUrl})`,
-                  ``,
-                  `### What to do`,
-                  `1. Check the [workflow logs](${runUrl}) for the root cause.`,
-                  `2. If NSE site is down, retry manually via [Actions tab](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions).`,
-                  `3. To manually backfill, trigger the workflow with date \`${date}\`.`,
-                  ``,
-                  `*This issue was auto-created by the NSE Data Bot.*`,
-                ].join('\n'),
-                labels: ['fetch-failure'],
-              });
-            }
-
-      # ── 9. Summary ───────────────────────────────────────────
+      # ── 7. Summary ───────────────────────────────────────────
       - name: Print summary
         if: always()
         run: |
-          echo "════════════════════════════════════"
-          echo " Job      : ${{ job.status }}"
-          echo " Date     : ${{ steps.date.outputs.target }}"
-          echo " Skipped  : ${{ steps.check.outputs.skip }}"
-          echo "════════════════════════════════════"
-          if [ -f data/summary.json ]; then
-            cat data/summary.json
-          fi
+          {
+            echo "## NSE fetch summary"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Dates checked | ${{ steps.plan.outputs.count }} |"
+            echo "| Already had data | ${{ steps.fetch.outputs.skipped }} |"
+            echo "| Newly fetched | ${{ steps.fetch.outputs.got }} |"
+            echo "| No data (holiday or not available) | ${{ steps.fetch.outputs.failed }} |"
+            if [ -s /tmp/failed.txt ]; then
+              echo ""
+              echo "Dates with no data: $(head -60 /tmp/failed.txt | tr '\n' ' ')"
+              echo ""
+              echo "NSE holidays appear here too. Anything that is not a holiday will be retried by the next scheduled run."
+            fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -f data/summary.json ]; then cat data/summary.json; fi
+
+      # ── 8. Only a failed push counts as an error ─────────────
+      - name: Fail if data could not be saved
+        if: steps.fetch.outputs.pushfail == '1'
+        run: |
+          echo "Fetched files could not be pushed after 5 attempts."
+          exit 1
+
+      # ── 9. Open an issue if today is still missing at 21:00 IST ──
+      - name: Create failure issue
+        if: always() && steps.today.outputs.missing == 'true' && github.event.schedule == '30 15 * * 1-5'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const date = '${{ steps.plan.outputs.today }}';
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            try {
+              const issues = await github.rest.issues.listForRepo({
+                owner: context.repo.owner, repo: context.repo.repo,
+                labels: 'fetch-failure', state: 'open',
+              });
+              if (!issues.data.some(i => i.title.includes(date))) {
+                await github.rest.issues.create({
+                  owner: context.repo.owner, repo: context.repo.repo,
+                  title: `⚠️ NSE data missing: ${date}`,
+                  body: [
+                    `No data file was saved for **${date}** after the last scheduled retry.`,
+                    ``,
+                    `This can simply be an NSE holiday. Otherwise, check the [run](${runUrl}).`,
+                    `To backfill, run this workflow manually with mode = single and start_date = ${date}.`,
+                  ].join('\n'),
+                  labels: ['fetch-failure'],
+                });
+              }
+            } catch (e) {
+              core.warning('Could not create issue: ' + e.message);
+            }
