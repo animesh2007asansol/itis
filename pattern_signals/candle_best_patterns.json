@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-13T22:26:58+05:30",
-  "latest_date": "2026-12-11",
-  "n_patterns": 366,
+  "generated_at": "2026-12-15T19:31:30+05:30",
+  "latest_date": "2026-12-15",
+  "n_patterns": 364,
   "description": "100% next-day positive. Ranked by minimum return (highest first).",
   "patterns": [
     {
@@ -3928,7 +3928,13 @@
       "nd_max": 3.14,
       "gap_up_rate": 66.7,
       "avg_gap_pct": 0.68,
-      "win_5d": null,
+      "win_5d": {
+        "n": 6,
+        "wr": 83.3,
+        "avg": 3.83,
+        "min": -1.46,
+        "max": 8.93
+      },
       "win_10d": null,
       "win_20d": null,
       "years": [
@@ -4047,7 +4053,13 @@
         "min": 0.26,
         "max": 11.18
       },
-      "win_20d": null,
+      "win_20d": {
+        "n": 6,
+        "wr": 83.3,
+        "avg": 4.22,
+        "min": -0.69,
+        "max": 11.46
+      },
       "years": [
         2024,
         2025,
@@ -5621,9 +5633,9 @@
         "max": 8.85
       },
       "win_10d": {
-        "n": 7,
-        "wr": 57.1,
-        "avg": 5.41,
+        "n": 8,
+        "wr": 62.5,
+        "avg": 5.07,
         "min": -4.94,
         "max": 19.12
       },
@@ -6875,7 +6887,13 @@
       "nd_max": 2.66,
       "gap_up_rate": 100.0,
       "avg_gap_pct": 0.64,
-      "win_5d": null,
+      "win_5d": {
+        "n": 6,
+        "wr": 50.0,
+        "avg": 0.73,
+        "min": -1.52,
+        "max": 3.74
+      },
       "win_10d": null,
       "win_20d": null,
       "years": [
@@ -7508,9 +7526,9 @@
         "max": 12.51
       },
       "win_20d": {
-        "n": 6,
-        "wr": 50.0,
-        "avg": -1.31,
+        "n": 7,
+        "wr": 57.1,
+        "avg": 0.2,
         "min": -22.27,
         "max": 12.19
       },
@@ -7918,7 +7936,13 @@
         "min": -4.76,
         "max": 14.98
       },
-      "win_20d": null,
+      "win_20d": {
+        "n": 6,
+        "wr": 83.3,
+        "avg": 10.96,
+        "min": -2.3,
+        "max": 25.83
+      },
       "years": [
         2024,
         2025,
@@ -8527,7 +8551,13 @@
         "min": -1.57,
         "max": 9.28
       },
-      "win_20d": null,
+      "win_20d": {
+        "n": 6,
+        "wr": 100.0,
+        "avg": 2.83,
+        "min": 0.17,
+        "max": 6.37
+      },
       "years": [
         2024,
         2025,
@@ -9515,11 +9545,11 @@
         "max": 9.67
       },
       "win_20d": {
-        "n": 6,
-        "wr": 66.7,
-        "avg": 2.31,
+        "n": 7,
+        "wr": 71.4,
+        "avg": 3.72,
         "min": -1.54,
-        "max": 9.01
+        "max": 12.21
       },
       "years": [
         2022,
@@ -10967,44 +10997,6 @@
       "last_date": "2026-05-05"
     },
     {
-      "sym": "SIKKO",
-      "candle_key": "G_medium_Lsmall_Utiny",
-      "desc": "Green medium body | lower:small | upper:tiny",
-      "occurrences": 6,
-      "nd_wr": 100.0,
-      "nd_avg": 3.69,
-      "nd_min": 0.03,
-      "nd_max": 9.96,
-      "gap_up_rate": 66.7,
-      "avg_gap_pct": 0.58,
-      "win_5d": {
-        "n": 6,
-        "wr": 50.0,
-        "avg": -13.42,
-        "min": -89.92,
-        "max": 8.74
-      },
-      "win_10d": {
-        "n": 6,
-        "wr": 66.7,
-        "avg": -12.31,
-        "min": -89.97,
-        "max": 6.84
-      },
-      "win_20d": {
-        "n": 6,
-        "wr": 66.7,
-        "avg": -11.92,
-        "min": -95.46,
-        "max": 24.15
-      },
-      "years": [
-        2024,
-        2025
-      ],
-      "last_date": "2025-11-20"
-    },
-    {
       "sym": "ATULAUTO",
       "candle_key": "G_medium_Lsmall_Utiny",
       "desc": "Green medium body | lower:small | upper:tiny",
@@ -11285,26 +11277,6 @@
       "last_date": "2023-02-10"
     },
     {
-      "sym": "KRISHANA",
-      "candle_key": "R_tiny_Lmedium_Uvery_long",
-      "desc": "Red tiny body | lower:medium | upper:very_long",
-      "occurrences": 6,
-      "nd_wr": 100.0,
-      "nd_avg": 2.04,
-      "nd_min": 0.02,
-      "nd_max": 9.42,
-      "gap_up_rate": 83.3,
-      "avg_gap_pct": 0.35,
-      "win_5d": null,
-      "win_10d": null,
-      "win_20d": null,
-      "years": [
-        2024,
-        2026
-      ],
-      "last_date": "2026-12-07"
-    },
-    {
       "sym": "LICHSGFIN",
       "candle_key": "G_tiny_Lnone_Umedium",
       "desc": "Green tiny body | lower:none | upper:medium",
@@ -11524,13 +11496,13 @@
       "sym": "AONELIQUID",
       "candle_key": "R_doji_Lnone_Unone",
       "desc": "Red doji body | lower:none | upper:none",
-      "occurrences": 13,
+      "occurrences": 14,
       "nd_wr": 100.0,
       "nd_avg": 0.02,
       "nd_min": 0.01,
       "nd_max": 0.04,
       "gap_up_rate": 100.0,
-      "avg_gap_pct": 0.09,
+      "avg_gap_pct": 0.08,
       "win_5d": {
         "n": 13,
         "wr": 100.0,
@@ -11556,7 +11528,7 @@
         2025,
         2026
       ],
-      "last_date": "2026-11-18"
+      "last_date": "2026-12-14"
     },
     {
       "sym": "AONELIQUID",
@@ -11588,13 +11560,13 @@
       "sym": "GODIGIT",
       "candle_key": "G_small_Lnone_Usmall",
       "desc": "Green small body | lower:none | upper:small",
-      "occurrences": 6,
+      "occurrences": 7,
       "nd_wr": 100.0,
-      "nd_avg": 1.52,
+      "nd_avg": 1.39,
       "nd_min": 0.01,
       "nd_max": 2.42,
-      "gap_up_rate": 50.0,
-      "avg_gap_pct": 0.79,
+      "gap_up_rate": 42.9,
+      "avg_gap_pct": 0.68,
       "win_5d": {
         "n": 6,
         "wr": 66.7,
@@ -11614,7 +11586,7 @@
         2025,
         2026
       ],
-      "last_date": "2026-11-25"
+      "last_date": "2026-12-11"
     },
     {
       "sym": "GROWWLIQID",
@@ -11673,7 +11645,13 @@
         "min": 0.1,
         "max": 0.14
       },
-      "win_10d": null,
+      "win_10d": {
+        "n": 6,
+        "wr": 100.0,
+        "avg": 0.25,
+        "min": 0.2,
+        "max": 0.29
+      },
       "win_20d": null,
       "years": [
         2024,
@@ -11685,13 +11663,13 @@
       "sym": "GROWWLIQID",
       "candle_key": "G_tiny_Lnone_Unone",
       "desc": "Green tiny body | lower:none | upper:none",
-      "occurrences": 21,
+      "occurrences": 22,
       "nd_wr": 100.0,
       "nd_avg": 0.02,
       "nd_min": 0.01,
       "nd_max": 0.07,
-      "gap_up_rate": 76.2,
-      "avg_gap_pct": 0.0,
+      "gap_up_rate": 72.7,
+      "avg_gap_pct": -0.01,
       "win_5d": {
         "n": 21,
         "wr": 100.0,
@@ -11717,7 +11695,7 @@
         2025,
         2026
       ],
-      "last_date": "2026-10-01"
+      "last_date": "2026-12-14"
     },
     {
       "sym": "GROWWLIQID",
@@ -11816,9 +11794,9 @@
         "max": 0.2
       },
       "win_10d": {
-        "n": 6,
+        "n": 7,
         "wr": 100.0,
-        "avg": 0.25,
+        "avg": 0.24,
         "min": 0.18,
         "max": 0.31
       },
@@ -12074,7 +12052,7 @@
         "max": 0.14
       },
       "win_10d": {
-        "n": 38,
+        "n": 39,
         "wr": 100.0,
         "avg": 0.21,
         "min": 0.19,
@@ -12353,7 +12331,7 @@
         "max": 0.25
       },
       "win_20d": {
-        "n": 9,
+        "n": 10,
         "wr": 100.0,
         "avg": 0.45,
         "min": 0.39,
@@ -12509,7 +12487,7 @@
         "max": 0.26
       },
       "win_20d": {
-        "n": 23,
+        "n": 24,
         "wr": 100.0,
         "avg": 0.42,
         "min": 0.34,
@@ -12525,15 +12503,15 @@
       "sym": "LIQUIDPLUS",
       "candle_key": "G_doji_Lnone_Utiny",
       "desc": "Green doji body | lower:none | upper:tiny",
-      "occurrences": 12,
+      "occurrences": 13,
       "nd_wr": 100.0,
       "nd_avg": 0.02,
       "nd_min": 0.01,
       "nd_max": 0.04,
-      "gap_up_rate": 91.7,
+      "gap_up_rate": 92.3,
       "avg_gap_pct": 0.03,
       "win_5d": {
-        "n": 11,
+        "n": 12,
         "wr": 100.0,
         "avg": 0.1,
         "min": 0.08,
@@ -12557,7 +12535,7 @@
         2025,
         2026
       ],
-      "last_date": "2026-12-07"
+      "last_date": "2026-12-14"
     },
     {
       "sym": "LIQUIDPLUS",
@@ -12931,7 +12909,7 @@
         "max": 0.25
       },
       "win_20d": {
-        "n": 9,
+        "n": 10,
         "wr": 100.0,
         "avg": 0.4,
         "min": 0.35,
@@ -13102,12 +13080,12 @@
       "sym": "GROWWLIQID",
       "candle_key": "R_doji_Lnone_Unone",
       "desc": "Red doji body | lower:none | upper:none",
-      "occurrences": 137,
+      "occurrences": 138,
       "nd_wr": 100.0,
       "nd_avg": 0.02,
       "nd_min": 0.0,
       "nd_max": 0.09,
-      "gap_up_rate": 78.8,
+      "gap_up_rate": 78.3,
       "avg_gap_pct": -0.01,
       "win_5d": {
         "n": 137,
@@ -13124,7 +13102,7 @@
         "max": 0.3
       },
       "win_20d": {
-        "n": 133,
+        "n": 134,
         "wr": 100.0,
         "avg": 0.39,
         "min": 0.32,
@@ -13135,7 +13113,7 @@
         2025,
         2026
       ],
-      "last_date": "2026-11-23"
+      "last_date": "2026-12-11"
     },
     {
       "sym": "GROWWLIQID",
@@ -13440,7 +13418,7 @@
         "max": 0.0
       },
       "win_20d": {
-        "n": 207,
+        "n": 208,
         "wr": 1.4,
         "avg": 0.0,
         "min": 0.0,
@@ -13597,7 +13575,7 @@
         "max": 0.31
       },
       "win_20d": {
-        "n": 52,
+        "n": 53,
         "wr": 100.0,
         "avg": 0.41,
         "min": 0.0,
@@ -13636,7 +13614,7 @@
         "max": 0.28
       },
       "win_20d": {
-        "n": 109,
+        "n": 110,
         "wr": 100.0,
         "avg": 0.43,
         "min": 0.34,
@@ -13692,12 +13670,12 @@
       "sym": "LIQUIDADD",
       "candle_key": "G_doji_Lnone_Uvery_long",
       "desc": "Green doji body | lower:none | upper:very_long",
-      "occurrences": 88,
+      "occurrences": 90,
       "nd_wr": 100.0,
       "nd_avg": 0.02,
       "nd_min": 0.0,
       "nd_max": 0.07,
-      "gap_up_rate": 87.5,
+      "gap_up_rate": 87.8,
       "avg_gap_pct": 0.07,
       "win_5d": {
         "n": 87,
@@ -13707,7 +13685,7 @@
         "max": 0.17
       },
       "win_10d": {
-        "n": 86,
+        "n": 87,
         "wr": 100.0,
         "avg": 0.22,
         "min": 0.17,
@@ -13725,7 +13703,7 @@
         2025,
         2026
       ],
-      "last_date": "2026-12-09"
+      "last_date": "2026-12-14"
     },
     {
       "sym": "LIQUIDADD",
@@ -13894,7 +13872,7 @@
       "gap_up_rate": 85.7,
       "avg_gap_pct": 0.02,
       "win_5d": {
-        "n": 34,
+        "n": 35,
         "wr": 100.0,
         "avg": 0.11,
         "min": 0.09,
