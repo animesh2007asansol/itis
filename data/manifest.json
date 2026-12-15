@@ -1,16 +1,18 @@
 {
   "2026-12-15": {
-    "fetched_at": "2026-12-15T10:15:07.574271Z",
+    "fetched_at": "2026-12-15T11:06:50.113735Z",
     "results": {
-      "equity": false,
+      "equity": true,
       "fo": false,
       "index": false,
       "delivery": false,
       "corporate_actions": false,
       "sme": false
     },
-    "success": false,
-    "files": {}
+    "success": true,
+    "files": {
+      "equity": "data/equity/2026/12/2026-12-15.csv"
+    }
   },
   "2026-12-14": {
     "fetched_at": "2026-12-15T10:14:47.354998Z",
