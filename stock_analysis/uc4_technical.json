@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-12T12:42:22+05:30",
+  "generated_at": "2026-12-16T12:46:25+05:30",
   "n": 16,
   "stocks": [
     {
       "sym": "TTML",
-      "price": 32.16,
+      "price": 31.95,
       "grade": "C",
       "confidence": 0,
       "uc": "UC4",
@@ -33,7 +33,7 @@
     },
     {
       "sym": "KRN",
-      "price": 1059.3,
+      "price": 1037.7,
       "grade": "C",
       "confidence": 0,
       "uc": "UC4",
@@ -63,18 +63,18 @@
     },
     {
       "sym": "KOPRAN",
-      "price": 290.85,
+      "price": 299.55,
       "grade": "C",
       "confidence": 0,
       "uc": "UC4",
       "desc": "",
-      "ret_rate": 1.89,
-      "avg_ret": 18.91,
+      "ret_rate": 1.8,
+      "avg_ret": 18.03,
       "min_ret": 11.19,
       "hold_days": 10,
       "win_rate": 100.0,
       "n_trades": 4,
-      "sharpe": 10.94,
+      "sharpe": 9.89,
       "years": [
         "2020",
         "2021",
@@ -122,6 +122,37 @@
       }
     },
     {
+      "sym": "ARIES",
+      "price": 513.15,
+      "grade": "C",
+      "confidence": 0,
+      "uc": "UC4",
+      "desc": "",
+      "ret_rate": 1.75,
+      "avg_ret": 17.53,
+      "min_ret": 12.77,
+      "hold_days": 10,
+      "win_rate": 100.0,
+      "n_trades": 4,
+      "sharpe": 26.75,
+      "years": [
+        "2020",
+        "2023",
+        "2024",
+        "2026"
+      ],
+      "ctx_rsi": {
+        "min": 26.01,
+        "max": 39.11,
+        "avg": 31.25
+      },
+      "ctx_vol_r": {
+        "min": 0.41,
+        "max": 3.54,
+        "avg": 1.2
+      }
+    },
+    {
       "sym": "RAMKY",
       "price": 511.75,
       "grade": "C",
@@ -154,7 +185,7 @@
     },
     {
       "sym": "HAL",
-      "price": 5470.0,
+      "price": 5509.5,
       "grade": "C",
       "confidence": 0,
       "uc": "UC4",
@@ -243,36 +274,6 @@
       }
     },
     {
-      "sym": "EXICOM",
-      "price": 140.76,
-      "grade": "C",
-      "confidence": 0,
-      "uc": "UC4",
-      "desc": "",
-      "ret_rate": 1.31,
-      "avg_ret": 26.22,
-      "min_ret": 11.46,
-      "hold_days": 20,
-      "win_rate": 100.0,
-      "n_trades": 5,
-      "sharpe": 5.49,
-      "years": [
-        "2024",
-        "2025",
-        "2026"
-      ],
-      "ctx_rsi": {
-        "min": 31.26,
-        "max": 70.92,
-        "avg": 47.51
-      },
-      "ctx_vol_r": {
-        "min": 1.63,
-        "max": 9.37,
-        "avg": 5.43
-      }
-    },
-    {
       "sym": "WELSPUNIND",
       "price": 158.95,
       "grade": "C",
@@ -303,7 +304,7 @@
     },
     {
       "sym": "SALZERELEC",
-      "price": 496.3,
+      "price": 503.45,
       "grade": "C",
       "confidence": 0,
       "uc": "UC4",
@@ -332,7 +333,7 @@
     },
     {
       "sym": "THYROCARE",
-      "price": 525.55,
+      "price": 502.1,
       "grade": "C",
       "confidence": 0,
       "uc": "UC4",
@@ -392,7 +393,7 @@
     },
     {
       "sym": "ANURAS",
-      "price": 1375.1,
+      "price": 1425.8,
       "grade": "C",
       "confidence": 0,
       "uc": "UC4",

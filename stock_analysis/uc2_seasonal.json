@@ -1,10 +1,41 @@
 {
-  "generated_at": "2026-12-12T12:42:22+05:30",
+  "generated_at": "2026-12-16T12:46:25+05:30",
   "n": 60,
   "stocks": [
     {
+      "sym": "SKYGOLD",
+      "price": 883.85,
+      "grade": "C",
+      "confidence": 0,
+      "uc": "UC2",
+      "desc": "Buy on first trading day of Oct, hold 10d",
+      "ret_rate": 4.3,
+      "avg_ret": 43.02,
+      "min_ret": 13.31,
+      "hold_days": 10,
+      "win_rate": 100.0,
+      "n_trades": 4,
+      "sharpe": 5.26,
+      "years": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "ctx_rsi": {
+        "min": 43.05,
+        "max": 80.08,
+        "avg": 55.11
+      },
+      "ctx_vol_r": {
+        "min": 0.58,
+        "max": 2.1,
+        "avg": 1.28
+      }
+    },
+    {
       "sym": "DIACABS",
-      "price": 364.0,
+      "price": 414.55,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -67,7 +98,7 @@
     },
     {
       "sym": "TPLPLASTEH",
-      "price": 87.6,
+      "price": 80.26,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -227,37 +258,6 @@
       }
     },
     {
-      "sym": "SKYGOLD",
-      "price": 930.25,
-      "grade": "C",
-      "confidence": 0,
-      "uc": "UC2",
-      "desc": "Buy on first trading day of Sep, hold 30d",
-      "ret_rate": 1.65,
-      "avg_ret": 49.46,
-      "min_ret": 12.86,
-      "hold_days": 30,
-      "win_rate": 100.0,
-      "n_trades": 4,
-      "sharpe": 2.55,
-      "years": [
-        "2023",
-        "2024",
-        "2025",
-        "2026"
-      ],
-      "ctx_rsi": {
-        "min": 55.4,
-        "max": 68.98,
-        "avg": 62.63
-      },
-      "ctx_vol_r": {
-        "min": 0.42,
-        "max": 0.98,
-        "avg": 0.68
-      }
-    },
-    {
       "sym": "ASAL",
       "price": 511.25,
       "grade": "C",
@@ -353,6 +353,38 @@
       }
     },
     {
+      "sym": "E2E",
+      "price": 449.6,
+      "grade": "C",
+      "confidence": 0,
+      "uc": "UC2",
+      "desc": "Buy on first trading day of Aug, hold 20d",
+      "ret_rate": 1.49,
+      "avg_ret": 29.74,
+      "min_ret": 12.48,
+      "hold_days": 20,
+      "win_rate": 100.0,
+      "n_trades": 5,
+      "sharpe": 10.59,
+      "years": [
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "ctx_rsi": {
+        "min": 31.17,
+        "max": 78.69,
+        "avg": 63.34
+      },
+      "ctx_vol_r": {
+        "min": 0.08,
+        "max": 1.48,
+        "avg": 0.57
+      }
+    },
+    {
       "sym": "PENINLAND",
       "price": 16.78,
       "grade": "C",
@@ -383,38 +415,6 @@
         "min": 0.2,
         "max": 2.03,
         "avg": 1.14
-      }
-    },
-    {
-      "sym": "E2E",
-      "price": 607.65,
-      "grade": "C",
-      "confidence": 0,
-      "uc": "UC2",
-      "desc": "Buy on first trading day of Aug, hold 30d",
-      "ret_rate": 1.12,
-      "avg_ret": 33.67,
-      "min_ret": 10.08,
-      "hold_days": 30,
-      "win_rate": 100.0,
-      "n_trades": 5,
-      "sharpe": 5.91,
-      "years": [
-        "2022",
-        "2023",
-        "2024",
-        "2025",
-        "2026"
-      ],
-      "ctx_rsi": {
-        "min": 31.17,
-        "max": 78.69,
-        "avg": 63.34
-      },
-      "ctx_vol_r": {
-        "min": 0.08,
-        "max": 1.48,
-        "avg": 0.57
       }
     },
     {
@@ -482,18 +482,18 @@
     },
     {
       "sym": "SEJALLTD",
-      "price": 866.2,
+      "price": 833.95,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
       "desc": "Buy on first trading day of Sep, hold 30d",
-      "ret_rate": 1.05,
-      "avg_ret": 31.53,
+      "ret_rate": 1.06,
+      "avg_ret": 31.66,
       "min_ret": 16.62,
       "hold_days": 30,
       "win_rate": 100.0,
       "n_trades": 5,
-      "sharpe": 7.07,
+      "sharpe": 7.11,
       "years": [
         "2022",
         "2023",
@@ -502,14 +502,14 @@
         "2026"
       ],
       "ctx_rsi": {
-        "min": 32.48,
+        "min": 44.34,
         "max": 56.06,
-        "avg": 44.72
+        "avg": 47.92
       },
       "ctx_vol_r": {
         "min": 0.44,
         "max": 2.42,
-        "avg": 1.51
+        "avg": 1.55
       }
     },
     {
@@ -578,7 +578,7 @@
     },
     {
       "sym": "DYCL",
-      "price": 332.05,
+      "price": 327.05,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -640,7 +640,7 @@
     },
     {
       "sym": "ZIMLAB",
-      "price": 156.11,
+      "price": 148.94,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -734,7 +734,7 @@
     },
     {
       "sym": "INOXGREEN",
-      "price": 106.52,
+      "price": 111.75,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -765,7 +765,7 @@
     },
     {
       "sym": "MANORAMA",
-      "price": 1819.0,
+      "price": 1773.2,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -829,7 +829,7 @@
     },
     {
       "sym": "TITAGARH",
-      "price": 755.25,
+      "price": 712.3,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -988,7 +988,7 @@
     },
     {
       "sym": "NGLFINE",
-      "price": 2781.4,
+      "price": 3004.8,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1019,18 +1019,18 @@
     },
     {
       "sym": "YATHARTH",
-      "price": 1146.0,
+      "price": 1084.0,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
       "desc": "Buy on first trading day of Aug, hold 20d",
-      "ret_rate": 0.79,
-      "avg_ret": 15.88,
+      "ret_rate": 0.77,
+      "avg_ret": 15.39,
       "min_ret": 11.27,
       "hold_days": 20,
       "win_rate": 100.0,
       "n_trades": 4,
-      "sharpe": 19.43,
+      "sharpe": 21.87,
       "years": [
         "2023",
         "2024",
@@ -1082,7 +1082,7 @@
     },
     {
       "sym": "SJS",
-      "price": 2089.5,
+      "price": 2209.7,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1210,7 +1210,7 @@
     },
     {
       "sym": "MOTHERSON",
-      "price": 167.2,
+      "price": 169.0,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1305,7 +1305,7 @@
     },
     {
       "sym": "RAMRAT",
-      "price": 507.25,
+      "price": 452.9,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1336,7 +1336,7 @@
     },
     {
       "sym": "AARTIPHARM",
-      "price": 1070.7,
+      "price": 1186.3,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1429,7 +1429,7 @@
     },
     {
       "sym": "FAZE3Q",
-      "price": 566.95,
+      "price": 638.5,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1460,7 +1460,7 @@
     },
     {
       "sym": "EMIL",
-      "price": 141.02,
+      "price": 129.36,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1487,6 +1487,40 @@
         "min": 0.25,
         "max": 2.72,
         "avg": 1.4
+      }
+    },
+    {
+      "sym": "ARTEMISMED",
+      "price": 346.35,
+      "grade": "C",
+      "confidence": 0,
+      "uc": "UC2",
+      "desc": "Buy on first trading day of Nov, hold 30d",
+      "ret_rate": 0.63,
+      "avg_ret": 18.96,
+      "min_ret": 13.64,
+      "hold_days": 30,
+      "win_rate": 100.0,
+      "n_trades": 7,
+      "sharpe": 9.23,
+      "years": [
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "ctx_rsi": {
+        "min": 30.29,
+        "max": 66.16,
+        "avg": 48.78
+      },
+      "ctx_vol_r": {
+        "min": 0.17,
+        "max": 1.22,
+        "avg": 0.77
       }
     },
     {
@@ -1521,41 +1555,8 @@
       }
     },
     {
-      "sym": "ARTEMISMED",
-      "price": 328.05,
-      "grade": "C",
-      "confidence": 0,
-      "uc": "UC2",
-      "desc": "Buy on first trading day of Nov, hold 30d",
-      "ret_rate": 0.62,
-      "avg_ret": 18.58,
-      "min_ret": 13.64,
-      "hold_days": 30,
-      "win_rate": 100.0,
-      "n_trades": 6,
-      "sharpe": 8.47,
-      "years": [
-        "2020",
-        "2021",
-        "2022",
-        "2023",
-        "2024",
-        "2025"
-      ],
-      "ctx_rsi": {
-        "min": 40.35,
-        "max": 66.16,
-        "avg": 51.86
-      },
-      "ctx_vol_r": {
-        "min": 0.17,
-        "max": 1.22,
-        "avg": 0.77
-      }
-    },
-    {
       "sym": "JYOTISTRUC",
-      "price": 11.75,
+      "price": 10.49,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1586,7 +1587,7 @@
     },
     {
       "sym": "ROTO",
-      "price": 70.35,
+      "price": 80.2,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1652,7 +1653,7 @@
     },
     {
       "sym": "STYRENIX",
-      "price": 1723.5,
+      "price": 1799.4,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1745,7 +1746,7 @@
     },
     {
       "sym": "KPIGREEN",
-      "price": 313.45,
+      "price": 294.85,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1777,7 +1778,7 @@
     },
     {
       "sym": "KIRLPNU",
-      "price": 636.05,
+      "price": 676.9,
       "grade": "C",
       "confidence": 0,
       "uc": "UC2",
@@ -1804,37 +1805,6 @@
         "min": 0.42,
         "max": 1.68,
         "avg": 1.14
-      }
-    },
-    {
-      "sym": "PVRINOX",
-      "price": 1665.6,
-      "grade": "C",
-      "confidence": 0,
-      "uc": "UC2",
-      "desc": "Buy on first trading day of Aug, hold 30d",
-      "ret_rate": 0.48,
-      "avg_ret": 14.38,
-      "min_ret": 12.01,
-      "hold_days": 30,
-      "win_rate": 100.0,
-      "n_trades": 4,
-      "sharpe": 17.18,
-      "years": [
-        "2023",
-        "2024",
-        "2025",
-        "2026"
-      ],
-      "ctx_rsi": {
-        "min": 55.32,
-        "max": 77.48,
-        "avg": 65.48
-      },
-      "ctx_vol_r": {
-        "min": 0.42,
-        "max": 1.33,
-        "avg": 0.9
       }
     },
     {
@@ -1899,6 +1869,37 @@
         "min": 0.48,
         "max": 0.94,
         "avg": 0.72
+      }
+    },
+    {
+      "sym": "PVRINOX",
+      "price": 1672.8,
+      "grade": "C",
+      "confidence": 0,
+      "uc": "UC2",
+      "desc": "Buy on first trading day of Aug, hold 30d",
+      "ret_rate": 0.41,
+      "avg_ret": 12.3,
+      "min_ret": 10.05,
+      "hold_days": 30,
+      "win_rate": 100.0,
+      "n_trades": 4,
+      "sharpe": 23.6,
+      "years": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "ctx_rsi": {
+        "min": 55.32,
+        "max": 77.48,
+        "avg": 65.48
+      },
+      "ctx_vol_r": {
+        "min": 0.42,
+        "max": 1.33,
+        "avg": 0.9
       }
     }
   ]
