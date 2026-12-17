@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-17T05:39:25+05:30",
-  "latest_date": "2026-12-17",
-  "n_patterns": 363,
+  "generated_at": "2026-12-18T03:38:59+05:30",
+  "latest_date": "2026-12-18",
+  "n_patterns": 364,
   "description": "100% next-day positive. Ranked by minimum return (highest first).",
   "patterns": [
     {
@@ -1365,6 +1365,46 @@
         2024
       ],
       "last_date": "2024-10-25"
+    },
+    {
+      "sym": "MBLINFRA",
+      "candle_key": "G_small_Lmedium_Unone",
+      "desc": "Green small body | lower:medium | upper:none",
+      "occurrences": 7,
+      "nd_wr": 100.0,
+      "nd_avg": 4.08,
+      "nd_min": 1.14,
+      "nd_max": 5.0,
+      "gap_up_rate": 85.7,
+      "avg_gap_pct": 3.27,
+      "win_5d": {
+        "n": 7,
+        "wr": 71.4,
+        "avg": 3.28,
+        "min": -2.96,
+        "max": 10.86
+      },
+      "win_10d": {
+        "n": 7,
+        "wr": 57.1,
+        "avg": 0.33,
+        "min": -15.09,
+        "max": 19.0
+      },
+      "win_20d": {
+        "n": 7,
+        "wr": 42.9,
+        "avg": -4.39,
+        "min": -24.01,
+        "max": 19.11
+      },
+      "years": [
+        2021,
+        2022,
+        2024,
+        2026
+      ],
+      "last_date": "2026-09-30"
     },
     {
       "sym": "NDL",
@@ -7921,13 +7961,13 @@
       "sym": "WELSPUNLIV",
       "candle_key": "R_small_Lsmall_Unone",
       "desc": "Red small body | lower:small | upper:none",
-      "occurrences": 6,
+      "occurrences": 7,
       "nd_wr": 100.0,
-      "nd_avg": 2.69,
+      "nd_avg": 2.61,
       "nd_min": 0.18,
       "nd_max": 7.92,
-      "gap_up_rate": 66.7,
-      "avg_gap_pct": 0.99,
+      "gap_up_rate": 57.1,
+      "avg_gap_pct": 0.85,
       "win_5d": {
         "n": 6,
         "wr": 83.3,
@@ -11413,7 +11453,13 @@
       "nd_max": 0.05,
       "gap_up_rate": 100.0,
       "avg_gap_pct": 0.1,
-      "win_5d": null,
+      "win_5d": {
+        "n": 6,
+        "wr": 100.0,
+        "avg": 0.1,
+        "min": 0.09,
+        "max": 0.11
+      },
       "win_10d": null,
       "win_20d": null,
       "years": [
@@ -11486,7 +11532,7 @@
         "max": 0.24
       },
       "win_20d": {
-        "n": 12,
+        "n": 13,
         "wr": 100.0,
         "avg": 0.4,
         "min": 0.38,
@@ -11517,7 +11563,7 @@
         "max": 0.12
       },
       "win_10d": {
-        "n": 6,
+        "n": 7,
         "wr": 100.0,
         "avg": 0.2,
         "min": 0.19,
@@ -11908,12 +11954,12 @@
       "sym": "LIQUID1",
       "candle_key": "G_doji_Lnone_Utiny",
       "desc": "Green doji body | lower:none | upper:tiny",
-      "occurrences": 23,
+      "occurrences": 24,
       "nd_wr": 100.0,
       "nd_avg": 0.02,
       "nd_min": 0.01,
       "nd_max": 0.04,
-      "gap_up_rate": 73.9,
+      "gap_up_rate": 75.0,
       "avg_gap_pct": 0.11,
       "win_5d": {
         "n": 23,
@@ -12064,7 +12110,7 @@
         2025,
         2026
       ],
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-17"
     },
     {
       "sym": "LIQUID1",
@@ -12973,7 +13019,7 @@
         "max": 0.15
       },
       "win_10d": {
-        "n": 21,
+        "n": 22,
         "wr": 100.0,
         "avg": 0.21,
         "min": 0.17,
@@ -13035,12 +13081,12 @@
       "sym": "GROWWLIQID",
       "candle_key": "R_doji_Lnone_Unone",
       "desc": "Red doji body | lower:none | upper:none",
-      "occurrences": 138,
+      "occurrences": 139,
       "nd_wr": 100.0,
       "nd_avg": 0.02,
       "nd_min": 0.0,
       "nd_max": 0.09,
-      "gap_up_rate": 78.3,
+      "gap_up_rate": 78.4,
       "avg_gap_pct": -0.01,
       "win_5d": {
         "n": 137,
@@ -13057,7 +13103,7 @@
         "max": 0.3
       },
       "win_20d": {
-        "n": 134,
+        "n": 135,
         "wr": 100.0,
         "avg": 0.39,
         "min": 0.32,
@@ -13068,7 +13114,7 @@
         2025,
         2026
       ],
-      "last_date": "2026-12-16"
+      "last_date": "2026-12-17"
     },
     {
       "sym": "GROWWLIQID",
@@ -13438,7 +13484,7 @@
       "gap_up_rate": 72.0,
       "avg_gap_pct": 0.04,
       "win_5d": {
-        "n": 92,
+        "n": 93,
         "wr": 100.0,
         "avg": 0.11,
         "min": 0.08,
@@ -13547,12 +13593,12 @@
       "sym": "LIQUIDADD",
       "candle_key": "G_doji_Lnone_Umedium",
       "desc": "Green doji body | lower:none | upper:medium",
-      "occurrences": 113,
+      "occurrences": 114,
       "nd_wr": 100.0,
       "nd_avg": 0.02,
       "nd_min": 0.0,
       "nd_max": 0.07,
-      "gap_up_rate": 92.9,
+      "gap_up_rate": 93.0,
       "avg_gap_pct": 0.01,
       "win_5d": {
         "n": 113,
@@ -13562,7 +13608,7 @@
         "max": 0.16
       },
       "win_10d": {
-        "n": 111,
+        "n": 112,
         "wr": 100.0,
         "avg": 0.22,
         "min": 0.16,
@@ -13672,7 +13718,7 @@
       "gap_up_rate": 90.6,
       "avg_gap_pct": 0.14,
       "win_5d": {
-        "n": 63,
+        "n": 64,
         "wr": 100.0,
         "avg": 0.1,
         "min": 0.08,
@@ -13781,15 +13827,15 @@
       "sym": "LIQUIDPLUS",
       "candle_key": "G_doji_Lnone_Uvery_long",
       "desc": "Green doji body | lower:none | upper:very_long",
-      "occurrences": 83,
+      "occurrences": 84,
       "nd_wr": 100.0,
       "nd_avg": 0.02,
       "nd_min": 0.0,
       "nd_max": 0.06,
-      "gap_up_rate": 89.2,
+      "gap_up_rate": 89.3,
       "avg_gap_pct": 0.02,
       "win_5d": {
-        "n": 81,
+        "n": 82,
         "wr": 100.0,
         "avg": 0.1,
         "min": 0.08,
@@ -13851,7 +13897,7 @@
         2025,
         2026
       ],
-      "last_date": "2026-12-08"
+      "last_date": "2026-12-17"
     },
     {
       "sym": "LTIM",
