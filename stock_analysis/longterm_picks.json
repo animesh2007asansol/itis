@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T03:58:34+05:30",
-  "latest": "2026-12-17",
+  "generated_at": "2026-12-18T00:55:27+05:30",
+  "latest": "2026-12-18",
   "picks": [
     {
       "sym": "SUNCLAYLTD",
@@ -61,7 +61,7 @@
     },
     {
       "sym": "KRISHANA",
-      "price": 244.47,
+      "price": 245.14,
       "longterm_score": 60,
       "grade": "A",
       "confidence": 100,
@@ -73,9 +73,9 @@
       "hold_days": 30,
       "win_rate": 100.0,
       "n_trades": 4,
-      "rsi": 51.58,
-      "ret20": 0.64,
-      "avg_turnover_cr": 22.69,
+      "rsi": 43.18,
+      "ret20": 1.37,
+      "avg_turnover_cr": 22.7,
       "uc1": {
         "uc": "UC1",
         "desc": "Stock rises \u226520% over 3d \u2192 hold 30d",
@@ -177,8 +177,65 @@
       }
     },
     {
+      "sym": "KPITTECH",
+      "price": 554.0,
+      "longterm_score": 50,
+      "grade": "A",
+      "confidence": 100,
+      "best_uc": "UC1",
+      "best_desc": "Stock rises \u226520% over 5d \u2192 hold 60d",
+      "ret_rate": 0.68,
+      "avg_ret": 40.65,
+      "min_ret": 15.46,
+      "hold_days": 60,
+      "win_rate": 100.0,
+      "n_trades": 4,
+      "rsi": 58.77,
+      "ret20": 6.18,
+      "avg_turnover_cr": 116.39,
+      "uc1": {
+        "uc": "UC1",
+        "desc": "Stock rises \u226520% over 5d \u2192 hold 60d",
+        "ret_rate": 0.68,
+        "avg_ret": 40.65,
+        "min_ret": 15.46,
+        "hold_days": 60,
+        "win_rate": 100.0,
+        "n_trades": 4,
+        "sharpe": 4.62,
+        "years": [
+          "2020",
+          "2021"
+        ],
+        "ctx_rsi": {
+          "min": 30.62,
+          "max": 78.46,
+          "avg": 58.51
+        },
+        "ctx_vol_r": {
+          "min": 0.42,
+          "max": 2.99,
+          "avg": 2.04
+        }
+      },
+      "uc2": null,
+      "uc3": null,
+      "uc4": null,
+      "val_results": {
+        "train": {
+          "wr": 100.0,
+          "avg_ret": 40.65,
+          "n": 4
+        },
+        "oos_23": null,
+        "oos_24": null,
+        "oos_25": null,
+        "recent": null
+      }
+    },
+    {
       "sym": "WIPRO",
-      "price": 188.67,
+      "price": 187.7,
       "longterm_score": 45,
       "grade": "A",
       "confidence": 100,
@@ -190,9 +247,9 @@
       "hold_days": 60,
       "win_rate": 100.0,
       "n_trades": 4,
-      "rsi": 40.74,
-      "ret20": -0.64,
-      "avg_turnover_cr": 328.84,
+      "rsi": 44.36,
+      "ret20": 1.38,
+      "avg_turnover_cr": 324.11,
       "uc1": {
         "uc": "UC1",
         "desc": "Stock rises \u22657% over 1d \u2192 hold 60d",
@@ -292,45 +349,46 @@
       }
     },
     {
-      "sym": "KPITTECH",
-      "price": 536.15,
-      "longterm_score": 35,
+      "sym": "IDFCFIRSTB",
+      "price": 82.7,
+      "longterm_score": 40,
       "grade": "A",
       "confidence": 100,
       "best_uc": "UC1",
-      "best_desc": "Stock rises \u226520% over 5d \u2192 hold 60d",
-      "ret_rate": 0.68,
-      "avg_ret": 40.65,
-      "min_ret": 15.46,
+      "best_desc": "Stock rises \u226510% over 2d \u2192 hold 60d",
+      "ret_rate": 0.42,
+      "avg_ret": 25.42,
+      "min_ret": 20.16,
       "hold_days": 60,
       "win_rate": 100.0,
       "n_trades": 4,
-      "rsi": 53.91,
-      "ret20": 0.85,
-      "avg_turnover_cr": 116.39,
+      "rsi": 37.22,
+      "ret20": 0.3,
+      "avg_turnover_cr": 184.39,
       "uc1": {
         "uc": "UC1",
-        "desc": "Stock rises \u226520% over 5d \u2192 hold 60d",
-        "ret_rate": 0.68,
-        "avg_ret": 40.65,
-        "min_ret": 15.46,
+        "desc": "Stock rises \u226510% over 2d \u2192 hold 60d",
+        "ret_rate": 0.42,
+        "avg_ret": 25.42,
+        "min_ret": 20.16,
         "hold_days": 60,
         "win_rate": 100.0,
         "n_trades": 4,
-        "sharpe": 4.62,
+        "sharpe": 11.16,
         "years": [
           "2020",
-          "2021"
+          "2021",
+          "2022"
         ],
         "ctx_rsi": {
-          "min": 30.62,
-          "max": 78.46,
-          "avg": 58.51
+          "min": 18.78,
+          "max": 87.68,
+          "avg": 58.58
         },
         "ctx_vol_r": {
-          "min": 0.42,
-          "max": 2.99,
-          "avg": 2.04
+          "min": 0.83,
+          "max": 6.87,
+          "avg": 3.45
         }
       },
       "uc2": null,
@@ -339,7 +397,7 @@
       "val_results": {
         "train": {
           "wr": 100.0,
-          "avg_ret": 40.65,
+          "avg_ret": 25.42,
           "n": 4
         },
         "oos_23": null,
@@ -350,7 +408,7 @@
     },
     {
       "sym": "JINDALSTEL",
-      "price": 1101.0,
+      "price": 1104.0,
       "longterm_score": 31,
       "grade": "A",
       "confidence": 100,
@@ -362,9 +420,9 @@
       "hold_days": 15,
       "win_rate": 100.0,
       "n_trades": 5,
-      "rsi": 46.63,
-      "ret20": -3.21,
-      "avg_turnover_cr": 115.17,
+      "rsi": 40.56,
+      "ret20": 0.09,
+      "avg_turnover_cr": 113.75,
       "uc1": {
         "uc": "UC1",
         "desc": "Stock rises \u226510% over 2d \u2192 hold 15d",
@@ -408,7 +466,7 @@
     },
     {
       "sym": "CGPOWER",
-      "price": 792.0,
+      "price": 814.0,
       "longterm_score": 31,
       "grade": "A",
       "confidence": 100,
@@ -420,9 +478,9 @@
       "hold_days": 60,
       "win_rate": 100.0,
       "n_trades": 6,
-      "rsi": 55.15,
-      "ret20": -1.12,
-      "avg_turnover_cr": 252.05,
+      "rsi": 59.72,
+      "ret20": 2.91,
+      "avg_turnover_cr": 256.72,
       "uc1": {
         "uc": "UC1",
         "desc": "Stock rises \u226520% over 5d \u2192 hold 60d",
@@ -466,7 +524,7 @@
     },
     {
       "sym": "KIRLFER",
-      "price": 376.65,
+      "price": 373.15,
       "longterm_score": 25,
       "grade": "A",
       "confidence": 100,
@@ -478,9 +536,9 @@
       "hold_days": 30,
       "win_rate": 100.0,
       "n_trades": 4,
-      "rsi": 35.47,
-      "ret20": -3.09,
-      "avg_turnover_cr": 4.23,
+      "rsi": 31.09,
+      "ret20": -2.67,
+      "avg_turnover_cr": 4.09,
       "uc1": {
         "uc": "UC1",
         "desc": "Stock rises \u226520% over 3d \u2192 hold 30d",
@@ -570,64 +628,6 @@
         "train": {
           "wr": 100.0,
           "avg_ret": 40.86,
-          "n": 4
-        },
-        "oos_23": null,
-        "oos_24": null,
-        "oos_25": null,
-        "recent": null
-      }
-    },
-    {
-      "sym": "IDFCFIRSTB",
-      "price": 80.35,
-      "longterm_score": 25,
-      "grade": "A",
-      "confidence": 100,
-      "best_uc": "UC1",
-      "best_desc": "Stock rises \u226510% over 2d \u2192 hold 60d",
-      "ret_rate": 0.42,
-      "avg_ret": 25.42,
-      "min_ret": 20.16,
-      "hold_days": 60,
-      "win_rate": 100.0,
-      "n_trades": 4,
-      "rsi": 26.92,
-      "ret20": -3.88,
-      "avg_turnover_cr": 185.14,
-      "uc1": {
-        "uc": "UC1",
-        "desc": "Stock rises \u226510% over 2d \u2192 hold 60d",
-        "ret_rate": 0.42,
-        "avg_ret": 25.42,
-        "min_ret": 20.16,
-        "hold_days": 60,
-        "win_rate": 100.0,
-        "n_trades": 4,
-        "sharpe": 11.16,
-        "years": [
-          "2020",
-          "2021",
-          "2022"
-        ],
-        "ctx_rsi": {
-          "min": 18.78,
-          "max": 87.68,
-          "avg": 58.58
-        },
-        "ctx_vol_r": {
-          "min": 0.83,
-          "max": 6.87,
-          "avg": 3.45
-        }
-      },
-      "uc2": null,
-      "uc3": null,
-      "uc4": null,
-      "val_results": {
-        "train": {
-          "wr": 100.0,
-          "avg_ret": 25.42,
           "n": 4
         },
         "oos_23": null,
