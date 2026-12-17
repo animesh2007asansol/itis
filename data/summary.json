@@ -1,17 +1,17 @@
 {
-  "last_updated": "2026-12-17T18:01:52.979624Z",
-  "total_trading_days": 1755,
+  "last_updated": "2026-12-17T18:48:26.754350Z",
+  "total_trading_days": 1756,
   "successful_fetches": 1721,
   "categories_available": [
     "equity",
     "fo",
     "index"
   ],
-  "latest_date": "2026-12-17",
+  "latest_date": "2026-12-18",
   "latest_status": {
-    "equity": true,
-    "fo": true,
-    "index": true,
+    "equity": false,
+    "fo": false,
+    "index": false,
     "delivery": false,
     "corporate_actions": false,
     "sme": false
