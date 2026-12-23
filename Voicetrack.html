@@ -283,7 +283,7 @@ if(currentFrame+128>=this.e){this.on=false;this.flush();this.port.postMessage({d
 const recPos=()=>{const r=S.rec;return r.state==='on'?r.base+Math.max(0,Math.round((S.ctx.currentTime-r.t0)*SR)):r.s.frames};
 async function openMic(r){
   const hp=radio('hp')==='1',st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:!hp,noiseSuppression:!hp,autoGainControl:!hp,channelCount:{ideal:1}}});
-  const c=S.ctx;if(!S.worklet){const u=URL.createObjectURL(new Blob([WORKLET],{type:'text/javascript'}));S.worklet=c.audioWorklet.addModule(u).finally(()=>URL.revokeObjectURL(u));S.worklet.catch(()=>S.worklet=null)}
+  const c=S.ctx;if(!S.worklet){const u=URL.createObjectURL(new Blob([WORKLET],{type:'text/javascript'}));S.worklet=c.audioWorklet.addModule(u).catch(()=>c.audioWorklet.addModule('data:text/javascript,'+encodeURIComponent(WORKLET))).finally(()=>URL.revokeObjectURL(u));S.worklet.catch(()=>S.worklet=null)}
   try{await S.worklet}catch(e){st.getTracks().forEach(t=>t.stop());throw e}
   const node=new AudioWorkletNode(c,'tap',{channelCount:1,channelCountMode:'explicit'}),src=c.createMediaStreamSource(st);src.connect(node);node.connect(c.destination);
   node.port.onmessage=({data:d})=>d.a?take(r,d.a,d.p):r.stopped&&r.stopped();
