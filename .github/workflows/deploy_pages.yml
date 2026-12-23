@@ -30,7 +30,7 @@ jobs:
       - name: Build site (exclude data and logs)
         run: |
           mkdir -p _site
-          cp index.html _site/
+          cp index.html Voicetrack.html _site/
           cp README.md _site/ 2>/dev/null || true
           cp NSE_PROJECT_CONTEXT.md _site/ 2>/dev/null || true
           mkdir -p _site/scripts
