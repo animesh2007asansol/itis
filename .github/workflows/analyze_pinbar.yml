@@ -1,12 +1,6 @@
 name: 🕯️ Pin Bar Analysis & Alerts
 
-off:
-  # Run automatically after the daily data fetch completes
-  workflow_run:
-    workflows: ["📈 NSE Daily Data Fetch"]
-    types: [completed]
-
-  # Also allow manual trigger
+on:
   workflow_dispatch:
 
 env:
