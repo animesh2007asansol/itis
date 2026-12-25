@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T01:56:37+05:30",
+  "generated_at": "2026-12-26T01:52:34+05:30",
   "data_source": "NSE CM equity bhav copy CSVs \u2014 github.com/animesh2007asansol/itis",
   "price_method": "Actual NSE EQ-series closing prices on/near target dates. Stop loss detected by scanning daily closes.",
   "csv_formats_used": {
@@ -1035,10 +1035,10 @@
       "open": false,
       "note": "Summer peak grid demand. CEA alert active.",
       "data_ok": true,
-      "data_note": "Buy: 2026-03-02 NSE close; Current: 2026-12-24",
+      "data_note": "Buy: 2026-03-02 NSE close; Current: latest.json",
       "buy_date_actual": "2026-03-02",
       "buy_px": 426.25,
-      "sell_date_actual": "2026-12-24",
+      "sell_date_actual": "latest.json",
       "sell_px": 383.0,
       "sl_px": 375.1,
       "stop_hit": false,
