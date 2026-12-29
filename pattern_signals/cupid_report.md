@@ -1,16 +1,20 @@
-# CUPID: what the history says after the 2026-12-24 close
+# CUPID: what the history says after the 2026-12-28 close
 
 ## Next day: no clear signal
-Only 1 rule(s) fire on the latest candle, and at least 3 must agree before it counts as a signal.
-- UP: Volume below 0.7x its 10-day average AND candle body is under 40% of the day's range AND upper wick is under 10% of the day's range
+No rule that worked well in the past matches the latest candle.
 
 ## Next 5 days: no clear signal
-Only 1 rule(s) fire on the latest candle, and at least 3 must agree before it counts as a signal.
-- DOWN: Close higher than 20 sessions ago AND lower wick is at least 50% of the day's range AND close at or below its 20-day average
+No rule that worked well in the past matches the latest candle.
 
-## Next month: no clear signal
-Some rules point up and others point down, so there is no clear call.
-- UP: Lower wick is at least 50% of the day's range AND the previous day was green AND did not open more than 0.5% above the previous close
-- DOWN: Upper wick is under 10% of the day's range AND close was in the top 30% of the day's range AND close at or below its 5-day average
+## Next month: weak hint of DOWN (not reliable)
+When this signal appeared before, the price was lower 20 trading days (about a month) later on 19 of 25 occasions (76%). On an ordinary day that happens 42% of the time.
+On the later part of the history, which was not used to find the rules: 1 of 5 (20%).
+Evidence: Very weak. Scrambled data produces about as many 'good' rules as the real data, so this may be coincidence.
+- DOWN: Upper wick is under 10% of the day's range AND close was in the bottom 30% of the day's range AND opened more than 0.5% below the previous close
+- DOWN: The day closed red (close below open) AND upper wick is under 10% of the day's range AND opened more than 0.5% below the previous close
+- DOWN: Opened more than 0.5% below the previous close AND the day did not close green AND upper wick is under 10% of the day's range
+- DOWN: Opened more than 0.5% below the previous close AND upper wick is under 10% of the day's range AND no low sweep
+- DOWN: Candle body is at least 60% of the day's range AND upper wick is under 10% of the day's range AND opened more than 0.5% below the previous close
+- DOWN: Opened more than 0.5% below the previous close AND candle body is at least 60% of the day's range AND upper wick is under 10% of the day's range
 
 Not investment advice. Past patterns can fail.

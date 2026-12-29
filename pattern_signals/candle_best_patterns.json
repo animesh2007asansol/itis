@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25T04:28:16+05:30",
-  "latest_date": "2026-12-25",
+  "generated_at": "2026-12-29T07:26:43+05:30",
+  "latest_date": "2026-12-29",
   "n_patterns": 362,
   "description": "100% next-day positive. Ranked by minimum return (highest first).",
   "patterns": [
@@ -6078,9 +6078,10 @@
         2021,
         2022,
         2023,
-        2025
+        2025,
+        2026
       ],
-      "last_date": "2025-12-24"
+      "last_date": "2026-12-28"
     },
     {
       "sym": "COFORGE",
@@ -7595,7 +7596,13 @@
         "min": -6.26,
         "max": 5.15
       },
-      "win_20d": null,
+      "win_20d": {
+        "n": 6,
+        "wr": 50.0,
+        "avg": -5.4,
+        "min": -35.27,
+        "max": 7.05
+      },
       "years": [
         2020,
         2023,
@@ -8164,7 +8171,13 @@
         "min": -11.8,
         "max": 10.12
       },
-      "win_20d": null,
+      "win_20d": {
+        "n": 6,
+        "wr": 33.3,
+        "avg": -4.84,
+        "min": -18.77,
+        "max": 7.47
+      },
       "years": [
         2020,
         2021,
@@ -11499,11 +11512,11 @@
         "max": 3.54
       },
       "win_10d": {
-        "n": 6,
-        "wr": 50.0,
-        "avg": 0.84,
+        "n": 7,
+        "wr": 57.1,
+        "avg": 1.64,
         "min": -3.84,
-        "max": 5.41
+        "max": 6.43
       },
       "win_20d": {
         "n": 6,
@@ -11561,13 +11574,13 @@
       "sym": "GROWWLIQID",
       "candle_key": "G_small_Lnone_Utiny",
       "desc": "Green small body | lower:none | upper:tiny",
-      "occurrences": 6,
+      "occurrences": 7,
       "nd_wr": 100.0,
       "nd_avg": 0.03,
       "nd_min": 0.01,
       "nd_max": 0.06,
-      "gap_up_rate": 66.7,
-      "avg_gap_pct": 0.15,
+      "gap_up_rate": 57.1,
+      "avg_gap_pct": 0.08,
       "win_5d": {
         "n": 6,
         "wr": 100.0,
@@ -11911,7 +11924,7 @@
       "gap_up_rate": 57.1,
       "avg_gap_pct": 0.05,
       "win_5d": {
-        "n": 6,
+        "n": 7,
         "wr": 100.0,
         "avg": 0.1,
         "min": 0.09,
@@ -12868,7 +12881,7 @@
       "gap_up_rate": 79.1,
       "avg_gap_pct": 0.01,
       "win_5d": {
-        "n": 133,
+        "n": 134,
         "wr": 100.0,
         "avg": 0.1,
         "min": 0.06,
@@ -12999,7 +13012,7 @@
         "max": 0.24
       },
       "win_20d": {
-        "n": 7,
+        "n": 8,
         "wr": 100.0,
         "avg": 0.42,
         "min": 0.35,
@@ -13030,7 +13043,7 @@
         "max": 0.18
       },
       "win_10d": {
-        "n": 137,
+        "n": 138,
         "wr": 100.0,
         "avg": 0.2,
         "min": 0.14,
@@ -13566,12 +13579,12 @@
       "sym": "LIQUIDADD",
       "candle_key": "G_doji_Lnone_Unone",
       "desc": "Green doji body | lower:none | upper:none",
-      "occurrences": 48,
+      "occurrences": 49,
       "nd_wr": 100.0,
       "nd_avg": 0.02,
       "nd_min": 0.0,
       "nd_max": 0.07,
-      "gap_up_rate": 68.8,
+      "gap_up_rate": 69.4,
       "avg_gap_pct": -0.01,
       "win_5d": {
         "n": 48,
@@ -13620,7 +13633,7 @@
         "max": 0.17
       },
       "win_10d": {
-        "n": 88,
+        "n": 89,
         "wr": 100.0,
         "avg": 0.22,
         "min": 0.17,
@@ -13769,9 +13782,9 @@
       "gap_up_rate": 88.2,
       "avg_gap_pct": 0.02,
       "win_5d": {
-        "n": 84,
+        "n": 85,
         "wr": 100.0,
-        "avg": 0.1,
+        "avg": 0.11,
         "min": 0.08,
         "max": 0.19
       },
