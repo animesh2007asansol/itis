@@ -1,6 +1,6 @@
 {
-  "2026-12-30": {
-    "fetched_at": "2026-12-29T21:55:24.886620Z",
+  "2026-12-31": {
+    "fetched_at": "2026-12-30T20:02:22.503290Z",
     "results": {
       "equity": false,
       "fo": false,
@@ -11,6 +11,23 @@
     },
     "success": false,
     "files": {}
+  },
+  "2026-12-30": {
+    "fetched_at": "2026-12-30T20:02:06.561019Z",
+    "results": {
+      "equity": true,
+      "fo": true,
+      "index": true,
+      "delivery": false,
+      "corporate_actions": false,
+      "sme": false
+    },
+    "success": true,
+    "files": {
+      "equity": "data/equity/2026/12/2026-12-30.csv",
+      "fo": "data/fo/2026/12/2026-12-30.csv",
+      "index": "data/index/2026/12/2026-12-30.csv"
+    }
   },
   "2026-12-29": {
     "fetched_at": "2026-12-29T20:17:35.327074Z",
@@ -47,7 +64,7 @@
     }
   },
   "2026-12-25": {
-    "fetched_at": "2026-12-29T21:55:10.593152Z",
+    "fetched_at": "2026-12-30T20:01:56.462355Z",
     "results": {
       "equity": false,
       "fo": false,
