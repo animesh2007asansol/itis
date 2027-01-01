@@ -1,4 +1,4 @@
-# CUPID: what the history says after the 2026-12-31 close
+# CUPID: what the history says after the 2027-01-01 close
 
 ## Next day: no clear signal
 No rule that worked well in the past matches the latest candle.
